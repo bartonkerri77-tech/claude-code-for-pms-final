@@ -29,7 +29,6 @@ Tell me about the Dispatch product. How does it work? I am a new PM
 
 I am the new PM for Rook Dispatch. What did my predecessor leave me?
 
-*
 
 ### 3.
 
