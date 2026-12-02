@@ -86,3 +86,7 @@ Labels: **[Fact]** = stated in a wiki page, database row or the handoff doc. **[
 - Firmest: what 4.2 changed, who's who, and what Priya's handoff says. Hypothesis 1 (the 60s wait) is the best supported guess; 2a is medium-low and 2b is low.
 - Biggest gaps: no ping or miss numbers seen, the ranking weights unknown, no last-year August baseline. Customer interviews and rook-database are still unread.
 - Ratings are judgment calls, not computed scores; use them to decide what to verify first.
+
+### Open after the interview
+- Nobody has told me what Helen or Marcus expect in my first quarter; the goals above are my draft. Next step: ask Helen and adjust.
+- "Challenge" means challenge by default; I haven't said when to stop challenging, so ask if unsure.

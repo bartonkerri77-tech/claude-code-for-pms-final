@@ -61,3 +61,26 @@ Can you add a Who I am and What I am doing area to the Claude.md file
 ### 9.
 
 yes you can retag with those labels and the screenshot was just an example. You seem to have pulled the most relevant pieces
+
+### 10.
+
+Because I am getting up to speed I want you to interview me to learn more about me
+
+### 11.
+
+1. 3 years. 
+2. Business focus. Solving complex problems.
+3. Weaker on complex technical items and complex numerical issues. This is overwhleming to me but i need accuracy and simplicity. 
+4. Not sure yet 
+5. I like short, visual answers with tables. I would like to be challenged and to follow
+
+### 12.
+
+1. Sales and Revenue Software 
+2. Both 
+3. Challenge
+4. No. Yes please draft
+
+### 13.
+
+This works for now. Please add to the Claude.md file
