@@ -49,3 +49,15 @@ Create another table outlining some detail on these two hypothesis with visualiz
 
 * "Gone before I could answer" (about a third of tickets): this follows from the 60-second wait. Anyone who used to answer at 70 or 80 seconds now registers a miss.
 * "My phone never goes off" (about two thirds): two mechanisms could produce this, and they could stack...
+
+### 7.
+
+Provide a confidence check that weights assumptions vs. facts
+
+### 8.
+
+Can you add a Who I am and What I am doing area to the Claude.md file
+
+### 9.
+
+yes you can retag with those labels and the screenshot was just an example. You seem to have pulled the most relevant pieces

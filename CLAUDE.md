@@ -78,3 +78,8 @@ Labels: **[Fact]** = stated in a wiki page, database row or the handoff doc. **[
 - To test: Ravi's taken/turned-down/missed split before and after 12 Aug; pings per responder; the same weeks last year; Nadia's tickets by responder distance; the actual weights from Wen Li.
 - Open and unowned: Availability Confidence status; which Q3 commitments stand (Priya says the Helen conversation never happened); a written description of how pings are ranked (Wen is the source); filter-persistence tickets ([Source] cosmetic noise per Priya).
 - Roadmap items against a numbered release are locked; changes go through Helen. Where sources disagree or are silent, say so.
+
+### Confidence check (end of Module 1)
+- Firmest: what 4.2 changed, who's who, and what Priya's handoff says. Hypothesis 1 (the 60s wait) is the best supported guess; 2a is medium-low and 2b is low.
+- Biggest gaps: no ping or miss numbers seen, the ranking weights unknown, no last-year August baseline. Customer interviews and rook-database are still unread.
+- Ratings are judgment calls, not computed scores; use them to decide what to verify first.
