@@ -21,29 +21,50 @@ Module 6 this file is a prompt library built from your own questions.
 
 ---
 
-### 1. Tell me about the Dispatch product. How does it work? I am a new PM
+### 1.
 
-### 2. I am the new PM for Rook Dispatch. What did my predecessor leave me?
+Tell me about the Dispatch product. How does it work? I am a new PM
 
+### 2.
 
-### 3. Tell me more about 4.2. What changed specifically? What is the hypothesis based on the ticket spike
+I am the new PM for Rook Dispatch. What did my predecessor leave me?
 
-### 4. Create a table showing the delta between 4.1 and 4.2
+*
 
-### 5. Add a column with a simple description of the area and another column with a sample picture of the area
+### 3.
 
-### 6.Create another table outlining some detail on these two hypothesis with visualizations
+Tell me more about 4.2. What changed specifically? What is the hypothesis based on the ticket spike
+
+### 4.
+
+Create a table showing the delta between 4.1 and 4.2
+
+### 5.
+
+Add a column with a simple description of the area and another column with a sample picture of the area
+
+### 6.
+
+Create another table outlining some detail on these two hypothesis with visualizations
 
 * "Gone before I could answer" (about a third of tickets): this follows from the 60-second wait. Anyone who used to answer at 70 or 80 seconds now registers a miss.
 * "My phone never goes off" (about two thirds): two mechanisms could produce this, and they could stack...
 
-### 7. Provide a confidence check that weights assumptions vs. facts
+### 7.
 
-### 8. Can you add a Who I am and What I am doing area to the Claude.md file
+Provide a confidence check that weights assumptions vs. facts
 
-### 9.Yes you can retag with those labels and the screenshot was just an example. You seem to have pulled the most relevant pieces
+### 8.
 
-### 10.Because I am getting up to speed I want you to interview me to learn more about me
+Can you add a Who I am and What I am doing area to the Claude.md file
+
+### 9.
+
+yes you can retag with those labels and the screenshot was just an example. You seem to have pulled the most relevant pieces
+
+### 10.
+
+Because I am getting up to speed I want you to interview me to learn more about me
 
 ### 11.
 
