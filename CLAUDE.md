@@ -26,58 +26,55 @@ certification. Everything in it is a fictional teaching scenario.
 
 ## Working context
 
-Sources: rook-wiki (About Rook, Glossary, Team directory, Releases, Q3 roadmap, Product briefs, 4.2 release page comments) and Priya's handoff doc (`00-rook/company/notes/handoff-from-priya.docx`). I am the new PM for Rook Dispatch (started the week of 24 Aug 2026).
+Labels: **[Fact]** = stated in a wiki page, database row or the handoff doc. **[Source]** = someone's claim, not checked. **[Guess]** = mine, to be tested. Untagged lines are definitions or my own notes. Read so far: rook-wiki (About Rook, Glossary, Team directory, Releases, Q3 roadmap, Product briefs, 4.2 page comments) and `00-rook/company/notes/handoff-from-priya.docx`. Not yet read: customer interviews, rook-database.
+
+### Who I am and what I'm doing
+- I'm the new PM for Rook Dispatch. I arrived after Release 4.2 shipped and wasn't there for any of it. [Guess] I started the week of 24 Aug 2026 (inferred from Marcus's 28 Aug comment).
+- Now: getting oriented and working out what is behind the ticket spike since 4.2. So far that is reading and listing hypotheses; nothing is checked against data.
+- Help me by keeping facts, claims and guesses separate and saying which is which. Don't hand me a conclusion the sources don't support.
+- Not set yet: a deadline, a plan file, a first deliverable.
 
 ### Company and products
-Rook Industries (fictional) sells coordination and provisioning software to independently operating masked responders and their handlers, per responder seat. Ships monthly; 4.x point releases. HQ Site Aleph; offices in Berlin, Singapore, Cornwall.
-- **Rook Dispatch** (mine): handlers use a web console; responders use a native phone app. Flow: incident arrives, Dispatch ranks available responders (routing priority), pings the top one, they take it or turn it down, a decline or miss moves it to the next. Routing config ships with the release; handlers can't change it at runtime.
-- **Rook Supply**: requisitions, quartermaster approval, maintenance, field failure reports. It reads the Responder Availability Record that Dispatch writes, so Dispatch changes to that record flow into Supply maintenance scheduling.
-- **Hard rule:** Rook never stores cover-to-legal identity mappings. Security Policy 4.1. Never design anything that assumes one, and never try to work out who anyone is.
+- [Fact] Rook Industries (fictional) sells coordination and provisioning software to independently operating masked responders and their handlers, priced per responder seat. Monthly releases; 4.x point releases.
+- [Fact] **Dispatch** (mine): handlers use a web console, responders a native phone app. An incident arrives, Dispatch ranks available responders, pings the top one, who takes it or turns it down; a decline or miss moves it to the next. Routing config ships with the release, not as a runtime setting.
+- [Fact] **Supply**: requisitions, quartermaster approval, maintenance, field failure reports. It reads the Responder Availability Record that Dispatch writes, so changes to that record flow into Supply's maintenance scheduling.
+- [Fact] Hard rule: Rook never stores cover-to-legal identity mappings (Security Policy 4.1). Never design anything that assumes one; never try to work out who anyone is.
 
-### People (wiki comments use roles; mapped via Team directory)
+### People (4.2 comments use roles; mapped via the Team directory)
 | Role in comments | Person | Notes |
 | --- | --- | --- |
-| Director of Product | Helen Achebe (Site Aleph) | My director; owns roadmap and commitments |
-| Engineering manager | Marcus Oyelaran (Site Aleph) | Runs Dispatch eng; "start here if unsure" |
+| Director of Product | Helen Achebe | My director; owns roadmap and commitments |
+| Engineering manager | Marcus Oyelaran | Runs Dispatch eng |
 | Staff engineer | Wen Li (Berlin) | Built the ping-ranking logic; no doc exists |
-| Support lead | Nadia Hoffmann (Berlin) | Owns the tickets; Priya suggested a standing 15 min |
-| Product designer | Sofia Marino (Site Aleph) | Console and phone app; ran the September interviews |
+| Support lead | Nadia Hoffmann (Berlin) | Owns the tickets |
+| Product designer | Sofia Marino | Console and phone app; ran the September interviews |
 | Data analyst | Ravi Menon (Singapore) | Reports weekly how often responders take pings |
-| (predecessor) | Priya Raghunathan | Dispatch PM, left 21 Aug 2026; owner of every Q3 roadmap item |
+| Predecessor | Priya Raghunathan | Dispatch PM, left 21 Aug 2026; owned every Q3 item |
 
-Note: Priya's handoff says the engineering manager can pull numbers; the directory says Ravi owns them. The real weekly numbers are Ravi's.
+[Fact] The directory says Ravi owns the numbers. [Source] Priya's handoff says the engineering manager can pull them. Treat Ravi's weekly numbers as the real ones.
 
 ### Vocabulary
 - **Callout**: request for a responder to attend an incident. **Ping**: a callout offered to one responder's phone.
 - **Taken / turned down / missed**: yes / no / no answer within the ping wait. Turned down and missed are recorded separately; both pass the ping on.
-- **Ping wait**: how long a ping stays before counting as missed; same for everyone, set in the release.
-- **Acceptance rate** (headline metric): share of pings taken. **Time-to-accept**: median seconds, ping sent to taken. **Coverage gap**: no available responder had the needed capability tags (nobody *could* go, distinct from nobody *would*).
-- **Routing priority**: score ranking responders. Inputs: proximity (travel-time estimate), availability, capability match, recent acceptance history. Declines and misses lower the recent-acceptance part, which lowers later placement.
-- **Handler / responder / quartermaster / cover identity**: handler looks after responders and is usually who uses the product; responder is not an employee; quartermaster owns stock and approvals (Supply). **Mutual aid**: cross-area cover, unsupported, on the Q4 exploration list.
+- **Ping wait**: how long a ping stays before it counts as missed; same for everyone, set in the release.
+- **Acceptance rate** (headline metric): share of pings taken. **Time-to-accept**: median seconds from ping sent to taken. **Coverage gap**: no available responder had the needed tags (nobody *could* go, not nobody *would*).
+- **Routing priority**: the score that ranks responders. Inputs: proximity (travel-time estimate), availability, capability match, recent acceptance history. Declines and misses lower the recent-acceptance part, which lowers later placement.
+- **Handler** looks after responders and usually uses the product; **responder** isn't a Rook employee; **quartermaster** owns stock and approvals (Supply).
 
-### Release history
-- **4.0** (7 Apr): console navigation, responder profile redesign, routing override audit log.
-- **4.1** (16 Jun): proximity uses travel-time estimate; bulk callout; push delivery reliability.
-- **4.2** (12 Aug): proximity weighted up vs recent acceptance history (applies to all responders; engineering manager asked on 14 Aug whether that was a deliberate decision and got no answer); ping wait cut 90s to 60s; console filters persist; three defect fixes.
-
-### Roadmap (last reviewed 30 Jun, so stale)
-- Committed 4.2: change to who gets pinged (shipped); ping timeout tuning (the 90 to 60s cut appears to be it); **Availability Confidence** (not in the 4.2 notes; status unconfirmed).
-- Committed 4.3: requisition approval chains (Supply). Its brief bundles a second approval over $2,000 with several unrelated extras (routing around approvers, cross-site dashboard, replacing Halloran's spreadsheet) and leaves phasing TBD.
-- Exploring Q4: handler phone app (brief dated 8 Sep, designer-led, unstaffed); shared cover between responders.
-- Proposed briefs: Bulk Callout (Jan; scoped, "nobody's picked it up"), Routing Override Audit Log (Mar; small, ready once profile redesign wraps).
+### Releases and roadmap
+- [Fact] 4.0 (7 Apr): console navigation, profile redesign, routing override audit log. 4.1 (16 Jun): proximity uses a travel-time estimate, bulk callout, push reliability.
+- [Fact] **4.2 (12 Aug):** proximity weighted up relative to recent acceptance history; ping wait cut 90s to 60s; console filters persist; three defect fixes.
+- [Source] Marcus (14 Aug): the config doesn't distinguish responders who turn jobs down. He asked if that was a decision; no one has answered.
+- [Fact] Roadmap, last reviewed 30 Jun so likely stale: 4.2 committed items were the ping change, ping timeout tuning and Availability Confidence. 4.3: requisition approval chains (Supply; its brief bundles several extras and leaves phasing TBD). Q4 exploring: handler phone app, shared cover between responders.
+- [Guess] "Ping timeout tuning" is the 90 to 60s cut. [Guess] Availability Confidence was squeezed out of 4.2: it's absent from the notes, and Priya mentions squeezed items.
+- [Fact] Unclaimed briefs: Bulk Callout, Routing Override Audit Log.
 
 ### Where things stand: the 4.2 situation
-- Since 4.2, callout tickets run about 3x normal (Nadia, 18 Aug) and stayed elevated through 26 Aug, neither worse nor better. Split is roughly two thirds "phone never goes off" and one third "gone before I could answer". Nadia can explain the second (60s wait) but not the first.
-- Priya's view (19 Aug and handoff): probably seasonal (August is always soft), look at September first, and don't let this become a revert-4.2 debate. This is her read, not a finding; no numbers have been presented yet.
-- Marcus (28 Aug) wants to regroup on the 4.2 picture after my first week without handing me a conclusion. Nadia will have the ticket breakdown ready.
-- Open and unowned: Availability Confidence status; which Q3 commitments still stand (Priya says that conversation with Helen never happened); a written description of how pings are ranked (Priya: "please write it", Wen is the source); the filter-persistence tickets (cosmetic noise per Priya).
-- Dispatch console and mobile are described as stable; routing is where the risk is.
-
-### Working notes
-Treat roadmap items against a numbered release as locked; changes go through Product (Helen). Where sources disagree or are silent, say so rather than fill the gap.
-
-### Added at Module 1 wrap-up
-- Working hypotheses for the 4.2 ticket spike (unverified, no data checked): (1) the 60s ping wait turns 61-90s answers into misses ("gone before I could answer", about a third of tickets); (2a) proximity outweighing acceptance history reorders far, strong-record responders down; (2b) a miss lowers recent-acceptance score, which lowers rank, so fewer pings. 2a and 2b together ("never goes off", about two thirds) pull against each other.
-- Tests named: Ravi's taken/turned-down/missed split before and after 12 Aug; pings per responder; same weeks last year for seasonality; Nadia's ticket breakdown by responder distance; Wen Li on the actual weights.
-- Sources disagree on who owns the numbers (handoff says Marcus, directory says Ravi). The wiki states 4.1's 90s ping wait only indirectly, through the 4.2 notes.
-- Still open: Availability Confidence status, which Q3 commitments stand, and the unwritten description of how pings are ranked.
+- [Source] Tickets about 3x normal since 4.2, still elevated 26 Aug (Nadia). Roughly two thirds "phone never goes off", one third "gone before I could answer". No counts shared.
+- [Source] Priya: probably seasonal, look in September, don't let it become a revert-4.2 debate. Unverified; no data presented.
+- [Source] Marcus wants to regroup on 4.2 after my first week. Nadia will have the ticket breakdown.
+- [Guess] 1: the 60s wait turns 61-90s answers into misses ("gone before I could answer").
+- [Guess] 2a: proximity outweighing acceptance history pushes far, strong-record responders down the order. 2b: misses lower rank, so fewer pings. Together they could explain "never goes off", but the 4.2 change also weakens 2b.
+- To test: Ravi's taken/turned-down/missed split before and after 12 Aug; pings per responder; the same weeks last year; Nadia's tickets by responder distance; the actual weights from Wen Li.
+- Open and unowned: Availability Confidence status; which Q3 commitments stand (Priya says the Helen conversation never happened); a written description of how pings are ranked (Wen is the source); filter-persistence tickets ([Source] cosmetic noise per Priya).
+- Roadmap items against a numbered release are locked; changes go through Helen. Where sources disagree or are silent, say so.
