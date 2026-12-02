@@ -32,6 +32,9 @@ Labels: **[Fact]** = stated in a wiki page, database row or the handoff doc. **[
 - I'm the new PM for Rook Dispatch. I arrived after Release 4.2 shipped and wasn't there for any of it. [Guess] I started the week of 24 Aug 2026 (inferred from Marcus's 28 Aug comment).
 - Now: getting oriented and working out what is behind the ticket spike since 4.2. So far that is reading and listing hypotheses; nothing is checked against data.
 - Help me by keeping facts, claims and guesses separate and saying which is which. Don't hand me a conclusion the sources don't support.
+- About me (my own words, not checked against any file): 3 years as a PM, previously in sales and revenue software. Business-focused and strong at complex problems. Weaker on complex technical and numerical detail, which can overwhelm me, both the volume and the unfamiliar terms. I need accuracy and simplicity.
+- How to answer me: short and visual, with tables. Explain a mechanism in plain words, not jargon. Challenge my assumptions and conclusions by default, and also follow my lead once I've decided.
+- First-quarter goals: [Guess] a working draft that Helen and Marcus have not asked for. (1) Days 1-30: explain the 4.2 ticket spike with data, with a stopping rule agreed up front. (2) Days 15-45: reset the roadmap with Helen, marking each Q3 item shipped, dropped or re-committed. (3) Days 30-60: write a one-page plain-language description of how Dispatch ranks responders, reviewed by Wen Li. Goal 3 may need to start earlier because it feeds Goal 1. Any revert-or-tune decision on 4.2 comes after Goal 1.
 - Not set yet: a deadline, a plan file, a first deliverable.
 
 ### Company and products
