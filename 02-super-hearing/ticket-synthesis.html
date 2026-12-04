@@ -1,4 +1,4 @@
-<title>Ticket Synthesis</title>
+<title>Tickets and Pings</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500&display=swap">
 <style>
@@ -10,7 +10,7 @@
   --s-bg:#eceef2; --s-fg:#4d5668; --s-bar:#8d95a5;
   --f-bg:#fbefd5; --f-fg:#7a4f08; --f-bar:#d99a2b;
   --b-bg:#ece6fa; --b-fg:#4b3a8f; --b-bar:#8a6fd1;
-  --tag-bg:#fbefd5; --tag-fg:#7a4f08;
+  --m-bar:#d4574d; --tag-bg:#fbefd5; --tag-fg:#7a4f08;
   --hi-bg:#fbe3e1; --hi-fg:#9b2a22; --md-bg:#fbefd5; --md-fg:#7a4f08; --lo-bg:#e6e9ef; --lo-fg:#4d5668;
   --head:'Space Grotesk',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
 }
@@ -21,7 +21,7 @@
   --s-bg:#232936; --s-fg:#b2bacb; --s-bar:#737d90;
   --f-bg:#3a2d12; --f-fg:#f0c675; --f-bar:#e0a84a;
   --b-bg:#2a2347; --b-fg:#c4b5f2; --b-bar:#a48ae6;
-  --tag-bg:#3a2d12; --tag-fg:#f0c675;
+  --m-bar:#e8776d; --tag-bg:#3a2d12; --tag-fg:#f0c675;
   --hi-bg:#3c1f1d; --hi-fg:#f2a49d; --md-bg:#3a2d12; --md-fg:#f0c675; --lo-bg:#232936; --lo-fg:#b2bacb;
   color-scheme:dark}}
 :root[data-theme="dark"]{
@@ -31,7 +31,7 @@
   --s-bg:#232936; --s-fg:#b2bacb; --s-bar:#737d90;
   --f-bg:#3a2d12; --f-fg:#f0c675; --f-bar:#e0a84a;
   --b-bg:#2a2347; --b-fg:#c4b5f2; --b-bar:#a48ae6;
-  --tag-bg:#3a2d12; --tag-fg:#f0c675;
+  --m-bar:#e8776d; --tag-bg:#3a2d12; --tag-fg:#f0c675;
   --hi-bg:#3c1f1d; --hi-fg:#f2a49d; --md-bg:#3a2d12; --md-fg:#f0c675; --lo-bg:#232936; --lo-fg:#b2bacb;
   color-scheme:dark}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55;
@@ -95,10 +95,18 @@ ul.lim li{margin:4px 0}
 .f1{fill:var(--a-bar)} .f2{fill:var(--d-bar)} .f3{fill:var(--f-bar)} .f4{fill:var(--s-bar)}
 .legend .l4::before{background:var(--b-bar)}
 .f5{fill:var(--b-bar)}
+.chart text.miss{fill:var(--m-bar);font-weight:500}
+.chart text.val{fill:var(--fg)}
+.f-taken{fill:var(--d-bar)} .f-down{fill:var(--s-bar)} .f-miss{fill:var(--m-bar)}
+.f-before{fill:var(--s-bar)} .f-fall{fill:var(--f-bar)} .f-gain{fill:var(--d-bar)}
+.legend .l-taken::before{background:var(--d-bar)} .legend .l-miss::before{background:var(--m-bar)}
+.legend .l-fall::before{background:var(--f-bar)} .legend .l-gain::before{background:var(--d-bar)}
+.legend .l-heat::before{background:var(--a-bar)}
+.legend .l-ring::before{background:transparent;border:2px solid var(--m-bar)}
 </style>
 <main>
-<h1>Ticket synthesis</h1>
-<p class="sub">All 155 support tickets from 29 June to 7 September 2026, grouped by theme and split at the 4.2 release on 12 August: 48 tickets before and 107 after. Layered with the pings, responders and travel-time tables. Counts come from the database <span class="src">Fact</span>. The grouping, severity, priority and "reading" notes are my own <span class="src">Guess</span>.</p>
+<h1>Tickets and pings synthesis</h1>
+<p class="sub">All 155 support tickets from 29 June to 7 September 2026, grouped by theme and split at the 4.2 release on 12 August: 48 tickets before and 107 after. Layered with the pings (1,696 from 29 June to 6 September), responders and travel-time tables. Counts come from the database <span class="src">Fact</span>. The grouping, severity, priority and "reading" notes are my own <span class="src">Guess</span>.</p>
 
 <h2>Executive summary</h2>
 <div class="exec">
@@ -156,12 +164,6 @@ ul.lim li{margin:4px 0}
 </table>
 </div>
 <p class="note"><b>Fact</b> that handlers' dots come from the database, and the themes are approximate (from subject lines). <b>Guess</b> that quiet-phone ticket volume reflects repeat filing: the data can't say whether Pruitt and Okafor filed more because their problem is worse or because they are more diligent filers.</p>
-
-<h2>Pings per responder by week</h2>
-<p class="sub">Average pings a week for the four responders who went quiet (Farlight, The Undertow, Vesper, Meteor Mite), against The Gale, who shares an area with Meteor Mite.</p>
-<div class="wrap chart"><svg id="weekly" viewBox="0 0 960 270" role="img" aria-label="Weekly pings. The four average about 12 a week until the week of 10 August, then 10.8, 4, 1.5 and 0.75. The Gale goes from about 13 to 21."></svg></div>
-<div class="legend"><span class="l4">Average of the four</span><span class="l2">The Gale</span></div>
-<p class="note"><b>Reading <span class="src">Fact</span>:</b> both lines sit at about 12 to 13 pings a week for six weeks. After release the four fall week after week while The Gale climbs, so the gap widens every week. The 10 August week includes 2 days before the release, which is why the four's first bar is not lower. The reason is not in this data <span class="src">Guess</span>.</p>
 
 <h2>Tickets per week</h2>
 <div class="trend" role="img" aria-label="Weekly ticket counts stacked by theme. Six weeks before 4.2 had 5 to 9 tickets. After 4.2: 21, 27, 32, 25, then 4 in a partial week.">
@@ -289,6 +291,38 @@ ul.lim li{margin:4px 0}
 </table>
 </div>
 
+<h2>What the pings show</h2>
+<div class="exec">
+  <p class="findlabel">The finding</p>
+  <p class="finding">The same number of pings go out each week, but far more of them now go unanswered, and four responders have almost stopped receiving them.</p>
+  <ul>
+    <li><b>Same volume:</b> 170 to 176 pings a week before 4.2 and 158 to 177 after. Nothing like a drop in total.</li>
+    <li><b>Misses jump at release:</b> 2 to 6 missed pings a week before, then 38 in the release week, easing to 28, 24 and 21. Still about five times the old level.</li>
+    <li><b>Share taken falls, then partly recovers:</b> about 77% before 4.2, 54% in the release week, then 66%, 67% and 73%. It has not got back to 77%.</li>
+    <li><b>Pings moved between people:</b> Farlight, The Undertow, Vesper and Meteor Mite lost about two thirds or more of their weekly pings. Ten other responders gained 15% to 43%.</li>
+    <li><b>The four never recover:</b> their pings fall every week after release, down to 0 to 1 by the week of 31 August.</li>
+  </ul>
+  <p class="caveat">Limits: only ten weeks of data and no earlier year. 4.2 changed the ranking weights and the ping wait together, so the data can't separate them. Why these four, and not others, is not in this data.</p>
+</div>
+
+<h2>Weekly outcomes, whole network</h2>
+<p class="sub">Each bar is every ping sent that week, split by what happened to it. The red segment is missed pings.</p>
+<div class="wrap chart"><svg id="net" viewBox="0 0 960 330" role="img" aria-label="Weekly pings by outcome. About 172 pings a week throughout. Missed pings go from 2 to 6 a week to 38 in the week of 10 August, then 28, 24 and 21."></svg></div>
+<div class="legend"><span class="l-taken">Taken</span><span>Turned down</span><span class="l-miss">Missed</span></div>
+<p class="note"><b>Reading <span class="src">Fact</span>:</b> the bar height barely moves, so the change is in what happens to pings, not how many go out. Turned-down pings also fell after the release week (24 to 30 a week against 34 to 39 before). <b><span class="src">Guess</span></b> that some pings that would have been turned down now time out as misses. That is not tested. The 10 August week includes 2 days before the release.</p>
+
+<h2>Pings per responder, week by week</h2>
+<p class="sub">Each cell is the number of pings that responder received that week. Darker means more. A red outline means 3 or more of those pings were missed.</p>
+<div class="wrap chart"><svg id="heat" viewBox="0 0 960 520" role="img" aria-label="Heat grid of weekly pings for 16 responders. Four responders fade from about 12 a week to 0 or 1 after release. Ten others get darker."></svg></div>
+<div class="legend"><span class="l-heat">More pings</span><span class="l-ring">3 or more missed that week</span></div>
+<p class="note"><b>Reading <span class="src">Fact</span>:</b> the top four rows fade out from the release week on, and are the only rows that do. The red outlines cluster in the release week, but they appear on the winners too: The Gale and Stormwrack have 3 missed that week and still rise. Weeks with no pings aren't in the data and show as 0.</p>
+
+<h2>Before and after, per responder</h2>
+<p class="sub">Average pings a week before 4.2 (grey) and after (colour), sorted from the biggest fall to the biggest rise.</p>
+<div class="wrap chart"><svg id="ba" viewBox="0 0 960 500" role="img" aria-label="Pings per week before and after 4.2 for 16 responders, from Farlight down 75 percent to The Gale up 43 percent."></svg></div>
+<div class="legend"><span>Before 4.2 (29 Jun to 11 Aug)</span><span class="l-fall">After, fell</span><span class="l-gain">After, rose</span></div>
+<p class="note"><b>Reading <span class="src">Fact</span>:</b> the group that fell is small and the fall is sharp. Everyone else rose. <b><span class="src">Guess</span></b> that the pings the four lost went to the ten who gained. Total volume is flat, which fits, but the data doesn't show which pings went where.</p>
+
 <h2>Limits</h2>
 <ul class="lim">
   <li>Every ticket is written by a handler. What responders experienced is secondhand.</li>
@@ -377,26 +411,97 @@ ul.lim li{margin:4px 0}
   s3.appendChild(el("line",{x1:rx3,x2:rx3,y1:TT-8,y2:TT+who.length*RH,"class":"rel"}));
   s3.appendChild(el("text",{x:rx3-6,y:TT-14,"text-anchor":"end","class":"lab"},"4.2 released 12 Aug"));
 
-  // weekly pings: average of the four vs The Gale
+})();
+</script>
+<script>
+(function(){
+  var NS="http://www.w3.org/2000/svg";
+  function el(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e}
   var wk=["29 Jun","6 Jul","13 Jul","20 Jul","27 Jul","3 Aug","10 Aug","17 Aug","24 Aug","31 Aug"];
-  var four=[12.3,12,12,12.5,12.5,12.3,10.8,4,1.5,0.8];
-  var gale=[13,12,13,14,13,13,15,17,20,21];
-  var s2=document.getElementById("weekly"),W=910,X=34,T=24,H=200,Y=22,gw=W/10;
-  function yy(v){return T+H-v*H/Y}
-  for(v=0;v<=20;v+=5){s2.appendChild(el("line",{x1:X,x2:X+W,y1:yy(v),y2:yy(v),"class":"grid"}));s2.appendChild(el("text",{x:X-8,y:yy(v)+4,"text-anchor":"end"},v))}
-  for(i=0;i<10;i++){
-    var gx=X+i*gw,bwid=gw*0.34;
-    var g2=el("g",{});
-    g2.appendChild(el("title",{},"Week of "+wk[i]+"\nAverage of the four: "+four[i]+"\nThe Gale: "+gale[i]));
-    g2.appendChild(el("rect",{x:gx+gw*0.12,y:yy(four[i]),width:bwid,height:four[i]*H/Y,"class":"f5"}));
-    g2.appendChild(el("rect",{x:gx+gw*0.12+bwid+2,y:yy(gale[i]),width:bwid,height:gale[i]*H/Y,"class":"f2"}));
-    g2.appendChild(el("text",{x:gx+gw*0.12+bwid/2,y:yy(four[i])-4,"text-anchor":"middle"},four[i]));
-    g2.appendChild(el("text",{x:gx+gw*0.12+bwid*1.5+2,y:yy(gale[i])-4,"text-anchor":"middle"},gale[i]));
-    s2.appendChild(g2);
-    s2.appendChild(el("text",{x:gx+gw/2,y:T+H+16,"text-anchor":"middle"},wk[i]));
-  }
-  var rx2=X+6*gw+gw*0.29;
-  s2.appendChild(el("line",{x1:rx2,x2:rx2,y1:T,y2:T+H,"class":"rel","stroke-dasharray":"4 3"}));
-  s2.appendChild(el("text",{x:rx2-6,y:T-8,"text-anchor":"end","class":"lab"},"4.2 released 12 Aug"));
+  var v,i;
+
+  // 1. network weekly outcomes
+  var net=[[132,37,3],[131,35,4],[133,35,6],[132,39,5],[132,34,4],[134,36,2],[96,43,38],[104,26,28],[108,30,24],[120,24,21]];
+  var s=document.getElementById("net"),X=60,W=880,T=24,H=220,Y=200,gw=W/10;
+  function y(v){return T+H-v*H/Y}
+  for(v=0;v<=200;v+=50){s.appendChild(el("line",{x1:X,x2:X+W,y1:y(v),y2:y(v),"class":"grid"}));s.appendChild(el("text",{x:X-8,y:y(v)+4,"text-anchor":"end"},v))}
+  net.forEach(function(r,k){
+    var tot=r[0]+r[1]+r[2],base=0,g=el("g",{}),bx=X+k*gw+gw*0.2,bw=gw*0.6;
+    g.appendChild(el("title",{},"Week of "+wk[k]+"\n"+tot+" pings\nTaken: "+r[0]+" ("+Math.round(r[0]*100/tot)+"%)\nTurned down: "+r[1]+"\nMissed: "+r[2]));
+    [["f-taken",r[0]],["f-down",r[1]],["f-miss",r[2]]].forEach(function(p){
+      g.appendChild(el("rect",{x:bx,y:y(base+p[1]),width:bw,height:p[1]*H/Y,"class":p[0]}));base+=p[1]});
+    s.appendChild(g);
+    s.appendChild(el("text",{x:bx+bw/2,y:y(tot)-5,"text-anchor":"middle","class":"val"},tot));
+    s.appendChild(el("text",{x:X+k*gw+gw/2,y:T+H+16,"text-anchor":"middle"},wk[k]));
+    s.appendChild(el("text",{x:X+k*gw+gw/2,y:T+H+36,"text-anchor":"middle","class":"miss"},r[2]));
+    s.appendChild(el("text",{x:X+k*gw+gw/2,y:T+H+54,"text-anchor":"middle","class":"val"},Math.round(r[0]*100/tot)+"%"));
+  });
+  s.appendChild(el("text",{x:X-8,y:T+H+36,"text-anchor":"end","class":"miss"},"Missed"));
+  s.appendChild(el("text",{x:X-8,y:T+H+54,"text-anchor":"end"},"Taken"));
+  var rx=X+6*gw+gw*0.29;
+  s.appendChild(el("line",{x1:rx,x2:rx,y1:T-4,y2:T+H,"class":"rel","stroke-dasharray":"4 3"}));
+  s.appendChild(el("text",{x:rx-6,y:T-8,"text-anchor":"end","class":"lab"},"4.2 released 12 Aug"));
+
+  // 2. heat grid: weekly pings and missed per responder
+  var R=[["Farlight","12,12,11,12,13,12,10,3,1,0","0,0,1,1,0,1,4,2,1,0"],
+  ["The Undertow","12,11,12,13,12,12,11,4,1,1","0,0,1,0,0,0,5,2,1,1"],
+  ["Vesper","14,13,15,14,13,14,12,5,2,1","0,1,1,0,1,0,4,3,1,1"],
+  ["Meteor Mite","11,12,10,11,12,11,10,4,2,1","0,0,0,1,1,0,4,2,1,1"],
+  ["Corporal Ashgrove","10,11,10,9,10,10,10,8,7,7","0,0,1,0,0,0,1,1,1,1"],
+  ["Halfmoon","11,10,11,12,11,11,11,9,8,8","0,0,0,0,0,0,2,2,1,0"],
+  ["Sgt. Bulwark","9,9,10,9,8,9,10,10,11,11","0,0,0,0,0,0,2,1,2,2"],
+  ["The Longcast","7,7,8,7,7,7,8,8,9,9","0,1,0,0,0,0,1,1,2,1"],
+  ["The Drift","6,6,7,6,6,6,7,7,8,8","0,0,0,0,0,1,2,1,1,1"],
+  ["Cindermark","9,9,8,10,9,9,10,11,12,12","0,0,1,0,0,0,1,1,2,1"],
+  ["Nightwell","15,14,15,16,15,15,16,18,20,21","1,0,1,1,0,0,2,2,2,2"],
+  ["Ironvale","8,8,9,8,7,8,9,10,11,12","0,0,0,0,1,0,1,2,2,2"],
+  ["Stormwrack","13,13,12,14,13,13,14,16,18,19","0,0,0,0,0,0,3,2,2,2"],
+  ["Captain Vantage","12,13,12,11,12,12,13,15,17,18","0,1,0,1,0,0,1,2,1,2"],
+  ["Sgt. Falkirk","10,10,11,10,9,10,11,13,15,16","1,1,0,0,0,0,2,2,2,2"],
+  ["The Gale","13,12,13,14,13,13,15,17,20,21","1,0,0,1,1,0,3,2,2,2"]];
+  var h=document.getElementById("heat"),LX=150,CW=66,CH=24,TT=40,gapAt={4:1,6:1};
+  var yy=TT;
+  wk.forEach(function(w,k){h.appendChild(el("text",{x:LX+k*CW+CW/2,y:TT-14,"text-anchor":"middle"},w))});
+  var labels={0:"Lost about two thirds or more",4:"Fell about a fifth",6:"Gained pings"},starts=[0,4,6],ys={};
+  R.forEach(function(r,ri){
+    if(gapAt[ri])yy+=14;
+    ys[ri]=yy;
+    h.appendChild(el("text",{x:LX-10,y:yy+CH/2+4,"text-anchor":"end"},r[0]));
+    var p=r[1].split(","),m=r[2].split(",");
+    for(var c=0;c<10;c++){
+      var n=+p[c],g=el("g",{});
+      g.appendChild(el("title",{},r[0]+", week of "+wk[c]+"\n"+n+" pings, "+m[c]+" missed"));
+      g.appendChild(el("rect",{x:LX+c*CW+1,y:yy+1,width:CW-2,height:CH-2,rx:3,fill:"var(--a-bar)","fill-opacity":(n/22*0.62+0.02).toFixed(2)}));
+      if(+m[c]>=3)g.appendChild(el("rect",{x:LX+c*CW+1,y:yy+1,width:CW-2,height:CH-2,rx:3,fill:"none",stroke:"var(--m-bar)","stroke-width":2}));
+      g.appendChild(el("text",{x:LX+c*CW+CW/2,y:yy+CH/2+4,"text-anchor":"middle","class":"val"},n));
+      h.appendChild(g);
+    }
+    yy+=CH;
+  });
+  starts.forEach(function(si){h.appendChild(el("text",{x:LX+10*CW+10,y:ys[si]+CH/2+4},labels[si]))});
+  var hx=LX+6*CW+CW*0.29;
+  h.appendChild(el("line",{x1:hx,x2:hx,y1:TT-6,y2:yy,"class":"rel","stroke-dasharray":"4 3"}));
+  h.appendChild(el("text",{x:hx-6,y:TT-28,"text-anchor":"end","class":"lab"},"4.2 released 12 Aug"));
+  h.setAttribute("viewBox","0 0 960 "+(yy+16));
+
+  // 3. before / after per responder
+  var B=[["Farlight",11.9,3.0],["The Undertow",11.9,3.8],["Vesper",13.7,4.6],["Meteor Mite",11.1,3.8],["Corporal Ashgrove",10.0,7.8],["Halfmoon",11.0,8.9],["Sgt. Bulwark",9.1,10.5],["The Longcast",7.2,8.6],["The Drift",6.2,7.5],["Cindermark",9.1,11.3],["Nightwell",15.1,18.9],["Ironvale",8.1,10.5],["Stormwrack",13.0,17.0],["Captain Vantage",12.1,15.9],["Sgt. Falkirk",10.0,14.0],["The Gale",13.0,18.6]];
+  var b=document.getElementById("ba"),BX=150,BW=620,RH=28,BT=16,sc=BW/22;
+  [0,5,10,15,20].forEach(function(t){b.appendChild(el("line",{x1:BX+t*sc,x2:BX+t*sc,y1:BT-4,y2:BT+B.length*RH,"class":"grid"}));b.appendChild(el("text",{x:BX+t*sc,y:BT+B.length*RH+16,"text-anchor":"middle"},t))});
+  b.appendChild(el("text",{x:BX+BW/2,y:BT+B.length*RH+34,"text-anchor":"middle"},"Pings per week"));
+  b.appendChild(el("text",{x:BX+BW+70,y:BT-4,"text-anchor":"middle","class":"lab"},"Change"));
+  B.forEach(function(r,k){
+    var cy=BT+k*RH,ch=Math.round((r[2]/r[1]-1)*100),fall=ch<0,g=el("g",{});
+    g.appendChild(el("title",{},r[0]+"\nBefore: "+r[1]+" a week\nAfter: "+r[2]+" a week ("+(ch>0?"+":"")+ch+"%)"));
+    g.appendChild(el("rect",{x:BX,y:cy+3,width:r[1]*sc,height:9,rx:2,"class":"f-before"}));
+    g.appendChild(el("rect",{x:BX,y:cy+13,width:r[2]*sc,height:9,rx:2,"class":fall?"f-fall":"f-gain"}));
+    g.appendChild(el("rect",{x:0,y:cy,width:960,height:RH,fill:"transparent"}));
+    b.appendChild(g);
+    b.appendChild(el("text",{x:BX-10,y:cy+RH/2+4,"text-anchor":"end"},r[0]));
+    b.appendChild(el("text",{x:BX+r[1]*sc+5,y:cy+12},r[1]));
+    b.appendChild(el("text",{x:BX+r[2]*sc+5,y:cy+22,"class":"val"},r[2]));
+    b.appendChild(el("text",{x:BX+BW+70,y:cy+RH/2+4,"text-anchor":"middle","class":"lab"},(ch>0?"+":"−")+Math.abs(ch)+"%"));
+  });
+  b.setAttribute("viewBox","0 0 960 "+(BT+B.length*RH+44));
 })();
 </script>
