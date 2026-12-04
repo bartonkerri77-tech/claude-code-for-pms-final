@@ -94,6 +94,13 @@ Labels: **[Fact]** = stated in a wiki page, database row or the handoff doc. **[
 - [Fact] Seasonality can't be tested (no prior year). Callouts dipped 9% to 21% after 4.2, which partly supports Priya's claim, but it can't be separated from the release.
 - [Guess] Distance (2a) is weak: it doesn't separate winners from losers. Misses alone (2b) don't either, since the four's miss totals (7 to 9) are close to the others' (4 to 9). The weights and the recent-acceptance window are the next thing to get from Wen Li.
 
+### Module 2 wrap-up (what the pings, location and code added)
+- [Fact] Each of 15 areas has one responder the system puts 5 min away (two in Eastgate) and 2 to 4 at 14 min; only responders within 14 min were ever pinged. The nearest got the first ping 80% of the time before 4.2 and 61% after; first pings to a 14-min responder were never taken before (0 of 172) and 30% after. Pings for the four's home areas went to neighbours.
+- [Fact] From the routing code: proximity weight 0.45 to 0.60, recent acceptance 0.40 to 0.25, ping wait 90 to 60s. A decline or a miss costs 0.12, a take adds 0.08, and nothing eases the score back (a 2019 TODO).
+- [Fact] Interviews and tickets cover mostly different people: Kip, Aunt Dot and Halloran filed no tickets, and two handlers (Pruitt, Okafor) filed 23 of the 33 quiet-phone tickets.
+- [Guess] Ranked: (1) the 60s wait creates misses, (2) misses sink the same responders, (3) proximity reweighting. Draft one-pager and a recommended test (restore 90s on its own) are in `02-super-hearing/strategy-one-pager.html`; owners and dates (11, 16, 23 Sep) are my proposals, not agreed.
+- Open: live acceptance scores and answer times (Wen Li, Ravi), last year's baseline, Nadia's ticket breakdown, whether a miss costing the same as a decline was intended.
+
 ### Confidence check (end of Module 1)
 - Firmest: what 4.2 changed, who's who, and what Priya's handoff says. Hypothesis 1 (the 60s wait) is the best supported guess; 2a is medium-low and 2b is low.
 - Biggest gaps: the ranking weights are unknown and there is no last-year baseline (data runs 29 Jun to 7 Sep only). The database is now read; see the next block.
