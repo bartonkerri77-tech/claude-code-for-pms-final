@@ -1,0 +1,246 @@
+<title>Ticket Synthesis</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500&display=swap">
+<style>
+/* Layout: one reading column. Executive summary, weekly trend as stacked bars, grouped table with before/after counts, severity and priority, then responders, interview cross-check and limits. Five groups carry quiet hues. */
+:root{
+  --bg:#f7f8fa; --fg:#1d2330; --muted:#5d6678; --line:#dde1e8; --card:#ffffff;
+  --a-bg:#e4edfb; --a-fg:#1d4f9a; --a-bar:#3b7bd8;
+  --d-bg:#e2f2e8; --d-fg:#1f6a3d; --d-bar:#3f9b64;
+  --s-bg:#eceef2; --s-fg:#4d5668; --s-bar:#8d95a5;
+  --f-bg:#fbefd5; --f-fg:#7a4f08; --f-bar:#d99a2b;
+  --b-bg:#ece6fa; --b-fg:#4b3a8f; --b-bar:#8a6fd1;
+  --tag-bg:#fbefd5; --tag-fg:#7a4f08;
+  --hi-bg:#fbe3e1; --hi-fg:#9b2a22; --md-bg:#fbefd5; --md-fg:#7a4f08; --lo-bg:#e6e9ef; --lo-fg:#4d5668;
+  --head:'Space Grotesk',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#13171f; --fg:#e6e9f0; --muted:#9aa3b5; --line:#2b3140; --card:#1a1f2a;
+  --a-bg:#1b2c47; --a-fg:#9cc2f5; --a-bar:#5b95e6;
+  --d-bg:#17301f; --d-fg:#8fd3a7; --d-bar:#4fae76;
+  --s-bg:#232936; --s-fg:#b2bacb; --s-bar:#737d90;
+  --f-bg:#3a2d12; --f-fg:#f0c675; --f-bar:#e0a84a;
+  --b-bg:#2a2347; --b-fg:#c4b5f2; --b-bar:#a48ae6;
+  --tag-bg:#3a2d12; --tag-fg:#f0c675;
+  --hi-bg:#3c1f1d; --hi-fg:#f2a49d; --md-bg:#3a2d12; --md-fg:#f0c675; --lo-bg:#232936; --lo-fg:#b2bacb;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#13171f; --fg:#e6e9f0; --muted:#9aa3b5; --line:#2b3140; --card:#1a1f2a;
+  --a-bg:#1b2c47; --a-fg:#9cc2f5; --a-bar:#5b95e6;
+  --d-bg:#17301f; --d-fg:#8fd3a7; --d-bar:#4fae76;
+  --s-bg:#232936; --s-fg:#b2bacb; --s-bar:#737d90;
+  --f-bg:#3a2d12; --f-fg:#f0c675; --f-bar:#e0a84a;
+  --b-bg:#2a2347; --b-fg:#c4b5f2; --b-bar:#a48ae6;
+  --tag-bg:#3a2d12; --tag-fg:#f0c675;
+  --hi-bg:#3c1f1d; --hi-fg:#f2a49d; --md-bg:#3a2d12; --md-fg:#f0c675; --lo-bg:#232936; --lo-fg:#b2bacb;
+  color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55;
+  padding-block:32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:960px;margin:0 auto}
+h1{font-family:var(--head);font-weight:500;font-size:28px;line-height:1.2;margin:0 0 6px;text-wrap:balance}
+h2{font-family:var(--head);font-weight:500;font-size:18px;margin:32px 0 10px}
+.sub{color:var(--muted);margin:0 0 20px;max-width:68ch}
+.src{display:inline-block;font-size:12px;padding:1px 7px;border-radius:4px;background:var(--s-bg);color:var(--s-fg)}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:900px}
+table.narrow{min-width:620px}
+th{font-weight:500;text-align:left;color:var(--muted);padding:9px 12px;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+td{padding:9px 12px;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+td.n,th.n{text-align:center;font-variant-numeric:tabular-nums}
+td.n{font-weight:500}
+tr.g td{font-family:var(--head);font-weight:500;font-size:14px;border-bottom:none}
+tr.a td{background:var(--a-bg);color:var(--a-fg)}
+tr.b td{background:var(--b-bg);color:var(--b-fg)}
+tr.f td{background:var(--f-bg);color:var(--f-fg)}
+tr.d td{background:var(--d-bg);color:var(--d-fg)}
+tr.s td{background:var(--s-bg);color:var(--s-fg)}
+.chip{display:inline-block;font-size:12px;font-weight:500;padding:1px 8px;border-radius:4px;white-space:nowrap}
+.sev-h{background:var(--hi-bg);color:var(--hi-fg)}
+.sev-m{background:var(--md-bg);color:var(--md-fg)}
+.sev-l{background:var(--lo-bg);color:var(--lo-fg)}
+.sev-u{border:1px dashed var(--muted);color:var(--muted)}
+.p1{background:var(--fg);color:var(--bg)}
+.p2{border:1px solid var(--fg);color:var(--fg)}
+.p3{border:1px solid var(--line);color:var(--muted)}
+.ho{border:1px dashed var(--muted);color:var(--muted)}
+.exec{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:0 0 8px}
+.exec .finding{font-family:var(--head);font-weight:500;font-size:18px;line-height:1.4;margin:0 0 6px;text-wrap:balance}
+.exec .findlabel{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.exec ul{margin:14px 0 0;padding-left:20px}
+.exec li{margin:6px 0;max-width:72ch}
+.exec .caveat{color:var(--muted);font-size:13.5px;margin:10px 0 0;max-width:72ch}
+.trend{display:grid;gap:6px;margin:0 0 10px}
+.row{display:grid;grid-template-columns:92px minmax(0,1fr) 40px;align-items:center;gap:10px;font-size:13px}
+.row.rel{background:var(--a-bg);border-radius:6px;padding:2px 4px;margin:0 -4px}
+.bar{display:flex;height:16px;border-radius:3px;overflow:hidden;background:transparent}
+.bar i{display:block;height:100%}
+.c1{background:var(--a-bar)} .c2{background:var(--d-bar)} .c3{background:var(--f-bar)} .c4{background:var(--s-bar)} .c5{background:var(--b-bar)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--s-bar)}
+.legend .l1::before{background:var(--a-bar)} .legend .l2::before{background:var(--d-bar)} .legend .l3::before{background:var(--f-bar)} .legend .l5::before{background:var(--b-bar)}
+.note{color:var(--muted);font-size:13px;max-width:70ch;margin:12px 0 0}
+dl.key{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:10px 0 0;font-size:13.5px;max-width:78ch}
+dl.key dt{margin:0}
+dl.key dd{margin:0;color:var(--muted)}
+ul.lim{margin:8px 0 0;padding-left:20px;max-width:70ch}
+ul.lim li{margin:4px 0}
+</style>
+<main>
+<h1>Ticket synthesis</h1>
+<p class="sub">All 155 support tickets from 29 June to 7 September 2026, grouped by theme and split at the 4.2 release on 12 August: 48 tickets before and 107 after. Layered with the pings, responders and travel-time tables. Counts come from the database <span class="src">Fact</span>. The grouping, severity, priority and "reading" notes are my own <span class="src">Guess</span>.</p>
+
+<h2>Executive summary</h2>
+<div class="exec">
+  <p class="findlabel">The finding</p>
+  <p class="finding">The trouble after 4.2 is two complaints that did not exist before 12 August: callouts gone before responders can answer (15 tickets) and responders going quiet (32 tickets). The pings table confirms it: four responders lost about two thirds or more of their pings, while ten others gained.</p>
+  <ul>
+    <li><b>Volume:</b> about 7.6 tickets a week before 4.2 and 27.7 after, roughly 3.6 times as many. The jump starts in the release week. Both ping themes have zero tickets before 12 August and 45 after (42% of post-launch tickets), all still open.</li>
+    <li><b>The four:</b> pings a week, before to after 12 August: Farlight 11.9 to 3.0, The Undertow 11.9 to 3.8, Vesper 13.7 to 4.6, Meteor Mite 11.1 to 3.8. Only Farlight and The Undertow are named in quiet tickets. Vesper and Meteor Mite show up through the interviews (Dot, Kip), so the tickets undercount.</li>
+    <li><b>Pings moved, not vanished:</b> total pings a week barely changed (about 173 to 165). Ten other responders gained 15% to 43%, The Gale most. Corporal Ashgrove and Halfmoon, named in tickets, fell only about 20%.</li>
+    <li><b>Missed pings and acceptance:</b> missed pings went from about 4 a week to about 30. Taken pings fell from 77% to 64%, and the rate fell for all 16 responders.</li>
+    <li><b>Distance does not sort winners from losers:</b> Meteor Mite and The Gale share Eastgate and the same 33-minute travel estimate, yet one collapsed and the other rose. Farlight has the shortest estimate of all 16 and still collapsed.</li>
+    <li><b>Old complaints stopped:</b> six "pinged for a far-away job" tickets and three duplicate-notification tickets before 4.2, none after. Absence of tickets is not proof.</li>
+    <li><b>Not only pings:</b> filter, console and Supply tickets also rose, many repeating earlier wording. Pings explain 42% of the surge, not all of it.</li>
+    <li><b>Next step:</b> ask Wen Li for the ranking weights and how far back "recent acceptance" looks. The data can't say why these four, and not others, lost their pings.</li>
+  </ul>
+  <p class="caveat">Limits: tickets and pings show the symptom, not the cause. Handlers write the tickets, not responders. The data has no earlier year, so seasonality can't be tested here.</p>
+</div>
+
+<h2>Tickets per week</h2>
+<div class="trend" role="img" aria-label="Weekly ticket counts stacked by theme. Six weeks before 4.2 had 5 to 9 tickets. After 4.2: 21, 27, 32, 25, then 4 in a partial week.">
+  <div class="row"><span>29 Jun</span><div class="bar"><i class="c4" style="width:21.9%"></i></div><b>7</b></div>
+  <div class="row"><span>6 Jul</span><div class="bar"><i class="c4" style="width:25%"></i></div><b>8</b></div>
+  <div class="row"><span>13 Jul</span><div class="bar"><i class="c4" style="width:28.1%"></i></div><b>9</b></div>
+  <div class="row"><span>20 Jul</span><div class="bar"><i class="c4" style="width:15.6%"></i></div><b>5</b></div>
+  <div class="row"><span>27 Jul</span><div class="bar"><i class="c4" style="width:28.1%"></i></div><b>9</b></div>
+  <div class="row"><span>3 Aug</span><div class="bar"><i class="c4" style="width:25%"></i></div><b>8</b></div>
+  <div class="row rel"><span>10 Aug</span><div class="bar"><i class="c1" style="width:21.9%"></i><i class="c3" style="width:9.4%"></i><i class="c4" style="width:34.4%"></i></div><b>21</b></div>
+  <div class="row"><span>17 Aug</span><div class="bar"><i class="c1" style="width:9.4%"></i><i class="c2" style="width:25%"></i><i class="c3" style="width:21.9%"></i><i class="c4" style="width:28.1%"></i></div><b>27</b></div>
+  <div class="row"><span>24 Aug</span><div class="bar"><i class="c1" style="width:6.3%"></i><i class="c5" style="width:3.1%"></i><i class="c2" style="width:37.5%"></i><i class="c3" style="width:6.3%"></i><i class="c4" style="width:46.9%"></i></div><b>32</b></div>
+  <div class="row"><span>31 Aug</span><div class="bar"><i class="c1" style="width:3.1%"></i><i class="c5" style="width:3.1%"></i><i class="c2" style="width:25%"></i><i class="c3" style="width:6.3%"></i><i class="c4" style="width:40.6%"></i></div><b>25</b></div>
+  <div class="row"><span>7 Sep</span><div class="bar"><i class="c2" style="width:6.3%"></i><i class="c4" style="width:6.3%"></i></div><b>4</b></div>
+</div>
+<div class="legend"><span class="l1">Gone before I could answer</span><span class="l2">Phone quiet</span><span class="l5">Both</span><span class="l3">Filters</span><span>Everything else</span></div>
+<p class="note">The highlighted week includes 2 tickets from 10 and 11 August, before 4.2 shipped on Wednesday 12 August. The 7 September week is partial: the data ends that Monday.</p>
+
+<h2>Tickets by category, before and after 4.2</h2>
+<div class="wrap">
+<table>
+<thead><tr><th style="width:21%">Category</th><th class="n" style="width:7%">Before</th><th class="n" style="width:7%">After</th><th class="n" style="width:12%">Per week</th><th class="n" style="width:9%">Severity</th><th class="n" style="width:9%">Priority</th><th>What the tickets say</th></tr></thead>
+<tbody>
+<tr class="g a"><td>New after 4.2</td><td class="n">0</td><td class="n">45</td><td class="n">0 to 11.7</td><td></td><td></td><td>Two themes with no tickets before 12 August. Two tickets belong to both.</td></tr>
+<tr><td>Gone before I could answer</td><td class="n">0</td><td class="n">15</td><td class="n">0 to 3.9</td><td class="n"><span class="chip sev-h">High</span></td><td class="n"><span class="chip p1">P1</span></td><td>"Phone buzzed, by the time i unlocked it, gone." "Thumb on the screen and it switched to someone else." 11 responders named, none more than twice.</td></tr>
+<tr><td>Phone quiet or uneven</td><td class="n">0</td><td class="n">32</td><td class="n">0 to 8.3</td><td class="n"><span class="chip sev-h">High</span></td><td class="n"><span class="chip p1">P1</span></td><td>"Nothing has come through since Friday 21 August." "About twelve a week before the middle of August, four in the past seven days." Four responders only.</td></tr>
+<tr class="g b"><td>Ping problems before 4.2</td><td class="n">14</td><td class="n">0</td><td class="n">2.2 to 0</td><td></td><td></td><td>None of these types appear after 12 August.</td></tr>
+<tr><td>Pinged for a far-away job</td><td class="n">6</td><td class="n">0</td><td class="n">1.0 to 0</td><td class="n"><span class="chip sev-m">Medium</span></td><td class="n"><span class="chip ho">Watch</span></td><td>"That is a good forty minutes from where he lives." Responders declined jobs outside their area, and one handler asked why the nearer responder was not pinged.</td></tr>
+<tr><td>Duplicate notifications</td><td class="n">3</td><td class="n">0</td><td class="n">0.5 to 0</td><td class="n"><span class="chip sev-l">Low</span></td><td class="n"><span class="chip ho">Watch</span></td><td>The same ping arriving twice. 4.2 shipped a fix for this.</td></tr>
+<tr><td>Other ping handling</td><td class="n">5</td><td class="n">0</td><td class="n">0.8 to 0</td><td class="n"><span class="chip sev-l">Low</span></td><td class="n"><span class="chip p3">P3</span></td><td>Accidental decline, a miss while out of signal, overnight pings, availability windows, late push on older phones.</td></tr>
+<tr class="g f"><td>Filters (shipped in 4.2)</td><td class="n">2</td><td class="n">14</td><td class="n">0.3 to 3.6</td><td></td><td></td><td>Requested before 4.2, in use after.</td></tr>
+<tr><td>Asks for saved filters</td><td class="n">2</td><td class="n">0</td><td class="n">0.3 to 0</td><td class="n"><span class="chip sev-l">Low</span></td><td class="n"><span class="chip ho">Done</span></td><td>"I set the same three filters every single shift."</td></tr>
+<tr><td>Reset without warning</td><td class="n">0</td><td class="n">4</td><td class="n">0 to 1.0</td><td class="n"><span class="chip sev-m">Medium</span></td><td class="n"><span class="chip p2">P2</span></td><td>Filters wiped after an update. Two handlers read the wrong list for a while and ask for a warning.</td></tr>
+<tr><td>Filters need more control</td><td class="n">0</td><td class="n">8</td><td class="n">0 to 2.1</td><td class="n"><span class="chip sev-l">Low</span></td><td class="n"><span class="chip p3">P3</span></td><td>Shared computers show the last person's filters, they don't follow a user between machines, and there is no clear-all. Two say an active filter is easy to miss.</td></tr>
+<tr><td>Thank-yous</td><td class="n">0</td><td class="n">2</td><td class="n">0 to 0.5</td><td class="n"><span class="chip sev-u">None</span></td><td class="n"><span class="chip ho">None</span></td><td>"Having the console keep my filters has saved me a few minutes every shift."</td></tr>
+<tr class="g d"><td>Console and account</td><td class="n">22</td><td class="n">32</td><td class="n">3.5 to 8.3</td><td></td><td></td><td>Design and usability requests, many repeated after 12 August.</td></tr>
+<tr><td>Dark mode</td><td class="n">2</td><td class="n">2</td><td class="n">0.3 to 0.5</td><td class="n"><span class="chip sev-l">Low</span></td><td class="n"><span class="chip p3">P3</span></td><td>Night-shift handlers find the white screen hard on the eyes.</td></tr>
+<tr><td>Readability and alert sounds</td><td class="n">2</td><td class="n">2</td><td class="n">0.3 to 0.5</td><td class="n"><span class="chip sev-l">Low</span></td><td class="n"><span class="chip p3">P3</span></td><td>Status badges hard to tell apart, and every alert sounds the same.</td></tr>
+<tr><td>Navigation and layout</td><td class="n">8</td><td class="n">6</td><td class="n">1.3 to 1.6</td><td class="n"><span class="chip sev-l">Low</span></td><td class="n"><span class="chip p3">P3</span></td><td>Tag legend hard to find, detail panel covers the map, feed jumps to the top, shortcuts, list sorting.</td></tr>
+<tr><td>Notes and handover</td><td class="n">2</td><td class="n">2</td><td class="n">0.3 to 0.5</td><td class="n"><span class="chip sev-l">Low</span></td><td class="n"><span class="chip p3">P3</span></td><td>Notes box cuts off at 250 characters, and there is nowhere to leave a handover note.</td></tr>
+<tr><td>Sessions, speed, accessibility</td><td class="n">2</td><td class="n">6</td><td class="n">0.3 to 1.6</td><td class="n"><span class="chip sev-m">Medium</span></td><td class="n"><span class="chip p2">P2</span></td><td>Signed out during quiet stretches, slow Monday mornings, screen reader buttons with no name, password reset emails taking 40 to 60 minutes.</td></tr>
+<tr><td>Data and accounts</td><td class="n">6</td><td class="n">14</td><td class="n">1.0 to 3.6</td><td class="n"><span class="chip sev-l">Low</span></td><td class="n"><span class="chip p3">P3</span></td><td>Outdated map, time zones in availability, export history, second handler sign-in, profile photo, phone number format, leave status, training.</td></tr>
+<tr class="g s"><td>Supply</td><td class="n">10</td><td class="n">16</td><td class="n">1.6 to 4.1</td><td></td><td></td><td>Another team's product. Each theme repeats after 12 August.</td></tr>
+<tr><td>Requisitions and urgency</td><td class="n">1</td><td class="n">3</td><td class="n">0.2 to 0.8</td><td class="n"><span class="chip sev-h">High</span></td><td class="n"><span class="chip ho">Hand off</span></td><td>A cracked vest plate with an ineffective priority field, and grapple lines waiting nine days for a signature.</td></tr>
+<tr><td>Gear failure and wear</td><td class="n">3</td><td class="n">3</td><td class="n">0.5 to 0.8</td><td class="n"><span class="chip sev-h">High</span></td><td class="n"><span class="chip ho">Hand off</span></td><td>Grapple line slow in cold weather, gloves wearing through, a failure report with no reply.</td></tr>
+<tr><td>Maintenance scheduling</td><td class="n">0</td><td class="n">4</td><td class="n">0 to 1.0</td><td class="n"><span class="chip sev-m">Medium</span></td><td class="n"><span class="chip ho">Hand off</span></td><td>Servicing booked on marathon day, and reminders that arrive after the date.</td></tr>
+<tr><td>Orders and deliveries</td><td class="n">4</td><td class="n">4</td><td class="n">0.6 to 1.0</td><td class="n"><span class="chip sev-m">Medium</span></td><td class="n"><span class="chip ho">Hand off</span></td><td>Wrong size, gear sent to the Cornwall office, masks on back order, resoles running late.</td></tr>
+<tr><td>Catalog and information</td><td class="n">2</td><td class="n">2</td><td class="n">0.3 to 0.5</td><td class="n"><span class="chip sev-l">Low</span></td><td class="n"><span class="chip ho">Hand off</span></td><td>Searching "plate" returns forty results, and gear shows no due-back date.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Rows add up to 48 before and 107 after. "Per week" divides by 6.3 weeks before and 3.9 weeks after.</p>
+
+<h2>How severity and priority are set</h2>
+<dl class="key">
+  <dt><span class="chip sev-h">High</span></dt><dd>A responder loses work or a callout, or gear safety is at stake.</dd>
+  <dt><span class="chip sev-m">Medium</span></dt><dd>A handler loses time or awareness, with no direct loss of work.</dd>
+  <dt><span class="chip sev-l">Low</span></dt><dd>An irritation or a comfort request.</dd>
+  <dt><span class="chip p1">P1</span></dt><dd>Investigate first. High severity, and the ping data answers it.</dd>
+  <dt><span class="chip p2">P2</span></dt><dd>Plan next, alongside the console work.</dd>
+  <dt><span class="chip p3">P3</span></dt><dd>Backlog. Minor, and nothing depends on it.</dd>
+  <dt><span class="chip ho">Watch</span></dt><dd>Complaint stopped after 4.2. Keep an eye out in case it returns.</dd>
+  <dt><span class="chip ho">Hand off</span></dt><dd>Belongs to the Supply team.</dd>
+</dl>
+
+<h2>What happened, week by week</h2>
+<div class="wrap">
+<table>
+<thead><tr><th>Week of</th><th class="n">Missed pings, whole network</th><th class="n">Pings to the four</th><th class="n">Pings to The Gale</th><th class="n">Tickets: gone before</th><th class="n">Tickets: quiet</th><th>What was going on</th></tr></thead>
+<tbody>
+<tr><td>29 Jun to 3 Aug (6 weeks, average)</td><td class="n">2 to 6</td><td class="n">49</td><td class="n">13</td><td class="n">0</td><td class="n">0</td><td>Steady. Each of the four gets 11 to 14 pings a week. About 7.6 tickets a week, none about ping handling of these types.</td></tr>
+<tr class="g f"><td>10 Aug</td><td class="n">38</td><td class="n">43</td><td class="n">15</td><td class="n">7</td><td class="n">0</td><td>4.2 ships Wednesday 12 August. Misses jump about sevenfold. Each of the four has 4 or 5 missed pings this week. First "gone before I could answer" tickets.</td></tr>
+<tr><td>17 Aug</td><td class="n">28</td><td class="n">16</td><td class="n">17</td><td class="n">3</td><td class="n">8</td><td>The four fall by about two thirds. The Gale rises. First quiet tickets.</td></tr>
+<tr><td>24 Aug</td><td class="n">24</td><td class="n">6</td><td class="n">20</td><td class="n">2</td><td class="n">12</td><td>Quiet tickets peak at 12. Nadia reports tickets still elevated on 26 August.</td></tr>
+<tr><td>31 Aug</td><td class="n">21</td><td class="n">3</td><td class="n">21</td><td class="n">1</td><td class="n">8</td><td>Misses easing but still about five times the old level. The four are almost silent.</td></tr>
+<tr><td>7 Sep (partial)</td><td class="n">n/a</td><td class="n">n/a</td><td class="n">n/a</td><td class="n">0</td><td class="n">2</td><td>Data ends Monday 7 September. Interviews held 2 to 5 September.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">"The four" are Farlight, The Undertow, Vesper and Meteor Mite. Ticket columns leave out the 2 tickets that fit both themes (one each in the weeks of 24 and 31 August). The 10 August week includes 2 days before the release, so the real drop is steeper than it looks. Weeks with no pings don't appear in the data and count as 0.</p>
+<p class="note"><b>Three trends <span class="src">Fact</span>:</b> (1) misses spike at release, then ease but stay far above normal; (2) the four lose pings week after week, they don't recover; (3) tickets trail the data, with ping-handling tickets first, then quiet tickets a week later, peaking when the four are down to about 6 pings. <b>Reading <span class="src">Guess</span>:</b> a burst of misses at release (a third to almost half of the four's pings that week, against about a fifth network-wide) may have started a downward spiral. But the four's total misses for the period (7 to 9) are close to the others' (4 to 9). So misses alone don't explain why they lost pings and others did. That needs the weights.</p>
+
+<h2>Responders: ping data and tickets side by side</h2>
+<div class="wrap">
+<table>
+<thead><tr><th>Responder</th><th>Handler and area</th><th class="n">Pings a week, before to after</th><th class="n">Change</th><th class="n">Taken</th><th class="n">Missed</th><th class="n">Tickets gone / quiet</th><th class="n">Travel estimate vs actual (min)</th></tr></thead>
+<tbody>
+<tr class="g f"><td colspan="8">Lost about two thirds or more of their pings</td></tr>
+<tr><td>Farlight</td><td>Linda Pruitt, Uptown</td><td class="n">11.9 to 3.0</td><td class="n">-75%</td><td class="n">73% to 18%</td><td class="n">3 to 7</td><td class="n">1 / 11</td><td class="n">28 vs 27</td></tr>
+<tr><td>The Undertow</td><td>Desmond Okafor, Harborside</td><td class="n">11.9 to 3.8</td><td class="n">-68%</td><td class="n">77% to 21%</td><td class="n">1 to 9</td><td class="n">1 / 11</td><td class="n">40 vs 40</td></tr>
+<tr><td>Vesper</td><td>Aunt Dot, Old Town</td><td class="n">13.7 to 4.6</td><td class="n">-66%</td><td class="n">81% to 29%</td><td class="n">3 to 9</td><td class="n">0 / 0</td><td class="n">38 vs 6</td></tr>
+<tr><td>Meteor Mite</td><td>Kip, Eastgate</td><td class="n">11.1 to 3.8</td><td class="n">-66%</td><td class="n">69% to 21%</td><td class="n">2 to 8</td><td class="n">0 / 0</td><td class="n">33 vs 33</td></tr>
+<tr class="g s"><td colspan="8">Fell by about a fifth</td></tr>
+<tr><td>Corporal Ashgrove</td><td>Yusuf Demir, Northfield</td><td class="n">10.0 to 7.8</td><td class="n">-22%</td><td class="n">78% to 66%</td><td class="n">1 to 4</td><td class="n">0 / 5</td><td class="n">34 vs 33</td></tr>
+<tr><td>Halfmoon</td><td>Simone Fischer, Westbury</td><td class="n">11.0 to 8.9</td><td class="n">-19%</td><td class="n">73% to 64%</td><td class="n">0 to 5</td><td class="n">1 / 5</td><td class="n">36 vs 37</td></tr>
+<tr class="g d"><td colspan="8">Gained pings</td></tr>
+<tr><td>The Gale</td><td>Kip, Eastgate</td><td class="n">13.0 to 18.6</td><td class="n">+43%</td><td class="n">78% to 70%</td><td class="n">4 to 8</td><td class="n">0 / 0</td><td class="n">33 vs 6</td></tr>
+<tr><td>Sgt. Falkirk</td><td>Owen Bramwell, Kingsbridge</td><td class="n">10.0 to 14.0</td><td class="n">+40%</td><td class="n">79% to 69%</td><td class="n">2 to 8</td><td class="n">2 / 0</td><td class="n">31 vs 5</td></tr>
+<tr><td>Captain Vantage</td><td>Mr. Ambrose, Hillcrest</td><td class="n">12.1 to 15.9</td><td class="n">+31%</td><td class="n">74% to 71%</td><td class="n">2 to 6</td><td class="n">1 / 0</td><td class="n">40 vs 40</td></tr>
+<tr><td>Stormwrack</td><td>Renata Kovač, Southport</td><td class="n">13.0 to 17.0</td><td class="n">+31%</td><td class="n">79% to 71%</td><td class="n">0 to 9</td><td class="n">1 / 0</td><td class="n">48 vs 48</td></tr>
+<tr><td>Ironvale</td><td>Teresa Alvarez, Riverside</td><td class="n">8.1 to 10.5</td><td class="n">+30%</td><td class="n">76% to 67%</td><td class="n">1 to 7</td><td class="n">2 / 0</td><td class="n">35 vs 34</td></tr>
+<tr><td>Nightwell</td><td>Marjorie Sung, Midtown</td><td class="n">15.1 to 18.9</td><td class="n">+25%</td><td class="n">76% to 67%</td><td class="n">3 to 8</td><td class="n">2 / 0</td><td class="n">35 vs 35</td></tr>
+<tr><td>Cindermark</td><td>Farid Haddad, Mill District</td><td class="n">9.1 to 11.3</td><td class="n">+24%</td><td class="n">79% to 69%</td><td class="n">1 to 5</td><td class="n">2 / 0</td><td class="n">31 vs 31</td></tr>
+<tr><td>The Drift</td><td>Beatrice Calloway, Greenway</td><td class="n">6.2 to 7.5</td><td class="n">+21%</td><td class="n">85% to 64%</td><td class="n">1 to 5</td><td class="n">1 / 0</td><td class="n">48 vs 48</td></tr>
+<tr><td>The Longcast</td><td>Graham Petrov, Lakeshore</td><td class="n">7.2 to 8.6</td><td class="n">+19%</td><td class="n">76% to 66%</td><td class="n">1 to 5</td><td class="n">1 / 0</td><td class="n">39 vs 38</td></tr>
+<tr><td>Sgt. Bulwark</td><td>Halloran, Foundry Row</td><td class="n">9.1 to 10.5</td><td class="n">+15%</td><td class="n">75% to 67%</td><td class="n">0 to 7</td><td class="n">0 / 0</td><td class="n">30 vs 30</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Before is 29 June to 11 August (44 days), after is 12 August to 6 September (26 days). Missed is a count over each period, not a weekly figure. The two tickets that fit both themes count in both ticket columns. Travel times are averaged over all rows per responder and not split by date. Three responders (Vesper, The Gale, Sgt. Falkirk) show estimates about 26 to 32 minutes above actual, and the other 13 are within a minute. Nothing here explains that, and it doesn't line up with who lost pings (Vesper fell, the other two rose).</p>
+
+<h2>Cross-check with the interviews</h2>
+<div class="wrap">
+<table class="narrow">
+<thead><tr><th>Interview said</th><th>Tickets show</th><th>Match</th></tr></thead>
+<tbody>
+<tr><td>Ambrose: Captain Vantage had a coat and one boot on when the callout moved on</td><td>Ticket 3051, filed 13 August, describes the same detail. Ambrose placed it "two weeks" before 2 September, so the dates differ.</td><td>Likely the same event</td></tr>
+<tr><td>Ambrose: filters reset twice after an update</td><td>Four tickets describe resets, three of them without warning.</td><td>Yes</td></tr>
+<tr><td>Dot: it is gone by the time he taps</td><td>15 tickets describe this pattern.</td><td>Yes</td></tr>
+<tr><td>Dot: Vesper has quiet stretches</td><td>No ticket names Vesper. The pings table shows 13.7 a week falling to 4.6, and 1 ping in the week of 31 August.</td><td>Yes, in the pings data</td></tr>
+<tr><td>Kip: Meteor Mite quiet while The Gale is non-stop</td><td>Neither of Kip's responders appears in any ticket. The pings table shows Meteor Mite 11.1 to 3.8 a week and The Gale 13.0 to 18.6, same area and same travel estimate.</td><td>Yes, in the pings data</td></tr>
+<tr><td>Kip, Ambrose, Dot: dark mode, text size, alert sounds</td><td>Dark mode 4 tickets, readability and sounds 4 tickets.</td><td>Yes</td></tr>
+<tr><td>Halloran: priority field ineffective, failure reports ignored, catalog search poor</td><td>Tickets 3025 and 3082, 3038 and 3109, 3001 and 3103 raise the same points.</td><td>Yes</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Limits</h2>
+<ul class="lim">
+  <li>Every ticket is written by a handler. What responders experienced is secondhand.</li>
+  <li>I classified tickets by reading the subject and the first 200 characters of the body. A reviewer might split a few differently.</li>
+  <li>Many tickets after 12 August repeat earlier wording with a new responder name, so counts may overstate how many separate problems there are.</li>
+  <li>The data starts on 29 June, so there is no earlier year to compare for seasonality.</li>
+  <li>Handlers' figures such as "about twelve a week" match the pings table closely (Farlight 11.9 to 3.0, The Undertow 11.9 to 3.8).</li>
+  <li>The after period is only 26 days, and 4.2 changed two things at once (ranking weights and the 60-second wait), so the data can't separate them.</li>
+  <li>The ranking weights and the recent-acceptance window haven't been read, so any story about why these four lost pings is a guess.</li>
+</ul>
+</main>
