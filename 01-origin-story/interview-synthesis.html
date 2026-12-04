@@ -66,10 +66,31 @@ dl.key dt{margin:0}
 dl.key dd{margin:0;color:var(--muted)}
 ul.lim{margin:8px 0 0;padding-left:20px;max-width:65ch}
 ul.lim li{margin:4px 0}
+.exec{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:0 0 8px}
+.exec .finding{font-family:var(--head);font-weight:500;font-size:18px;line-height:1.4;margin:0 0 6px;text-wrap:balance}
+.exec .findlabel{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.exec ul{margin:14px 0 0;padding-left:20px}
+.exec li{margin:6px 0;max-width:70ch}
+.exec .caveat{color:var(--muted);font-size:13.5px;margin:10px 0 0;max-width:70ch}
 </style>
 <main>
 <h1>Interview synthesis</h1>
 <p class="sub">Four recorded handler calls from 2 to 5 September 2026, grouped into what bears on the 4.2 ticket spike and what bears on the console redesign. Every statement is a handler's account <span class="src">Source</span>, not checked against data. Severity and priority are my own judgment <span class="src">Guess</span>.</p>
+
+<h2>Executive summary</h2>
+<div class="exec">
+  <p class="findlabel">The finding</p>
+  <p class="finding">Based on the interviews, the trouble with 4.2 is that handlers say their responders are losing callouts before they can answer them, and two handlers also describe phones going quiet for one responder while another is swamped.</p>
+  <ul>
+    <li><b>What this rests on:</b> four handler interviews from 2 to 5 September, grouped into 18 points. Three of four handlers describe callouts moving on before the responder could answer. The strongest line is Ambrose's: a slower response "used to still win" and lately doesn't.</li>
+    <li><b>The quiet-phone half is thinner:</b> Kip's contrast between Meteor Mite and The Gale is volunteered. Dot's quiet stretches came after the interviewer asked about them.</li>
+    <li><b>Not found:</b> no handler described a responder sliding down the order after missed pings (the feedback-loop idea). It has 0 of 4.</li>
+    <li><b>Design asks:</b> alerts and awareness lead (3 of 4), then readability (2 of 4) and dark mode (1 of 4). Alerts overlap 4.2, since a handler who sees an offer arrive could warn the responder sooner.</li>
+    <li><b>Supply:</b> Halloran's issues (an 11-day wait on a cracked vest plate, a priority field that changes nothing) are rated High but belong to the Supply owner, so they are handed off.</li>
+    <li><b>Next step:</b> check the ping data. Compare taken, turned down and missed pings before and after 12 August, and pings per responder.</li>
+  </ul>
+  <p class="caveat">Limits: the interviews show the symptom, not the cause, and never name 4.2 as the reason. All four interviewees are handlers, so what responders experienced is secondhand. All four calls took place after 4.2 shipped. Four handlers is too few for rates.</p>
+</div>
 
 <h2>Points by group</h2>
 <div class="bars" role="img" aria-label="Points raised: 4.2 feedback 7, design feedback 7, Supply 4">
