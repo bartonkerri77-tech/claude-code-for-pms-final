@@ -1,0 +1,107 @@
+<title>4.2 Hype Reel</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: a 16:9 stage that plays a 45-second reel on a timeline, with play, replay and scrub controls underneath. The stage is always dark, like a video frame; the page around it follows light and dark. */
+:root{--bg:#f7f8fa;--fg:#1d2330;--muted:#5d6678;--line:#dde1e8;--card:#ffffff;--head:'Space Grotesk',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#13171f;--fg:#e6e9f0;--muted:#9aa3b5;--line:#2b3140;--card:#1a1f2a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#13171f;--fg:#e6e9f0;--muted:#9aa3b5;--line:#2b3140;--card:#1a1f2a;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;padding-block:28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:960px;margin:0 auto}
+h1{font-family:var(--head);font-weight:500;font-size:24px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 14px;font-size:13.5px}
+.stage{position:relative;width:100%;aspect-ratio:16/9;background:#0e1219;color:#fff;border-radius:12px;overflow:hidden;font-family:var(--head);container-type:inline-size}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4cqw;opacity:0;pointer-events:none}
+.scene .l1{font-size:7.2cqw;font-weight:700;line-height:1.05;letter-spacing:-.01em}
+.scene .l2{font-size:7.2cqw;font-weight:700;line-height:1.05;color:#ff6b5e}
+.kick{font-family:var(--body);font-size:1.7cqw;letter-spacing:.14em;text-transform:uppercase;color:#8b95a8;margin:0 0 2cqw}
+.big{font-size:17cqw;font-weight:700;line-height:1;letter-spacing:-.03em}
+.red{color:#ff6b5e}.blue{color:#6ea2ff}.amber{color:#f2b24a}.green{color:#5fd08d}.grey{color:#9aa3b5}
+.cap{font-family:var(--body);font-size:2.4cqw;color:#c9d0de;margin-top:1.6cqw;max-width:70%}
+.row{display:flex;gap:6cqw;align-items:flex-end;justify-content:center}
+.col{display:flex;flex-direction:column;align-items:center}
+.col .big{font-size:15cqw}
+.tiles{display:flex;gap:2cqw;width:100%;justify-content:center}
+.tile{flex:1;max-width:28cqw;border-radius:1.4cqw;padding:2cqw;text-align:left;border-top:.8cqw solid}
+.tile .n{font-size:3.6cqw;font-weight:700}
+.tile .t{font-size:2.5cqw;line-height:1.25;margin:.8cqw 0 1.2cqw;font-weight:500}
+.tile .c{font-family:var(--body);font-size:1.7cqw;opacity:.9}
+.t1{background:#16243d;border-color:#6ea2ff;color:#cfe0ff}.t2{background:#33270f;border-color:#f2b24a;color:#ffe2a8}.t3{background:#232936;border-color:#8d95a5;color:#d3d8e3}
+.tl{position:relative;display:flex;justify-content:space-between;width:80%;margin-top:3cqw}
+.tl::before{content:"";position:absolute;left:8%;right:8%;top:1.6cqw;height:.3cqw;background:#2b3140}
+.tp{position:relative;flex:1;font-family:var(--body)}
+.tp i{display:block;width:3.4cqw;height:3.4cqw;border-radius:50%;background:#5fd08d;margin:0 auto 1.4cqw}
+.tp b{display:block;font-family:var(--head);font-size:3cqw}
+.tp span{font-size:1.9cqw;color:#c9d0de}
+svg.ch{width:92%;height:auto;margin-top:1cqw}
+svg.ch text{font-family:var(--body);font-size:13px;fill:#9aa3b5}
+svg.ch .g{stroke:#2b3140;stroke-width:1}
+.bar{height:1.2cqw;border-radius:99px;background:#232936;overflow:hidden;width:20cqw;margin-top:1.4cqw}
+.bar i{display:block;height:100%}
+.ctl{display:flex;align-items:center;gap:12px;margin-top:12px}
+.ctl button{font:500 14px var(--body);border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:6px 14px;cursor:pointer}
+.ctl input{flex:1}
+.ctl span{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px;min-width:70px;text-align:right}
+.note{color:var(--muted);font-size:12.5px;margin:10px 0 0;max-width:72ch}
+</style>
+<main>
+<h1>4.2: the hype reel</h1>
+<p class="sub">45 seconds. Plays on a timeline from the analysis in the ticket synthesis and strategy one-pager.</p>
+<div class="stage" id="stage">
+  <div class="scene" id="s0"><p class="kick">Rook Dispatch &middot; 12 August 2026</p><div class="l1" id="s0a">4.2 SHIPPED.</div><div class="l2" id="s0b">THEN THE PHONES WENT QUIET.</div></div>
+  <div class="scene" id="s1"><p class="kick">Support tickets a week</p><div class="big red" id="s1n">7.6</div><div class="cap" id="s1c">was 7.6 before the release. Now <b>27.7</b>. That's <b class="amber">3.6x</b>.</div></div>
+  <div class="scene" id="s2"><p class="kick">Pings per week</p><div class="l1" style="font-size:4.6cqw">4 RESPONDERS. <span class="blue">10&ndash;15 A WEEK</span> TO <span class="blue">ALMOST NONE.</span></div><svg class="ch" id="s2c" viewBox="0 0 640 250"></svg><div class="cap" id="s2c2" style="margin-top:0">Down 66% to 75%. The other twelve kept getting pings.</div></div>
+  <div class="scene" id="s3"><p class="kick">Share of pings missed after 4.2</p><div class="row"><div class="col"><div class="big red" id="s3a">0%</div><div class="cap" style="margin-top:.6cqw">the four</div><div class="bar"><i id="s3ab" style="background:#ff6b5e;width:0"></i></div></div><div class="col"><div class="big grey" id="s3b">0%</div><div class="cap" style="margin-top:.6cqw">the other twelve</div><div class="bar"><i id="s3bb" style="background:#8d95a5;width:0"></i></div></div></div></div>
+  <div class="scene" id="s4"><p class="kick">Ping tickets</p><div class="row"><div class="col"><div class="big amber" id="s4a">0</div><div class="cap" style="margin-top:.6cqw">since 12 August</div></div><div class="col"><div class="big green" id="s4b">0</div><div class="cap" style="margin-top:.6cqw">before it</div></div></div></div>
+  <div class="scene" id="s5"><p class="kick">Three bets, ranked by evidence</p><div class="tiles"><div class="tile t1" id="b1"><div class="n">Bet 1</div><div class="t">The 60-second wait turns slower answers into misses</div><div class="c">Strongest evidence</div></div><div class="tile t2" id="b2"><div class="n">Bet 2</div><div class="t">Misses push the same responders down the list</div><div class="c">Fits the four, untested</div></div><div class="tile t3" id="b3"><div class="n">Bet 3</div><div class="t">The proximity reweighting</div><div class="c">Weakest evidence</div></div></div></div>
+  <div class="scene" id="s6"><p class="kick">The plan</p><div class="l1" style="font-size:5cqw">PROVE IT BEFORE WE CHANGE IT.</div><div class="tl"><div class="tp" id="p1"><i></i><b>Fri 11 Sep</b><span>Queue scores + stopping rule</span></div><div class="tp" id="p2"><i></i><b>Wed 16 Sep</b><span>Answer times + ticket breakdown</span></div><div class="tp" id="p3"><i></i><b>Wed 23 Sep</b><span>Keep, tune or revert</span></div></div></div>
+  <div class="scene" id="s7"><div class="l1" style="font-size:6.4cqw">CONFIRM. TEST. <span class="green">THEN DECIDE.</span></div><div class="cap">Rook Dispatch &middot; 4.2 investigation</div></div>
+</div>
+<div class="ctl"><button id="pp">Pause</button><input id="sc" type="range" min="0" max="45" step="0.05" value="0" aria-label="Timeline"><span id="tm">0:00 / 0:45</span></div>
+<p class="note">This is an animated page, not a video file. Screen-record it to share as a clip. Every number comes from the ticket and ping data; the three bets are hypotheses, not findings.</p>
+</main>
+<script>
+(function(){
+  var D=45,$=function(i){return document.getElementById(i)};
+  function cl(x){return Math.max(0,Math.min(1,x))}
+  function ez(x){x=cl(x);return 1-Math.pow(1-x,3)}
+  function seg(p,a,b){return ez((p-a)/(b-a))}
+  var NS="http://www.w3.org/2000/svg";
+  function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e}
+  // chart for scene 2
+  var P={"Farlight":[12,12,11,12,13,12,10,3,1,0],"The Undertow":[12,11,12,13,12,12,11,4,1,1],"Vesper":[14,13,15,14,13,14,12,5,2,1],"Meteor Mite":[11,12,10,11,12,11,10,4,2,1],"Corporal Ashgrove":[10,11,10,9,10,10,10,8,7,7],"Halfmoon":[11,10,11,12,11,11,11,9,8,8],"Sgt. Bulwark":[9,9,10,9,8,9,10,10,11,11],"The Longcast":[7,7,8,7,7,7,8,8,9,9],"The Drift":[6,6,7,6,6,6,7,7,8,8],"Cindermark":[9,9,8,10,9,9,10,11,12,12],"Nightwell":[15,14,15,16,15,15,16,18,20,21],"Ironvale":[8,8,9,8,7,8,9,10,11,12],"Stormwrack":[13,13,12,14,13,13,14,16,18,19],"Captain Vantage":[12,13,12,11,12,12,13,15,17,18],"Sgt. Falkirk":[10,10,11,10,9,10,11,13,15,16],"The Gale":[13,12,13,14,13,13,15,17,20,21]};
+  var four=["Farlight","The Undertow","Vesper","Meteor Mite"],lo=[],hi=[],i;
+  for(i=0;i<10;i++){var vs=Object.keys(P).filter(function(k){return four.indexOf(k)<0}).map(function(k){return P[k][i]});lo.push(Math.min.apply(null,vs));hi.push(Math.max.apply(null,vs))}
+  var s=$("s2c"),X=30,W=560,T=10,H=210,Y=25;
+  function px(i){return X+i*W/9} function py(v){return T+H-v*H/Y}
+  [0,5,10,15,20,25].forEach(function(v){s.appendChild(el("line",{x1:X,x2:X+W,y1:py(v),y2:py(v),"class":"g"}));var t=el("text",{x:X-6,y:py(v)+4,"text-anchor":"end"});t.textContent=v;s.appendChild(t)});
+  var bd="";hi.forEach(function(v,i){bd+=(i?"L":"M")+px(i)+","+py(v)});for(i=9;i>=0;i--)bd+="L"+px(i)+","+py(lo[i]);
+  var band=el("path",{d:bd+"Z",fill:"#8d95a5","fill-opacity":".22"});s.appendChild(band);
+  var lines=four.map(function(k){var d="";P[k].forEach(function(v,i){d+=(i?"L":"M")+px(i)+","+py(v)});var p=el("path",{d:d,fill:"none",stroke:"#6ea2ff","stroke-width":3,"stroke-linecap":"round","stroke-linejoin":"round",pathLength:1,"stroke-dasharray":1,"stroke-dashoffset":1});s.appendChild(p);return p});
+  var rel=el("line",{x1:px(6.29),x2:px(6.29),y1:T,y2:T+H,stroke:"#fff","stroke-width":1.5,"stroke-dasharray":"4 3"});s.appendChild(rel);
+  var rt=el("text",{x:px(6.29),y:T+H+22,"text-anchor":"middle",fill:"#fff"});rt.setAttribute("style","fill:#fff");rt.textContent="4.2 released 12 Aug";s.appendChild(rt);
+  var oc=el("text",{x:X+W+4,y:py(14)+4});oc.textContent="other 12";s.appendChild(oc);
+  var scenes=[[0,4],[4,9],[9,17],[17,23],[23,29],[29,36],[36,42],[42,45]];
+  function render(t){
+    scenes.forEach(function(r,k){
+      var e=$("s"+k),lp=(t-r[0])/(r[1]-r[0]),op=1;
+      if(t<r[0]||t>=r[1])op=0;else{var fi=cl((t-r[0])/.35),fo=k==7?1:cl((r[1]-t)/.35);op=Math.min(fi,fo)}
+      e.style.opacity=op;e.style.visibility=op?"visible":"hidden";
+      if(!op)return;
+      if(k==0){var a=seg(lp,0,.22),b=seg(lp,.3,.55);$("s0a").style.transform="translateY("+(1-a)*40+"px) scale("+(.9+.1*a)+")";$("s0a").style.opacity=a;$("s0b").style.transform="translateY("+(1-b)*40+"px) scale("+(.9+.1*b)+")";$("s0b").style.opacity=b}
+      if(k==1){var n=seg(lp,0,.55);$("s1n").textContent=(7.6+(27.7-7.6)*n).toFixed(1);$("s1c").style.opacity=seg(lp,.5,.75)}
+      if(k==2){var rv=seg(lp,.08,.75);lines.forEach(function(p){p.setAttribute("stroke-dashoffset",1-rv)});band.setAttribute("opacity",cl(rv*3));rel.setAttribute("opacity",rv>.62?1:0);rt.setAttribute("opacity",rv>.62?1:0);oc.setAttribute("opacity",rv>.8?1:0);$("s2c2").style.opacity=seg(lp,.8,.95)}
+      if(k==3){var a3=seg(lp,.1,.6);$("s3a").textContent=Math.round(59*a3)+"%";$("s3b").textContent=Math.round(14*a3)+"%";$("s3ab").style.width=(59*a3)+"%";$("s3bb").style.width=(14*a3)+"%"}
+      if(k==4){var a4=seg(lp,.05,.5);$("s4a").textContent=Math.round(45*a4);var b4=seg(lp,.5,.65);$("s4b").textContent="0";$("s4b").parentNode.style.opacity=b4;$("s4b").style.transform="scale("+(1.3-.3*b4)+")"}
+      if(k==5){["b1","b2","b3"].forEach(function(id,j){var q=seg(lp,.08+j*.2,.3+j*.2);$(id).style.opacity=q;$(id).style.transform="translateY("+(1-q)*50+"px)"})}
+      if(k==6){["p1","p2","p3"].forEach(function(id,j){var q=seg(lp,.15+j*.22,.35+j*.22);$(id).style.opacity=q;$(id).style.transform="translateY("+(1-q)*20+"px)"})}
+    });
+    $("sc").value=t;var m=function(x){return Math.floor(x/60)+":"+("0"+Math.floor(x%60)).slice(-2)};$("tm").textContent=m(t)+" / 0:45";
+  }
+  var t=0,playing=true,last=null,raf=null;
+  function tick(ts){if(last==null)last=ts;var dt=(ts-last)/1000;last=ts;if(playing){t+=dt;if(t>=D){t=D-.001;playing=false;$("pp").textContent="Replay"}render(t)}raf=requestAnimationFrame(tick)}
+  $("pp").onclick=function(){if(!playing){if(t>=D-.01)t=0;playing=true;$("pp").textContent="Pause";last=null}else{playing=false;$("pp").textContent="Play"}};
+  $("sc").oninput=function(){t=+this.value;render(t);if(!playing)last=null};
+  render(0);raf=requestAnimationFrame(tick);
+})();
+</script>

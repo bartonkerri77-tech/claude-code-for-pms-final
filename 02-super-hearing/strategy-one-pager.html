@@ -2,43 +2,208 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500&display=swap">
 <style>
-/* Layout: one narrow reading column, five numbered sections of at most three sentences each, a quiet header line for caveats. */
+/* Layout: one reading column. A header band with status chips and a colour key, then five numbered sections. Each section has a colour that matches its job: problem red, evidence blue, hypotheses amber, gaps grey, next steps green. Charts sit inside the sections they support. Copy is unchanged: three sentences or fewer per section. */
 :root{
-  --bg:#f7f8fa; --fg:#1d2330; --muted:#5d6678; --line:#dde1e8; --card:#ffffff; --accent:#3b7bd8;
+  --bg:#f7f8fa; --fg:#1d2330; --muted:#5d6678; --line:#dde1e8; --card:#ffffff;
+  --prob:#d4574d; --prob-bg:#fbe3e1; --prob-fg:#9b2a22;
+  --fact:#3b7bd8; --fact-bg:#e4edfb; --fact-fg:#1d4f9a;
+  --guess:#d99a2b; --guess-bg:#fbefd5; --guess-fg:#7a4f08;
+  --gap:#8d95a5; --gap-bg:#eceef2; --gap-fg:#4d5668;
+  --prop:#3f9b64; --prop-bg:#e2f2e8; --prop-fg:#1f6a3d;
   --head:'Space Grotesk',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#13171f; --fg:#e6e9f0; --muted:#9aa3b5; --line:#2b3140; --card:#1a1f2a; --accent:#5b95e6;
+  --bg:#13171f; --fg:#e6e9f0; --muted:#9aa3b5; --line:#2b3140; --card:#1a1f2a;
+  --prob:#e8776d; --prob-bg:#3c1f1d; --prob-fg:#f2a49d;
+  --fact:#5b95e6; --fact-bg:#1b2c47; --fact-fg:#9cc2f5;
+  --guess:#e0a84a; --guess-bg:#3a2d12; --guess-fg:#f0c675;
+  --gap:#737d90; --gap-bg:#232936; --gap-fg:#b2bacb;
+  --prop:#4fae76; --prop-bg:#17301f; --prop-fg:#8fd3a7;
   color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#13171f; --fg:#e6e9f0; --muted:#9aa3b5; --line:#2b3140; --card:#1a1f2a; --accent:#5b95e6;
+  --bg:#13171f; --fg:#e6e9f0; --muted:#9aa3b5; --line:#2b3140; --card:#1a1f2a;
+  --prob:#e8776d; --prob-bg:#3c1f1d; --prob-fg:#f2a49d;
+  --fact:#5b95e6; --fact-bg:#1b2c47; --fact-fg:#9cc2f5;
+  --guess:#e0a84a; --guess-bg:#3a2d12; --guess-fg:#f0c675;
+  --gap:#737d90; --gap-bg:#232936; --gap-fg:#b2bacb;
+  --prop:#4fae76; --prop-bg:#17301f; --prop-fg:#8fd3a7;
   color-scheme:dark}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.6;
   padding-block:32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-main{max-width:760px;margin:0 auto}
-h1{font-family:var(--head);font-weight:500;font-size:26px;line-height:1.25;margin:0 0 8px;text-wrap:balance}
-.meta{color:var(--muted);font-size:13.5px;margin:0 0 22px;max-width:70ch}
-section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:0 0 12px}
-h2{font-family:var(--head);font-weight:500;font-size:16px;margin:0 0 6px;display:flex;gap:10px;align-items:baseline}
-h2 .n{color:var(--accent)}
+main{max-width:780px;margin:0 auto}
+.hdr{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--prob);border-radius:10px;padding:20px 22px;margin:0 0 16px}
+.eyebrow{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-family:var(--head);font-weight:500;font-size:28px;line-height:1.2;margin:0 0 10px;text-wrap:balance}
+.meta{color:var(--muted);font-size:13.5px;margin:0 0 14px;max-width:68ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px 8px}
+.chip{display:inline-block;font-size:12px;font-weight:500;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.c-prob{background:var(--prob-bg);color:var(--prob-fg)}
+.c-fact{background:var(--fact-bg);color:var(--fact-fg)}
+.c-guess{background:var(--guess-bg);color:var(--guess-fg)}
+.c-gap{background:var(--gap-bg);color:var(--gap-fg)}
+.c-prop{background:var(--prop-bg);color:var(--prop-fg)}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+section{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gap);border-radius:10px;padding:16px 20px;margin:0 0 12px}
+section.s1{border-left-color:var(--prob)}
+section.s2{border-left-color:var(--fact)}
+section.s3{border-left-color:var(--guess)}
+section.s4{border-left-color:var(--gap)}
+section.s5{border-left-color:var(--prop)}
+h2{font-family:var(--head);font-weight:500;font-size:17px;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+h2 .n{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;font-size:13px;color:#fff}
+.s1 h2 .n{background:var(--prob)} .s2 h2 .n{background:var(--fact)} .s3 h2 .n{background:var(--guess)} .s4 h2 .n{background:var(--gap)} .s5 h2 .n{background:var(--prop)}
+h2 .chip{margin-left:auto}
 p{margin:0;max-width:70ch}
+b.h1{color:var(--prop-fg)} b.h2{color:var(--guess-fg)} b.h3{color:var(--gap-fg)}
+.figs{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0 0}
+.fig{border:1px solid var(--line);border-radius:8px;padding:10px 12px 6px}
+.fig .cap{font-family:var(--head);font-size:16px;line-height:1.35;font-weight:500;margin:0 0 6px;text-wrap:balance}
+.fig .src{font-size:12px;color:var(--muted);margin:6px 0 4px}
+.fig svg{display:block;width:100%;height:auto}
+.fig text{font-family:var(--body);font-size:12px;fill:var(--muted)}
+.fig text.v{fill:var(--fg);font-weight:500}
+.fig .ln{fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.fig .band{fill:var(--gap);fill-opacity:.22}
+.s-fact{stroke:var(--fact)} .s-prob{stroke:var(--prob)} .s-gap{stroke:var(--gap)}
+.t-fact{fill:var(--fact)!important} .t-prob{fill:var(--prob)!important} .t-gap{fill:var(--gap-fg)!important}
+.fig .grid{stroke:var(--line);stroke-width:1}
+.fig .rel{stroke:var(--fg);stroke-width:1.2;stroke-dasharray:3 3}
+.b-fact{fill:var(--fact)} .b-prob{fill:var(--prob)} .b-gap{fill:var(--gap)} .b-guess{fill:var(--guess)} .b-prop{fill:var(--prop)}
+.rank{display:grid;gap:8px;margin:14px 0 0}
+.rk{display:grid;grid-template-columns:28px minmax(0,1fr) 150px;gap:4px 12px;align-items:center;font-size:13px}
+.rk .no{font-family:var(--head);font-weight:500;font-size:15px;text-align:center}
+.rk .bar{height:10px;border-radius:999px;background:var(--gap-bg);overflow:hidden}
+.rk .bar i{display:block;height:100%}
+.rk .lab{font-size:12px;color:var(--muted);text-align:right}
+@media (max-width:520px){.rk{grid-template-columns:24px minmax(0,1fr)}.rk .meter{grid-column:2}}
+.tl{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 0}
+.tl::before{content:"";position:absolute;left:8%;right:8%;top:11px;height:2px;background:var(--line)}
+.tp{position:relative;text-align:center;font-size:12.5px;line-height:1.4;padding:0 4px}
+.tp .dot{display:block;width:14px;height:14px;border-radius:50%;background:var(--prop);margin:4px auto 6px;position:relative;border:2px solid var(--card)}
+.tp b{display:block;font-size:13px}
+.tp span{color:var(--muted)}
+.bets{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:14px 0 0}
+.tile{border:1px solid var(--line);border-top:5px solid var(--gap);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.tile .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.tile .big{font-family:var(--head);font-weight:500;font-size:20px}
+.tile h3{font-family:var(--head);font-weight:500;font-size:15px;line-height:1.35;margin:0}
+.tile dl{margin:0;display:grid;gap:2px;font-size:13px}
+.tile dt{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.tile dd{margin:0}
+.tile .meter{height:8px;border-radius:999px;background:var(--gap-bg);overflow:hidden;margin-top:auto}
+.tile .meter i{display:block;height:100%}
+.t1{border-top-color:var(--fact);background:var(--fact-bg)} .t1 .big{color:var(--fact-fg)} .t1 .meter i{background:var(--fact)}
+.t2{border-top-color:var(--guess);background:var(--guess-bg)} .t2 .big{color:var(--guess-fg)} .t2 .meter i{background:var(--guess)}
+.t3{border-top-color:var(--gap);background:var(--gap-bg)} .t3 .big{color:var(--gap-fg)} .t3 .meter i{background:var(--gap)}
+.t1 .meter,.t2 .meter,.t3 .meter{background:rgba(127,127,127,.25)}
+.t4{grid-column:1/-1;border-top-color:var(--prop);background:var(--prop-bg)} .t4 .big{color:var(--prop-fg)}
+.t4 p{font-size:14px}
+.tbl{overflow-x:auto;margin:16px 0 0;border:1px solid var(--line);border-radius:8px}
+.tbl table{width:100%;border-collapse:collapse;font-size:13px;min-width:620px}
+.tbl th{text-align:left;font-weight:500;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line);background:var(--prop-bg)}
+.tbl td{padding:8px 10px;vertical-align:top;border-bottom:1px solid var(--line)}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td:first-child{white-space:nowrap;font-weight:500}
 </style>
 <main>
-<h1>Rook Dispatch: the 4.2 ticket spike</h1>
-<p class="meta">One-page strategy, draft, for Helen and Marcus. Facts come from the database, the wiki and the routing code. Hypotheses are guesses and are not yet tested. Owners and dates are proposals, not yet agreed, and assume day 1 was 24 August.</p>
+<header class="hdr">
+  <p class="eyebrow">Rook Dispatch &middot; One-page strategy &middot; Draft</p>
+  <h1>The 4.2 ticket spike: what happened and what to do</h1>
+  <p class="meta">For Helen and Marcus. Facts come from the database, the wiki and the routing code. Hypotheses are guesses and are not yet tested. Owners and dates are proposals, not yet agreed, and assume day 1 was 24 August.</p>
+  <div class="chips"><span class="chip c-prob">3.6x tickets since 12 Aug</span><span class="chip c-prob">4 responders lost ~2/3 of pings</span><span class="chip c-gap">Decision: keep, tune or revert, open</span></div>
+  <div class="key"><span>Colour key:</span><span class="chip c-prob">Problem</span><span class="chip c-fact">Fact</span><span class="chip c-guess">Guess</span><span class="chip c-gap">Gap</span><span class="chip c-prop">Proposal</span></div>
+</header>
 
-<section><h2><span class="n">1</span>Problem, current situation</h2>
-<p>Since 4.2 shipped on 12 August, support tickets run about 3.6 times higher (27.7 a week against 7.6), driven by two complaints that had no tickets before release: callouts "gone before I could answer" and "my phone never goes off". Four responders (Farlight, The Undertow, Vesper, Meteor Mite) lost about two thirds of their pings, and all 45 ping tickets are still open. No keep, tune or revert decision has been made.</p></section>
+<section class="s1"><h2><span class="n">1</span>Problem, current situation<span class="chip c-prob">Problem</span></h2>
+<p>Since 4.2 shipped on 12 August, support tickets run about 3.6 times higher (27.7 a week against 7.6), driven by two complaints that had no tickets before release: callouts "gone before I could answer" and "my phone never goes off". Four responders (Farlight, The Undertow, Vesper, Meteor Mite) lost about two thirds of their pings, and all 45 ping tickets are still open. No keep, tune or revert decision has been made.</p>
+<div class="figs"><div class="fig"><p class="cap">Ping complaints went from none to 7&ndash;15 a week after the release, and other tickets roughly doubled</p><svg id="tix" viewBox="0 0 640 300" role="img" aria-label="Weekly tickets. Ping complaints: zero until 10 August, then 7, 11, 15, 10. Everything else: 7, 8, 9, 5, 9, 8, then 14, 16, 17, 15."></svg><p class="src">Tickets per week, 29 Jun to 31 Aug 2026. Ping complaints are the two new themes (gone before I could answer, phone quiet), grouped from subject lines. Source: Rook support tickets.</p></div></div></section>
 
-<section><h2><span class="n">2</span>How we know: supporting data</h2>
-<p>Missed pings rose from about 4 to about 30 a week and the share of pings taken fell from 77% to 64%, while total pings stayed flat. The four responders had 59% of their pings missed after 4.2, against 14% for the other twelve, and the nearest responder's share of first pings fell from 80% to 61%. The 45 ping tickets (none before 12 August, from 12 handlers) and four handler interviews describe the same two symptoms.</p></section>
+<section class="s2"><h2><span class="n">2</span>How we know: supporting data<span class="chip c-fact">Fact</span></h2>
+<p>Missed pings rose from about 4 to about 30 a week and the share of pings taken fell from 77% to 64%, while total pings stayed flat. The four responders had 59% of their pings missed after 4.2, against 14% for the other twelve, and the nearest responder's share of first pings fell from 80% to 61%. The 45 ping tickets (none before 12 August, from 12 handlers) and four handler interviews describe the same two symptoms.</p>
+<div class="figs">
+<div class="fig"><p class="cap">Four responders went from 10&ndash;15 pings a week to almost none after the release</p><svg id="pings" viewBox="0 0 640 320" role="img" aria-label="Weekly pings. Four responders fall from 10 to 15 a week to 0 or 1 after 12 August while the other twelve stay between 6 and 21."></svg><p class="src">Pings per week, 29 Jun to 31 Aug 2026. Grey band: the other 12 responders, lowest to highest. Source: Rook ping data.</p></div>
+<div class="fig"><p class="cap">Misses spiked for the four and for the other twelve at release; the four's fell as their pings dried up</p><svg id="miss" viewBox="0 0 640 300" role="img" aria-label="Missed pings per week. Other twelve: 3, 3, 3, 3, 2, 1, then 21, 19, 20, 18. The four: 0, 1, 3, 2, 2, 1, then 17, 9, 4, 3."></svg><p class="src">Missed pings per week, 29 Jun to 31 Aug 2026. Source: Rook ping data.</p></div>
+</div></section>
 
-<section><h2><span class="n">3</span>What we want to do about it: hypotheses, stack ranked</h2>
-<p>Ranked by evidence: (1) the shorter 60-second wait turns slower answers into misses, and misses rose for all 16 responders; (2) a miss counts against a responder's place in the queue just like a decline, with nothing to rebuild it, so the same responders keep sliding and get fewer pings; (3) the proximity reweighting, least supported because pings now go further from home, not nearer. Recommended action: don't revert everything, and confirm 1 and 2 first. If confirmed, test restoring the 90-second wait on its own and let responders' scores recover over time.</p></section>
+<section class="s3"><h2><span class="n">3</span>What we want to do about it: bets, stack ranked<span class="chip c-guess">Guess</span></h2>
+<p>Three bets, ranked by evidence, strongest first.</p>
+<div class="bets">
+  <div class="tile t1"><div class="top"><span class="big">Bet 1</span><span class="chip c-fact">Strongest evidence</span></div>
+    <h3>The 60-second wait turns slower answers into misses</h3>
+    <dl><dt>Evidence</dt><dd>Misses rose for all 16 responders</dd><dt>Confirm with</dt><dd>Answer times from 61 to 90 seconds (Ravi)</dd></dl>
+    <div class="meter"><i style="width:85%"></i></div></div>
+  <div class="tile t2"><div class="top"><span class="big">Bet 2</span><span class="chip c-guess">Fits the four, untested</span></div>
+    <h3>Misses push the same responders down the list</h3>
+    <dl><dt>Evidence</dt><dd>A miss counts like a decline, nothing rebuilds the score, and 59% of the four's pings were missed</dd><dt>Confirm with</dt><dd>Live queue scores (Wen Li)</dd></dl>
+    <div class="meter"><i style="width:60%"></i></div></div>
+  <div class="tile t3"><div class="top"><span class="big">Bet 3</span><span class="chip c-gap">Weakest evidence</span></div>
+    <h3>The proximity reweighting is the cause</h3>
+    <dl><dt>Evidence</dt><dd>Against it: pings now go further from home, not nearer</dd><dt>Confirm with</dt><dd>Ranking weights and queue scores (Wen Li)</dd></dl>
+    <div class="meter"><i style="width:25%"></i></div></div>
+  <div class="tile t4"><div class="top"><span class="big">Recommended action</span><span class="chip c-prop">Proposal</span></div>
+    <p>Don't revert everything, and confirm bets 1 and 2 first. If confirmed, test restoring the 90-second wait on its own and let responders' scores recover over time.</p></div>
+</div></section>
 
-<section><h2><span class="n">4</span>Gaps in our understanding</h2>
+<section class="s4"><h2><span class="n">4</span>Gaps in our understanding<span class="chip c-gap">Gap</span></h2>
 <p>We have no live queue scores, response times or answer delays, so we can't show why these four lost pings and others did. 4.2 changed the wait and the ranking weights together, so the data can't separate their effects. Interviews cover four handlers and no responders, and two handlers file 23 of the 33 quiet-phone tickets, so ticket counts overstate how many separate problems there are.</p></section>
 
-<section><h2><span class="n">5</span>Next steps</h2>
-<p>By Fri 11 Sep: Wen Li confirms each responder's queue score before and after 12 August and whether a miss costing the same as a decline was intended, and Helen and Marcus agree a stopping rule. By Wed 16 Sep: Ravi provides how long responders take to answer (how many answer between 61 and 90 seconds) and Nadia provides her ticket breakdown. By Wed 23 Sep (day 30): decide keep, tune or revert, with any change shipped separately from the ranking weights.</p></section>
+<section class="s5"><h2><span class="n">5</span>Next steps<span class="chip c-prop">Proposal</span></h2>
+<p>By Fri 11 Sep: Wen Li confirms each responder's queue score before and after 12 August and whether a miss costing the same as a decline was intended, and Helen and Marcus agree a stopping rule. By Wed 16 Sep: Ravi provides how long responders take to answer (how many answer between 61 and 90 seconds) and Nadia provides her ticket breakdown. By Wed 23 Sep (day 30): decide keep, tune or revert, with any change shipped separately from the ranking weights.</p>
+<div class="tl">
+  <div class="tp"><span class="dot"></span><b>Fri 11 Sep</b><span>Scores confirmed (Wen Li)<br>Stopping rule agreed (Helen, Marcus)</span></div>
+  <div class="tp"><span class="dot"></span><b>Wed 16 Sep</b><span>Answer times (Ravi)<br>Ticket breakdown (Nadia)</span></div>
+  <div class="tp"><span class="dot"></span><b>Wed 23 Sep</b><span>Decision: keep, tune or revert<br>Day 30</span></div>
+</div>
+<div class="tbl"><table>
+<thead><tr><th>Date</th><th>Owner</th><th>Action</th><th>Tests</th><th>Done when</th></tr></thead>
+<tbody>
+<tr><td>Fri 11 Sep</td><td>Wen Li</td><td>Confirm each responder's queue score before and after 12 Aug, and whether a miss costing the same as a decline was intended.</td><td><span class="chip c-guess">Hypothesis 2</span></td><td>Scores shared for all 16 responders</td></tr>
+<tr><td>Fri 11 Sep</td><td>Helen, Marcus</td><td>Agree a stopping rule for the investigation.</td><td><span class="chip c-gap">Process</span></td><td>Rule written down</td></tr>
+<tr><td>Wed 16 Sep</td><td>Ravi</td><td>Provide how long responders take to answer, including how many answer between 61 and 90 seconds.</td><td><span class="chip c-prop">Hypothesis 1</span></td><td>Answer times split by responder, before and after 12 Aug</td></tr>
+<tr><td>Wed 16 Sep</td><td>Nadia</td><td>Provide her ticket breakdown.</td><td><span class="chip c-gap">Cross-check</span></td><td>Compared with my grouping</td></tr>
+<tr><td>Wed 23 Sep</td><td>Helen, Marcus, me</td><td>Decide keep, tune or revert. Ship any change separately from the ranking weights.</td><td><span class="chip c-prop">Decision</span></td><td>Decision recorded with the numbers behind it</td></tr>
+</tbody></table></div></section>
 </main>
+<script>
+(function(){
+  var NS="http://www.w3.org/2000/svg";
+  function el(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e}
+  var wk=["29 Jun","6 Jul","13 Jul","20 Jul","27 Jul","3 Aug","10 Aug","17 Aug","24 Aug","31 Aug"];
+  function chart(id,o){
+    var s=document.getElementById(id),vb=s.getAttribute("viewBox").split(" "),VW=+vb[2],VH=+vb[3];
+    var X=36,R=150,T=36,B=34,W=VW-X-R,H=VH-T-B,n=10;
+    function px(i){return X+i*W/(n-1)}
+    function py(v){return T+H-v*H/o.ymax}
+    o.ticks.forEach(function(v){s.appendChild(el("line",{x1:X,x2:X+W,y1:py(v),y2:py(v),"class":"grid"}));s.appendChild(el("text",{x:X-6,y:py(v)+4,"text-anchor":"end"},v))});
+    if(o.band){var p="";o.band.hi.forEach(function(v,i){p+=(i?"L":"M")+px(i)+","+py(v)});for(var i=n-1;i>=0;i--)p+="L"+px(i)+","+py(o.band.lo[i]);s.appendChild(el("path",{d:p+"Z","class":"band"}))}
+    [0,3,6,9].forEach(function(i){s.appendChild(el("text",{x:px(i),y:T+H+22,"text-anchor":i==0?"start":(i==9?"end":"middle")},wk[i]))});
+    o.series.forEach(function(se){
+      var d="";se.vals.forEach(function(v,i){d+=(i?"L":"M")+px(i)+","+py(v)});
+      var g=el("g",{});g.appendChild(el("title",{},se.name+": "+se.vals.join(", ")));g.appendChild(el("path",{d:d,"class":"ln "+se.cls,"stroke-opacity":se.op||1}));s.appendChild(g);
+    });
+    var rx=px(6.29);
+    s.appendChild(el("line",{x1:rx,x2:rx,y1:T-8,y2:T+H,"class":"rel"}));
+    s.appendChild(el("text",{x:rx,y:T-14,"text-anchor":"middle","class":"v"},"4.2 released 12 Aug"));
+    (o.labels||[]).forEach(function(l){
+      var tt=el("text",{x:l.x==null?X+W+10:l.x,y:py(l.y)+4,"class":"v "+l.cls,"text-anchor":l.anchor||"start"},l.t);s.appendChild(tt);
+      if(l.dot){s.appendChild(el("circle",{cx:px(n-1),cy:py(l.y),r:4,"class":l.dotcls}))}
+    });
+  }
+  // 1. tickets
+  chart("tix",{ymax:35,ticks:[0,10,20,30],
+    series:[{name:"Everything else",vals:[7,8,9,5,9,8,14,16,17,15],cls:"s-gap"},{name:"Ping complaints",vals:[0,0,0,0,0,0,7,11,15,10],cls:"s-prob"}],
+    labels:[{t:"Everything else: 15",y:15,cls:"t-gap"},{t:"Ping complaints: 10",y:10,cls:"t-prob"}]});
+  // 2. pings: four vs other twelve
+  var P={"Farlight":[12,12,11,12,13,12,10,3,1,0],"The Undertow":[12,11,12,13,12,12,11,4,1,1],"Vesper":[14,13,15,14,13,14,12,5,2,1],"Meteor Mite":[11,12,10,11,12,11,10,4,2,1],
+  "Corporal Ashgrove":[10,11,10,9,10,10,10,8,7,7],"Halfmoon":[11,10,11,12,11,11,11,9,8,8],"Sgt. Bulwark":[9,9,10,9,8,9,10,10,11,11],"The Longcast":[7,7,8,7,7,7,8,8,9,9],"The Drift":[6,6,7,6,6,6,7,7,8,8],"Cindermark":[9,9,8,10,9,9,10,11,12,12],"Nightwell":[15,14,15,16,15,15,16,18,20,21],"Ironvale":[8,8,9,8,7,8,9,10,11,12],"Stormwrack":[13,13,12,14,13,13,14,16,18,19],"Captain Vantage":[12,13,12,11,12,12,13,15,17,18],"Sgt. Falkirk":[10,10,11,10,9,10,11,13,15,16],"The Gale":[13,12,13,14,13,13,15,17,20,21]};
+  var four=["Farlight","The Undertow","Vesper","Meteor Mite"],lo=[],hi=[];
+  for(var i=0;i<10;i++){var vs=Object.keys(P).filter(function(k){return four.indexOf(k)<0}).map(function(k){return P[k][i]});lo.push(Math.min.apply(null,vs));hi.push(Math.max.apply(null,vs))}
+  chart("pings",{ymax:25,ticks:[0,5,10,15,20,25],band:{lo:lo,hi:hi},
+    series:four.map(function(k){return {name:k,vals:P[k],cls:"s-fact",op:.85}}),
+    labels:[{t:"other 12",y:14,cls:"t-gap"},{t:"the four: 0\u20131",y:1,cls:"t-fact",dot:true,dotcls:"b-fact"},{t:"Blue: Vesper, Farlight, The Undertow, Meteor Mite",y:3.4,cls:"t-fact",x:44}]});
+  // 3. misses
+  chart("miss",{ymax:25,ticks:[0,5,10,15,20,25],
+    series:[{name:"Other twelve",vals:[3,3,3,3,2,1,21,19,20,18],cls:"s-gap"},{name:"The four",vals:[0,1,3,2,2,1,17,9,4,3],cls:"s-fact"}],
+    labels:[{t:"other 12: 18",y:18,cls:"t-gap"},{t:"the four: 3",y:3,cls:"t-fact"}]});
+})();
+</script>
