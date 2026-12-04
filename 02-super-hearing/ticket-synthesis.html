@@ -85,6 +85,16 @@ dl.key dt{margin:0}
 dl.key dd{margin:0;color:var(--muted)}
 ul.lim{margin:8px 0 0;padding-left:20px;max-width:70ch}
 ul.lim li{margin:4px 0}
+.chart{padding:10px 8px 4px}
+.chart svg{display:block;width:100%;height:auto;min-width:640px}
+.chart text{font-family:var(--body);font-size:11px;fill:var(--muted)}
+.chart text.lab{fill:var(--fg);font-weight:500}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .rel{stroke:var(--fg);stroke-width:1.5}
+.chart .band{fill:var(--s-bg)}
+.f1{fill:var(--a-bar)} .f2{fill:var(--d-bar)} .f3{fill:var(--f-bar)} .f4{fill:var(--s-bar)}
+.legend .l4::before{background:var(--b-bar)}
+.f5{fill:var(--b-bar)}
 </style>
 <main>
 <h1>Ticket synthesis</h1>
@@ -106,6 +116,36 @@ ul.lim li{margin:4px 0}
   </ul>
   <p class="caveat">Limits: tickets and pings show the symptom, not the cause. Handlers write the tickets, not responders. The data has no earlier year, so seasonality can't be tested here.</p>
 </div>
+
+<h2>Tickets by day</h2>
+<p class="sub">Every ticket from 29 June to 7 September, stacked by theme. Hover a bar for the day's count. The line marks the 4.2 release on 12 August and the shaded band marks the interviews, 2 to 5 September.</p>
+<div class="wrap chart"><svg id="daily" viewBox="0 0 960 300" role="img" aria-label="Daily ticket counts by theme. Zero to three a day before 12 August, then three to six a day after."></svg></div>
+<div class="legend"><span class="l1">Gone before I could answer</span><span class="l2">Phone quiet</span><span class="l3">Filters</span><span>Everything else</span></div>
+<p class="note"><b>Reading <span class="src">Fact</span>:</b> the first "gone before I could answer" ticket is on release day, 12 August. The first "phone quiet" ticket comes five days later, on 17 August, and they keep coming through 7 September. Before 12 August no day has more than 3 tickets and none is in these two themes. Themes here come from subject lines only, so they are approximate: 13 and 33 tickets, against 15 and 32 in the table below, which also reads the ticket text.</p>
+
+<h2>Who filed what, and when</h2>
+<p class="sub">One row per handler, one dot per ticket, from 29 June to 7 September. Handlers are ordered by how many ping tickets they filed. The line marks the 4.2 release. Hover a dot for the date and theme.</p>
+<div class="wrap chart"><svg id="who" viewBox="0 0 960 360" role="img" aria-label="Tickets by handler and day. Before 12 August every handler files grey dots only. After it, four handlers file runs of phone-quiet tickets and ten file occasional gone-before-I-could-answer tickets."></svg></div>
+<div class="legend"><span class="l1">Gone before I could answer</span><span class="l2">Phone quiet</span><span class="l3">Filters</span><span>Everything else (smaller dot)</span></div>
+<div class="wrap" style="margin-top:12px">
+<table class="narrow">
+<thead><tr><th>Pattern</th><th>Who</th><th>What the dots show</th></tr></thead>
+<tbody>
+<tr><td>Quiet-phone tickets come from four handlers</td><td>Linda Pruitt (12), Desmond Okafor (11), Simone Fischer (5), Yusuf Demir (5)</td><td>All 33 quiet tickets. Pruitt and Okafor file one every day or two from 17 and 20 August, so 23 of the 33 are the same two handlers repeating a problem about one responder each. Counting tickets overstates how many separate problems there are.</td></tr>
+<tr><td>Gone-before tickets are spread wide</td><td>10 handlers, 1 to 2 tickets each</td><td>13 tickets from ten different handlers, from release day on. This looks more like a general effect than one handler's issue.</td></tr>
+<tr><td>Fastest to notice</td><td>Beatrice Calloway (12 Aug), Mr. Ambrose (13 Aug), Owen Bramwell (14 Aug)</td><td>First ping ticket on release day, the next day and two days after. Most handlers first filed one between 15 and 25 August.</td></tr>
+<tr><td>No tickets at all</td><td>Kip, Aunt Dot, Halloran</td><td>All three appear in the responders table but filed none. Kip's and Dot's responders (Meteor Mite, The Gale, Vesper) show up in the pings data and the interviews instead. Mr. Ambrose filed a single ticket.</td></tr>
+<tr><td>Before 12 August</td><td>All 12</td><td>Every ticket is grey, apart from two filter requests. No handler filed a ping complaint of these two types.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note"><b>Fact</b> that handlers' dots come from the database, and the themes are approximate (from subject lines). <b>Guess</b> that quiet-phone ticket volume reflects repeat filing: the data can't say whether Pruitt and Okafor filed more because their problem is worse or because they are more diligent filers.</p>
+
+<h2>Pings per responder by week</h2>
+<p class="sub">Average pings a week for the four responders who went quiet (Farlight, The Undertow, Vesper, Meteor Mite), against The Gale, who shares an area with Meteor Mite.</p>
+<div class="wrap chart"><svg id="weekly" viewBox="0 0 960 270" role="img" aria-label="Weekly pings. The four average about 12 a week until the week of 10 August, then 10.8, 4, 1.5 and 0.75. The Gale goes from about 13 to 21."></svg></div>
+<div class="legend"><span class="l4">Average of the four</span><span class="l2">The Gale</span></div>
+<p class="note"><b>Reading <span class="src">Fact</span>:</b> both lines sit at about 12 to 13 pings a week for six weeks. After release the four fall week after week while The Gale climbs, so the gap widens every week. The 10 August week includes 2 days before the release, which is why the four's first bar is not lower. The reason is not in this data <span class="src">Guess</span>.</p>
 
 <h2>Tickets per week</h2>
 <div class="trend" role="img" aria-label="Weekly ticket counts stacked by theme. Six weeks before 4.2 had 5 to 9 tickets. After 4.2: 21, 27, 32, 25, then 4 in a partial week.">
@@ -191,7 +231,7 @@ ul.lim li{margin:4px 0}
 <h2>Responders: ping data and tickets side by side</h2>
 <div class="wrap">
 <table>
-<thead><tr><th>Responder</th><th>Handler and area</th><th class="n">Pings a week, before to after</th><th class="n">Change</th><th class="n">Taken</th><th class="n">Missed</th><th class="n">Tickets gone / quiet</th><th class="n">Travel estimate vs actual (min)</th></tr></thead>
+<thead><tr><th>Responder</th><th>Handler and area</th><th class="n">Pings received per week: before 4.2 to after 4.2</th><th class="n">Change in pings per week</th><th class="n">Share of pings taken: before to after</th><th class="n">Pings missed in total: before to after</th><th class="n">Tickets: gone before / quiet</th><th class="n">Travel estimate vs actual (min)</th></tr></thead>
 <tbody>
 <tr class="g f"><td colspan="8">Lost about two thirds or more of their pings</td></tr>
 <tr><td>Farlight</td><td>Linda Pruitt, Uptown</td><td class="n">11.9 to 3.0</td><td class="n">-75%</td><td class="n">73% to 18%</td><td class="n">3 to 7</td><td class="n">1 / 11</td><td class="n">28 vs 27</td></tr>
@@ -244,3 +284,103 @@ ul.lim li{margin:4px 0}
   <li>The ranking weights and the recent-acceptance window haven't been read, so any story about why these four lost pings is a guess.</li>
 </ul>
 </main>
+<script>
+(function(){
+  var NS="http://www.w3.org/2000/svg";
+  function el(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e}
+  var M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep"];
+  // [gone before, quiet, filters, everything else] by day, from subject lines
+  var data={"06-29":[0,0,0,1],"06-30":[0,0,0,1],"07-01":[0,0,0,1],"07-02":[0,0,0,1],"07-04":[0,0,1,1],"07-05":[0,0,0,1],"07-06":[0,0,0,2],"07-07":[0,0,0,1],"07-08":[0,0,0,1],"07-09":[0,0,0,1],"07-10":[0,0,0,1],"07-11":[0,0,1,1],"07-13":[0,0,0,1],"07-14":[0,0,0,3],"07-15":[0,0,0,2],"07-16":[0,0,0,1],"07-18":[0,0,0,1],"07-19":[0,0,0,1],"07-20":[0,0,0,1],"07-21":[0,0,0,1],"07-23":[0,0,0,2],"07-24":[0,0,0,1],"07-27":[0,0,0,1],"07-28":[0,0,0,1],"07-29":[0,0,0,2],"07-30":[0,0,0,2],"08-01":[0,0,0,2],"08-02":[0,0,0,1],"08-04":[0,0,0,2],"08-05":[0,0,0,1],"08-06":[0,0,0,1],"08-07":[0,0,0,2],"08-09":[0,0,0,2],"08-10":[0,0,0,1],"08-11":[0,0,0,1],
+  "08-12":[1,0,1,0],"08-13":[1,0,1,1],"08-14":[2,0,1,2],"08-15":[1,0,0,3],"08-16":[2,0,0,3],"08-17":[0,1,0,0],"08-18":[0,0,3,1],"08-19":[1,0,1,3],"08-20":[0,3,0,1],"08-21":[1,0,1,2],"08-22":[1,2,0,1],"08-23":[0,2,1,2],"08-24":[0,2,0,1],"08-25":[1,0,0,5],"08-26":[0,4,1,0],"08-27":[0,0,0,2],"08-28":[0,3,0,2],"08-29":[0,2,0,2],"08-30":[1,3,1,2],"08-31":[0,0,0,1],"09-01":[1,2,1,2],"09-02":[0,0,0,3],"09-03":[0,3,0,2],"09-04":[0,1,1,2],"09-05":[0,3,0,1],"09-06":[0,0,0,2],"09-07":[0,2,0,2]};
+  var names=["Gone before I could answer","Phone quiet","Filters","Everything else"];
+  var svg=document.getElementById("daily");
+  var n=71,x0=34,w=910,top=20,h=230,ymax=7,bw=w/n;
+  function y(v){return top+h-v*h/ymax}
+  var i,v;
+  for(v=0;v<=6;v+=2){svg.appendChild(el("line",{x1:x0,x2:x0+w,y1:y(v),y2:y(v),"class":"grid"}));svg.appendChild(el("text",{x:x0-8,y:y(v)+4,"text-anchor":"end"},v))}
+  var d0=new Date(2026,5,29);
+  // interview band 2 to 5 Sep = day index 65 to 68
+  svg.appendChild(el("rect",{x:x0+65*bw,y:top,width:4*bw,height:h,"class":"band"}));
+  svg.appendChild(el("text",{x:x0+67*bw,y:top-6,"text-anchor":"middle"},"Interviews"));
+  for(i=0;i<n;i++){
+    var d=new Date(d0.getTime());d.setDate(d0.getDate()+i);
+    var key=("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
+    var c=data[key]||[0,0,0,0],tot=c[0]+c[1]+c[2]+c[3],base=0,g=el("g",{});
+    var lab=d.getDate()+" "+M[d.getMonth()];
+    var tip=lab+": "+tot+(tot==1?" ticket":" tickets");
+    for(var k=0;k<4;k++){if(c[k]){tip+="\n"+names[k]+": "+c[k]}}
+    g.appendChild(el("title",{},tip));
+    for(k=0;k<4;k++){
+      if(!c[k])continue;
+      g.appendChild(el("rect",{x:x0+i*bw+1,y:y(base+c[k]),width:bw-2,height:c[k]*h/ymax,"class":"f"+(k+1)}));
+      base+=c[k];
+    }
+    g.appendChild(el("rect",{x:x0+i*bw,y:top,width:bw,height:h,fill:"transparent"}));
+    svg.appendChild(g);
+    if(d.getDay()==1){svg.appendChild(el("text",{x:x0+i*bw+bw/2,y:top+h+16,"text-anchor":"middle"},lab))}
+  }
+  var rx=x0+44*bw;
+  svg.appendChild(el("line",{x1:rx,x2:rx,y1:top,y2:top+h,"class":"rel"}));
+  svg.appendChild(el("text",{x:rx-6,y:top-6,"text-anchor":"end","class":"lab"},"4.2 released 12 Aug"));
+
+  // who filed what: one row per handler, one dot per ticket (L gone before, Q quiet, F filters, O other)
+  var who=[["Linda Pruitt","Farlight","0705O,0720O,0728O,0814O,0817Q,0819F,0820Q,0822Q,0823O,0824Q,0826Q,0828Q,0828Q,0829Q,0830Q,0901Q,0902O,0903Q,0905Q"],
+  ["Desmond Okafor","The Undertow","0702O,0714O,0718O,0727O,0815O,0819O,0820Q,0821O,0822Q,0824Q,0825O,0826Q,0828Q,0829O,0830Q,0901Q,0903Q,0904F,0905Q,0905Q,0907Q"],
+  ["Simone Fischer","Halfmoon","0708O,0723O,0805O,0814O,0816L,0818F,0823O,0823Q,0826Q,0828O,0829Q,0901O,0903Q,0907Q,0907O"],
+  ["Yusuf Demir","Corporal Ashgrove","0704F,0715O,0729O,0809O,0818O,0820Q,0823Q,0825O,0826Q,0828O,0830Q,0831O,0904O,0904Q"],
+  ["Teresa Alvarez","Ironvale","0706O,0709O,0723O,0801O,0804O,0810O,0811O,0815L,0815O,0816O,0819L,0820O,0829O,0830F,0906O"],
+  ["Marjorie Sung","Nightwell","0710O,0715O,0716O,0801O,0814F,0816L,0818F,0821O,0825O,0901L,0902O,0904O"],
+  ["Owen Bramwell","Sgt. Falkirk","0630O,0721O,0807O,0812F,0814L,0814L,0815O,0825O,0825O,0902O,0906O"],
+  ["Farid Haddad","Cindermark","0711F,0719O,0807O,0809O,0819O,0821F,0822L,0827O,0830O,0830L"],
+  ["Renata Kovač","Stormwrack","0704O,0707O,0711O,0724O,0729O,0730O,0816O,0818F,0821L,0822O,0830O,0901F,0905O"],
+  ["Beatrice Calloway","The Drift","0701O,0714O,0714O,0730O,0804O,0806O,0812L,0813F,0819O,0824O,0827O,0901O,0903O"],
+  ["Graham Petrov","The Longcast","0629O,0706O,0713O,0802O,0813O,0816O,0823F,0825L,0826F,0903O,0907O"],
+  ["Mr. Ambrose","Captain Vantage","0813L"]];
+  var s3=document.getElementById("who"),LX=176,WW=770,TT=26,RH=26,bw3=WW/71;
+  var cls={L:"f1",Q:"f2",F:"f3",O:"f4"},nm={L:"Gone before I could answer",Q:"Phone quiet",F:"Filters",O:"Everything else"};
+  function di(s){var m=+s.slice(0,2)-1,dd=+s.slice(2,4);return Math.round((new Date(2026,m,dd)-d0)/864e5)}
+  s3.appendChild(el("rect",{x:LX+65*bw3,y:TT-8,width:4*bw3,height:who.length*RH+8,"class":"band"}));
+  s3.appendChild(el("text",{x:LX+67*bw3,y:TT-14,"text-anchor":"middle"},"Interviews"));
+  who.forEach(function(r,ri){
+    var cy=TT+ri*RH+RH/2;
+    s3.appendChild(el("line",{x1:LX,x2:LX+WW,y1:cy,y2:cy,"class":"grid"}));
+    s3.appendChild(el("text",{x:LX-10,y:cy+4,"text-anchor":"end"},r[0]+" · "+r[1]));
+    var tk=r[2].split(","),cnt={};
+    tk.forEach(function(t){cnt[t.slice(0,4)]=(cnt[t.slice(0,4)]||0)+1});
+    var seen={};
+    tk.forEach(function(t){
+      var k=t.slice(0,4),g=t.slice(4),i=di(k);seen[k]=(seen[k]||0)+1;
+      var off=(seen[k]-1-(cnt[k]-1)/2)*6;
+      var c=el("circle",{cx:LX+i*bw3+bw3/2,cy:cy+off,r:g=="O"?2.6:4.2,"class":cls[g]});
+      c.appendChild(el("title",{},r[0]+" ("+r[1]+")\n"+(+k.slice(2,4))+" "+M[+k.slice(0,2)-1]+": "+nm[g]));
+      s3.appendChild(c);
+    });
+  });
+  for(i=0;i<71;i++){var dx=new Date(d0.getTime());dx.setDate(d0.getDate()+i);if(dx.getDay()==1){s3.appendChild(el("text",{x:LX+i*bw3+bw3/2,y:TT+who.length*RH+16,"text-anchor":"middle"},dx.getDate()+" "+M[dx.getMonth()]))}}
+  var rx3=LX+44*bw3;
+  s3.appendChild(el("line",{x1:rx3,x2:rx3,y1:TT-8,y2:TT+who.length*RH,"class":"rel"}));
+  s3.appendChild(el("text",{x:rx3-6,y:TT-14,"text-anchor":"end","class":"lab"},"4.2 released 12 Aug"));
+
+  // weekly pings: average of the four vs The Gale
+  var wk=["29 Jun","6 Jul","13 Jul","20 Jul","27 Jul","3 Aug","10 Aug","17 Aug","24 Aug","31 Aug"];
+  var four=[12.3,12,12,12.5,12.5,12.3,10.8,4,1.5,0.8];
+  var gale=[13,12,13,14,13,13,15,17,20,21];
+  var s2=document.getElementById("weekly"),W=910,X=34,T=24,H=200,Y=22,gw=W/10;
+  function yy(v){return T+H-v*H/Y}
+  for(v=0;v<=20;v+=5){s2.appendChild(el("line",{x1:X,x2:X+W,y1:yy(v),y2:yy(v),"class":"grid"}));s2.appendChild(el("text",{x:X-8,y:yy(v)+4,"text-anchor":"end"},v))}
+  for(i=0;i<10;i++){
+    var gx=X+i*gw,bwid=gw*0.34;
+    var g2=el("g",{});
+    g2.appendChild(el("title",{},"Week of "+wk[i]+"\nAverage of the four: "+four[i]+"\nThe Gale: "+gale[i]));
+    g2.appendChild(el("rect",{x:gx+gw*0.12,y:yy(four[i]),width:bwid,height:four[i]*H/Y,"class":"f5"}));
+    g2.appendChild(el("rect",{x:gx+gw*0.12+bwid+2,y:yy(gale[i]),width:bwid,height:gale[i]*H/Y,"class":"f2"}));
+    g2.appendChild(el("text",{x:gx+gw*0.12+bwid/2,y:yy(four[i])-4,"text-anchor":"middle"},four[i]));
+    g2.appendChild(el("text",{x:gx+gw*0.12+bwid*1.5+2,y:yy(gale[i])-4,"text-anchor":"middle"},gale[i]));
+    s2.appendChild(g2);
+    s2.appendChild(el("text",{x:gx+gw/2,y:T+H+16,"text-anchor":"middle"},wk[i]));
+  }
+  var rx2=X+6*gw+gw*0.29;
+  s2.appendChild(el("line",{x1:rx2,x2:rx2,y1:T,y2:T+H,"class":"rel","stroke-dasharray":"4 3"}));
+  s2.appendChild(el("text",{x:rx2-6,y:T-8,"text-anchor":"end","class":"lab"},"4.2 released 12 Aug"));
+})();
+</script>
