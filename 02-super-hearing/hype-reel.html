@@ -57,8 +57,8 @@ svg.ch .g{stroke:#2b3140;stroke-width:1}
   <div class="scene" id="s6"><p class="kick">The plan</p><div class="l1" style="font-size:5cqw">PROVE IT BEFORE WE CHANGE IT.</div><div class="tl"><div class="tp" id="p1"><i></i><b>Fri 11 Sep</b><span>Queue scores + stopping rule</span></div><div class="tp" id="p2"><i></i><b>Wed 16 Sep</b><span>Answer times + ticket breakdown</span></div><div class="tp" id="p3"><i></i><b>Wed 23 Sep</b><span>Keep, tune or revert</span></div></div></div>
   <div class="scene" id="s7"><div class="l1" style="font-size:6.4cqw">CONFIRM. TEST. <span class="green">THEN DECIDE.</span></div><div class="cap">Rook Dispatch &middot; 4.2 investigation</div></div>
 </div>
-<div class="ctl"><button id="pp">Pause</button><input id="sc" type="range" min="0" max="45" step="0.05" value="0" aria-label="Timeline"><span id="tm">0:00 / 0:45</span></div>
-<p class="note">This is an animated page, not a video file. Screen-record it to share as a clip. Every number comes from the ticket and ping data; the three bets are hypotheses, not findings.</p>
+<div class="ctl"><button id="pp">Pause</button><button id="snd" aria-pressed="false">Sound on</button><input id="sc" type="range" min="0" max="45" step="0.05" value="0" aria-label="Timeline"><span id="tm">0:00 / 0:45</span></div>
+<p class="note">This is an animated page, not a video file. Tap Sound on to hear it: the music and effects are made live in your browser, and browsers stay silent until you tap. To share it as a clip, screen-record it with system audio. Every number comes from the ticket and ping data; the three bets are hypotheses, not findings.</p>
 </main>
 <script>
 (function(){
@@ -99,9 +99,71 @@ svg.ch .g{stroke:#2b3140;stroke-width:1}
     $("sc").value=t;var m=function(x){return Math.floor(x/60)+":"+("0"+Math.floor(x%60)).slice(-2)};$("tm").textContent=m(t)+" / 0:45";
   }
   var t=0,playing=true,last=null,raf=null;
-  function tick(ts){if(last==null)last=ts;var dt=(ts-last)/1000;last=ts;if(playing){t+=dt;if(t>=D){t=D-.001;playing=false;$("pp").textContent="Replay"}render(t)}raf=requestAnimationFrame(tick)}
-  $("pp").onclick=function(){if(!playing){if(t>=D-.01)t=0;playing=true;$("pp").textContent="Pause";last=null}else{playing=false;$("pp").textContent="Play"}};
-  $("sc").oninput=function(){t=+this.value;render(t);if(!playing)last=null};
+
+  // ---- sound: synthesized with the Web Audio API, scheduled from the timeline ----
+  var AC=null,master=null,noiseBuf=null,soundOn=false,ptr=0;
+  function initAudio(){
+    if(AC)return;
+    AC=new (window.AudioContext||window.webkitAudioContext)();
+    var comp=AC.createDynamicsCompressor();master=AC.createGain();master.gain.value=.6;master.connect(comp);comp.connect(AC.destination);
+    noiseBuf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);var d=noiseBuf.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  }
+  function noise(at,dur,type,f0,f1,g,q){
+    var s=AC.createBufferSource();s.buffer=noiseBuf;var f=AC.createBiquadFilter();f.type=type;f.Q.value=q||1;
+    f.frequency.setValueAtTime(f0,at);if(f1)f.frequency.exponentialRampToValueAtTime(f1,at+dur);
+    var v=AC.createGain();v.gain.setValueAtTime(0,at);v.gain.linearRampToValueAtTime(g,at+Math.min(.04,dur/3));v.gain.exponentialRampToValueAtTime(.001,at+dur);
+    s.connect(f);f.connect(v);v.connect(master);s.start(at,Math.random());s.stop(at+dur+.05);
+  }
+  function tone(at,type,f0,f1,dur,g,lp){
+    var o=AC.createOscillator();o.type=type;o.frequency.setValueAtTime(f0,at);if(f1)o.frequency.exponentialRampToValueAtTime(f1,at+dur);
+    var v=AC.createGain();v.gain.setValueAtTime(0,at);v.gain.linearRampToValueAtTime(g,at+.01);v.gain.exponentialRampToValueAtTime(.001,at+dur);
+    var out=v;if(lp){var f=AC.createBiquadFilter();f.type="lowpass";f.frequency.value=lp;o.connect(f);f.connect(v)}else o.connect(v);
+    v.connect(master);o.start(at);o.stop(at+dur+.05);
+  }
+  var S={
+    kick:function(a){tone(a,"sine",150,42,.28,.9)},
+    hat:function(a){noise(a,.06,"highpass",7500,0,.16)},
+    bass:function(a,f){tone(a,"sawtooth",f,0,.42,.32,320)},
+    impact:function(a){tone(a,"sine",90,35,.9,1);noise(a,.8,"lowpass",900,120,.7)},
+    whoosh:function(a,d){noise(a,d,"bandpass",250,4200,.5,2)},
+    riser:function(a,d){noise(a,d,"highpass",300,6000,.45);tone(a,"sawtooth",90,700,d,.12,2500)},
+    tick:function(a,f){tone(a,"triangle",f,0,.06,.28)},
+    click:function(a){noise(a,.05,"bandpass",2200,0,.5,3);tone(a,"sine",180,60,.14,.5)},
+    chord:function(a){[220,277.2,329.6,440].forEach(function(f){tone(a,"triangle",f,0,2.2,.16)});tone(a,"sine",55,0,2.4,.6)}
+  };
+  // event list [time, fn, arg]
+  var ev=[];
+  function E(t,fn,a){ev.push([t,fn,a])}
+  E(0,"riser",3.6);E(.9,"impact");E(2.2,"impact");
+  [4,9,17,23,29,36,42].forEach(function(s,i){if(i>0)E(s-.25,"whoosh",.45)});
+  E(3.95,"impact");
+  var k,beat=.5,roots=[55,43.65,65.4,49];
+  for(k=0;4+k*beat<42;k++){var bt=4+k*beat;E(bt,"kick");E(bt+beat/2,"hat");if(k%2==0)E(bt,"bass",roots[Math.floor(k/4)%4]);if(k%4==3)E(bt+beat/2,"bass",roots[Math.floor(k/4)%4]*2)}
+  for(k=0;k<20;k++)E(4.35+k*.11,"tick",500+k*40);
+  for(k=0;k<14;k++)E(18.2+k*.15,"tick",600+k*45);
+  for(k=0;k<16;k++)E(23.25+k*.1,"tick",500+k*50);
+  E(26.1,"impact");
+  [29.6,30.8,32.0].forEach(function(x){E(x,"click")});
+  [37.1,38.0,38.9].forEach(function(x){E(x,"tick",880)});
+  E(42.15,"impact");E(42.2,"chord");
+  ev.sort(function(a,b){return a[0]-b[0]});
+  function seek(x){ptr=0;while(ptr<ev.length&&ev[ptr][0]<x)ptr++}
+  function schedule(now){
+    if(!AC||!soundOn)return;
+    var horizon=now+.2;
+    while(ptr<ev.length&&ev[ptr][0]<horizon){
+      var e=ev[ptr++],at=AC.currentTime+Math.max(0,e[0]-now)+.02;
+      if(e[0]>=now-.05)S[e[1]](at,e[2]);
+    }
+  }
+  $("snd").onclick=function(){
+    initAudio();if(AC.state==="suspended")AC.resume();
+    soundOn=!soundOn;this.textContent=soundOn?"Sound off":"Sound on";this.setAttribute("aria-pressed",soundOn);
+    seek(t);
+  };
+  function tick(ts){if(last==null)last=ts;var dt=(ts-last)/1000;last=ts;if(playing){t+=dt;if(t>=D){t=D-.001;playing=false;$("pp").textContent="Replay"}render(t);schedule(t)}raf=requestAnimationFrame(tick)}
+  $("pp").onclick=function(){if(!playing){if(t>=D-.01){t=0;seek(0)}playing=true;$("pp").textContent="Pause";last=null}else{playing=false;$("pp").textContent="Play"}};
+  $("sc").oninput=function(){t=+this.value;render(t);seek(t);if(!playing)last=null};
   render(0);raf=requestAnimationFrame(tick);
 })();
 </script>
