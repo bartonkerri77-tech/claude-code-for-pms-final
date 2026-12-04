@@ -1,0 +1,136 @@
+<title>Interview Synthesis</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500&display=swap">
+<style>
+/* Layout: one narrow reading column; summary bars first, then the grouped table with severity and priority, then who-raised-what. Three groups carry three quiet hues. */
+:root{
+  --bg:#f7f8fa; --fg:#1d2330; --muted:#5d6678; --line:#dde1e8; --card:#ffffff;
+  --a-bg:#e4edfb; --a-fg:#1d4f9a; --a-bar:#3b7bd8;
+  --d-bg:#e2f2e8; --d-fg:#1f6a3d; --d-bar:#3f9b64;
+  --s-bg:#eceef2; --s-fg:#4d5668; --s-bar:#8d95a5;
+  --tag-bg:#fbefd5; --tag-fg:#7a4f08;
+  --hi-bg:#fbe3e1; --hi-fg:#9b2a22; --md-bg:#fbefd5; --md-fg:#7a4f08; --lo-bg:#e6e9ef; --lo-fg:#4d5668;
+  --head:'Space Grotesk',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#13171f; --fg:#e6e9f0; --muted:#9aa3b5; --line:#2b3140; --card:#1a1f2a;
+  --a-bg:#1b2c47; --a-fg:#9cc2f5; --a-bar:#5b95e6;
+  --d-bg:#17301f; --d-fg:#8fd3a7; --d-bar:#4fae76;
+  --s-bg:#232936; --s-fg:#b2bacb; --s-bar:#737d90;
+  --tag-bg:#3a2d12; --tag-fg:#f0c675;
+  --hi-bg:#3c1f1d; --hi-fg:#f2a49d; --md-bg:#3a2d12; --md-fg:#f0c675; --lo-bg:#232936; --lo-fg:#b2bacb;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#13171f; --fg:#e6e9f0; --muted:#9aa3b5; --line:#2b3140; --card:#1a1f2a;
+  --a-bg:#1b2c47; --a-fg:#9cc2f5; --a-bar:#5b95e6;
+  --d-bg:#17301f; --d-fg:#8fd3a7; --d-bar:#4fae76;
+  --s-bg:#232936; --s-fg:#b2bacb; --s-bar:#737d90;
+  --tag-bg:#3a2d12; --tag-fg:#f0c675;
+  --hi-bg:#3c1f1d; --hi-fg:#f2a49d; --md-bg:#3a2d12; --md-fg:#f0c675; --lo-bg:#232936; --lo-fg:#b2bacb;
+  color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55;
+  padding-block:32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:900px;margin:0 auto}
+h1{font-family:var(--head);font-weight:500;font-size:28px;line-height:1.2;margin:0 0 6px;text-wrap:balance}
+h2{font-family:var(--head);font-weight:500;font-size:18px;margin:32px 0 10px}
+.sub{color:var(--muted);margin:0 0 20px;max-width:65ch}
+.src{display:inline-block;font-size:12px;padding:1px 7px;border-radius:4px;background:var(--s-bg);color:var(--s-fg)}
+.bars{display:grid;gap:8px;margin:0 0 8px}
+.bar{display:grid;grid-template-columns:110px minmax(0,1fr) 70px;align-items:center;gap:10px;font-size:13px}
+.bar span.t{height:14px;border-radius:3px;display:block}
+.bar b{font-weight:500}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:820px}
+th{font-weight:500;text-align:left;color:var(--muted);padding:9px 12px;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+td{padding:9px 12px;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+td.n,th.n{text-align:center;font-variant-numeric:tabular-nums}
+td.n{font-weight:500}
+tr.g td{font-family:var(--head);font-weight:500;font-size:14px;border-bottom:none}
+tr.a td{background:var(--a-bg);color:var(--a-fg)}
+tr.d td{background:var(--d-bg);color:var(--d-fg)}
+tr.s td{background:var(--s-bg);color:var(--s-fg)}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:4px;background:var(--tag-bg);color:var(--tag-fg);margin-left:6px;white-space:nowrap}
+.chip{display:inline-block;font-size:12px;font-weight:500;padding:1px 8px;border-radius:4px;white-space:nowrap}
+.sev-h{background:var(--hi-bg);color:var(--hi-fg)}
+.sev-m{background:var(--md-bg);color:var(--md-fg)}
+.sev-l{background:var(--lo-bg);color:var(--lo-fg)}
+.sev-u{border:1px dashed var(--muted);color:var(--muted)}
+.p1{background:var(--fg);color:var(--bg)}
+.p2{border:1px solid var(--fg);color:var(--fg)}
+.p3{border:1px solid var(--line);color:var(--muted)}
+.ho{border:1px dashed var(--muted);color:var(--muted)}
+.note{color:var(--muted);font-size:13px;max-width:65ch;margin:12px 0 0}
+dl.key{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:10px 0 0;font-size:13.5px;max-width:75ch}
+dl.key dt{margin:0}
+dl.key dd{margin:0;color:var(--muted)}
+ul.lim{margin:8px 0 0;padding-left:20px;max-width:65ch}
+ul.lim li{margin:4px 0}
+</style>
+<main>
+<h1>Interview synthesis</h1>
+<p class="sub">Four recorded handler calls from 2 to 5 September 2026, grouped into what bears on the 4.2 ticket spike and what bears on the console redesign. Every statement is a handler's account <span class="src">Source</span>, not checked against data. Severity and priority are my own judgment <span class="src">Guess</span>.</p>
+
+<h2>Points by group</h2>
+<div class="bars" role="img" aria-label="Points raised: 4.2 feedback 7, design feedback 7, Supply 4">
+  <div class="bar"><span>4.2 feedback</span><span class="t" style="width:100%;background:var(--a-bar)"></span><b>7 points</b></div>
+  <div class="bar"><span>Design</span><span class="t" style="width:100%;background:var(--d-bar)"></span><b>7 points</b></div>
+  <div class="bar"><span>Supply</span><span class="t" style="width:57%;background:var(--s-bar)"></span><b>4 points</b></div>
+</div>
+
+<h2>Statements by category</h2>
+<div class="wrap">
+<table>
+<thead><tr><th style="width:19%">Category</th><th class="n" style="width:9%">Handlers</th><th class="n" style="width:7%">Points</th><th class="n" style="width:10%">Severity</th><th class="n" style="width:10%">Priority</th><th>Who said what</th></tr></thead>
+<tbody>
+<tr class="g a"><td>4.2 feedback</td><td class="n">4 of 4</td><td class="n">7</td><td></td><td></td><td>Pings, misses and the shipped filter fix</td></tr>
+<tr><td>Gone before I could answer</td><td class="n">3</td><td class="n">4</td><td class="n"><span class="chip sev-h">High</span></td><td class="n"><span class="chip p1">P1</span></td><td>Ambrose: the half-dressed callout, and "a slower response used to still win". Dot: "gone" by the time he taps. Halloran: Bulwark's boots in August.</td></tr>
+<tr><td>Phone goes quiet or uneven</td><td class="n">2</td><td class="n">2</td><td class="n"><span class="chip sev-h">High</span></td><td class="n"><span class="chip p1">P1</span></td><td>Kip: Meteor Mite quiet, The Gale non-stop, same week and city. Dot: quiet stretches (prompted by the interviewer).</td></tr>
+<tr><td>Feedback loop</td><td class="n">0</td><td class="n">0</td><td class="n"><span class="chip sev-u">Unknown</span></td><td class="n"><span class="chip p2">P2</span></td><td>Nothing in the interviews. Needs ping data and the ranking weights.</td></tr>
+<tr><td>Filter persistence resets</td><td class="n">1</td><td class="n">1</td><td class="n"><span class="chip sev-l">Low</span></td><td class="n"><span class="chip p3">P3</span></td><td>Ambrose: the 4.2 fix reset twice. He wants a warning.</td></tr>
+<tr class="g d"><td>Design feedback</td><td class="n">3 of 4</td><td class="n">7</td><td></td><td></td><td>Requests for the console redesign</td></tr>
+<tr><td>Alerts and awareness<span class="tag">overlaps 4.2</span></td><td class="n">3</td><td class="n">3</td><td class="n"><span class="chip sev-m">Medium</span></td><td class="n"><span class="chip p2">P2</span></td><td>Ambrose: make "callout is live" harder to miss. Dot: alert her too. Kip: a different sound per responder.</td></tr>
+<tr><td>Readability</td><td class="n">2</td><td class="n">2</td><td class="n"><span class="chip sev-l">Low</span></td><td class="n"><span class="chip p3">P3</span></td><td>Ambrose: status badge text. Dot: text too small when standing.</td></tr>
+<tr><td>Dark mode</td><td class="n">1</td><td class="n">1</td><td class="n"><span class="chip sev-l">Low</span></td><td class="n"><span class="chip p3">P3</span></td><td>Kip, asked for four times</td></tr>
+<tr><td>Navigation</td><td class="n">1</td><td class="n">1</td><td class="n"><span class="chip sev-l">Low</span></td><td class="n"><span class="chip p3">P3</span></td><td>Ambrose: the capability tag legend is buried in a drawer.</td></tr>
+<tr class="g s"><td>Supply (neither)</td><td class="n">1 of 4</td><td class="n">4</td><td></td><td></td><td>Halloran only</td></tr>
+<tr><td>Requisitions, reports, search</td><td class="n">1</td><td class="n">4</td><td class="n"><span class="chip sev-h">High</span></td><td class="n"><span class="chip ho">Hand off</span></td><td>A cracked vest plate waited 11 days, and the priority field changes nothing. Failure reports go "into a void". Catalog search is poor. One positive: maintenance scheduling has improved.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>How severity and priority are set</h2>
+<dl class="key">
+  <dt><span class="chip sev-h">High</span></dt><dd>A responder loses work or a callout, or gear safety is at stake.</dd>
+  <dt><span class="chip sev-m">Medium</span></dt><dd>A handler loses time or awareness, with no direct loss of work.</dd>
+  <dt><span class="chip sev-l">Low</span></dt><dd>An irritation or a comfort request.</dd>
+  <dt><span class="chip sev-u">Unknown</span></dt><dd>No evidence yet, so no honest rating.</dd>
+  <dt><span class="chip p1">P1</span></dt><dd>Investigate first. High severity, and the same ping data answers it.</dd>
+  <dt><span class="chip p2">P2</span></dt><dd>Plan next, after the P1 data is in or alongside the redesign.</dd>
+  <dt><span class="chip p3">P3</span></dt><dd>Backlog. Cheap or minor, and nothing depends on it.</dd>
+  <dt><span class="chip ho">Hand off</span></dt><dd>Belongs to another product team. Pass it to the Supply owner.</dd>
+</dl>
+<p class="note">Severity is how bad it is if the account is true. Priority also weighs how strong the evidence is. "Phone goes quiet" is rated High but rests on one volunteered account and one prompted one, so it sits at P1 only because the same data check covers it.</p>
+
+<h2>Who raised what</h2>
+<div class="wrap">
+<table>
+<thead><tr><th>Handler (responder)</th><th class="n">Gone before</th><th class="n">Quiet or uneven</th><th class="n">Alerts</th><th class="n">Readability</th><th class="n">Dark mode</th><th class="n">Filters, navigation</th><th class="n">Supply</th></tr></thead>
+<tbody>
+<tr><td>Ambrose (Captain Vantage)</td><td class="n">2</td><td class="n"></td><td class="n">1</td><td class="n">1</td><td class="n"></td><td class="n">2</td><td class="n"></td></tr>
+<tr><td>Dot (Vesper)</td><td class="n">1</td><td class="n">1*</td><td class="n">1</td><td class="n">1</td><td class="n"></td><td class="n"></td><td class="n"></td></tr>
+<tr><td>Kip (Meteor Mite, The Gale)</td><td class="n"></td><td class="n">1</td><td class="n">1</td><td class="n"></td><td class="n">1</td><td class="n"></td><td class="n"></td></tr>
+<tr><td>Halloran (Sgt. Bulwark)</td><td class="n">1</td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n">4</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Numbers are points made. * Prompted by the interviewer, so weighted lightly.</p>
+
+<h2>Limits</h2>
+<ul class="lim">
+  <li>All four interviewees are handlers. No responder was interviewed, so what responders experienced is secondhand.</li>
+  <li>All four calls took place after 4.2 shipped on 12 August, so none shows a before and after.</li>
+  <li>The calls were about the console redesign, not 4.2. The 4.2 remarks came up sideways.</li>
+  <li>Four handlers is too few for rates. These counts show what was raised, not how common it is.</li>
+</ul>
+</main>
