@@ -26,7 +26,7 @@ certification. Everything in it is a fictional teaching scenario.
 
 ## Working context
 
-Labels: **[Fact]** = stated in a wiki page, database row or the handoff doc. **[Source]** = someone's claim, not checked. **[Guess]** = mine, to be tested. Untagged lines are definitions or my own notes. Read so far: rook-wiki (About Rook, Glossary, Team directory, Releases, Q3 roadmap, Product briefs, 4.2 page comments) and `00-rook/company/notes/handoff-from-priya.docx`. Not yet read: customer interviews, rook-database.
+Labels: **[Fact]** = stated in a wiki page, database row or the handoff doc. **[Source]** = someone's claim, not checked. **[Guess]** = mine, to be tested. Untagged lines are definitions or my own notes. Read so far: rook-wiki (About Rook, Glossary, Team directory, Releases, Q3 roadmap, Product briefs, 4.2 page comments) and `00-rook/company/notes/handoff-from-priya.docx`. Customer interviews (4 handler pages) now read. Not yet read: rook-database.
 
 ### Who I am and what I'm doing
 - I'm the new PM for Rook Dispatch. I arrived after Release 4.2 shipped and wasn't there for any of it. [Guess] I started the week of 24 Aug 2026 (inferred from Marcus's 28 Aug comment).
@@ -80,11 +80,15 @@ Labels: **[Fact]** = stated in a wiki page, database row or the handoff doc. **[
 - [Guess] 2a: proximity outweighing acceptance history pushes far, strong-record responders down the order. 2b: misses lower rank, so fewer pings. Together they could explain "never goes off", but the 4.2 change also weakens 2b.
 - To test: Ravi's taken/turned-down/missed split before and after 12 Aug; pings per responder; the same weeks last year; Nadia's tickets by responder distance; the actual weights from Wen Li.
 - Open and unowned: Availability Confidence status; which Q3 commitments stand (Priya says the Helen conversation never happened); a written description of how pings are ranked (Wen is the source); filter-persistence tickets ([Source] cosmetic noise per Priya).
+- [Source] Interviews (4 handlers, 2 to 5 Sep, all after 4.2): 3 of 4 describe callouts moving on before the responder could answer, and 2 of 4 describe quiet phones, one of them prompted. Nobody described the feedback loop. Detail in `01-origin-story/interview-synthesis.html`. Not tested against data.
+- [Source] Strongest lines: Ambrose, a slower response "used to still win"; Kip, Meteor Mite quiet while The Gale is non-stop, same week and city.
+- Interview limits: all handlers, no responders; none before 12 Aug; they show the symptom, not the cause.
+- Design asks (alerts 3 of 4, readability 2 of 4, dark mode 1 of 4) are for the console redesign, not 4.2. Halloran's Supply issues (11-day vest plate wait) belong to the Supply owner.
 - Roadmap items against a numbered release are locked; changes go through Helen. Where sources disagree or are silent, say so.
 
 ### Confidence check (end of Module 1)
 - Firmest: what 4.2 changed, who's who, and what Priya's handoff says. Hypothesis 1 (the 60s wait) is the best supported guess; 2a is medium-low and 2b is low.
-- Biggest gaps: no ping or miss numbers seen, the ranking weights unknown, no last-year August baseline. Customer interviews and rook-database are still unread.
+- Biggest gaps: no ping or miss numbers seen, the ranking weights unknown, no last-year August baseline. rook-database is still unread (tables: pings, callouts, support_tickets, responders, handlers, travel_times, 29 Jun to 7 Sep).
 - Ratings are judgment calls, not computed scores; use them to decide what to verify first.
 
 ### Open after the interview
