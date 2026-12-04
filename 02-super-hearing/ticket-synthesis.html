@@ -102,6 +102,8 @@ ul.lim li{margin:4px 0}
 .legend .l-taken::before{background:var(--d-bar)} .legend .l-miss::before{background:var(--m-bar)}
 .legend .l-fall::before{background:var(--f-bar)} .legend .l-gain::before{background:var(--d-bar)}
 .legend .l-heat::before{background:var(--a-bar)}
+.legend .l-near::before{background:var(--a-bar)} .legend .l-next::before{background:var(--f-bar)}
+code{font-size:12.5px;background:var(--s-bg);padding:1px 5px;border-radius:4px}
 .legend .l-ring::before{background:transparent;border:2px solid var(--m-bar)}
 </style>
 <main>
@@ -249,27 +251,27 @@ ul.lim li{margin:4px 0}
 <h2>Responders: ping data and tickets side by side</h2>
 <div class="wrap">
 <table>
-<thead><tr><th>Responder</th><th>Handler and area</th><th class="n">Pings received per week: before 4.2 to after 4.2</th><th class="n">Change in pings per week</th><th class="n">Share of pings taken: before to after</th><th class="n">Pings missed in total: before to after</th><th class="n">Tickets: gone before / quiet</th><th class="n">Travel estimate vs actual (min)</th></tr></thead>
+<thead><tr><th>Responder</th><th>Handler and area</th><th class="n">Pings received per week: before 4.2 to after 4.2</th><th class="n">Change in pings per week</th><th class="n">Share of pings taken: before to after</th><th class="n">Share turned down: before to after</th><th class="n">Pings missed in total: before to after</th><th class="n">Tickets: gone before / quiet</th><th class="n">Travel estimate vs actual (min)</th></tr></thead>
 <tbody>
-<tr class="g f"><td colspan="8">Lost about two thirds or more of their pings</td></tr>
-<tr><td>Farlight</td><td>Linda Pruitt, Uptown</td><td class="n">11.9 to 3.0</td><td class="n">-75%</td><td class="n">73% to 18%</td><td class="n">3 to 7</td><td class="n">1 / 11</td><td class="n">28 vs 27</td></tr>
-<tr><td>The Undertow</td><td>Desmond Okafor, Harborside</td><td class="n">11.9 to 3.8</td><td class="n">-68%</td><td class="n">77% to 21%</td><td class="n">1 to 9</td><td class="n">1 / 11</td><td class="n">40 vs 40</td></tr>
-<tr><td>Vesper</td><td>Aunt Dot, Old Town</td><td class="n">13.7 to 4.6</td><td class="n">-66%</td><td class="n">81% to 29%</td><td class="n">3 to 9</td><td class="n">0 / 0</td><td class="n">38 vs 6</td></tr>
-<tr><td>Meteor Mite</td><td>Kip, Eastgate</td><td class="n">11.1 to 3.8</td><td class="n">-66%</td><td class="n">69% to 21%</td><td class="n">2 to 8</td><td class="n">0 / 0</td><td class="n">33 vs 33</td></tr>
-<tr class="g s"><td colspan="8">Fell by about a fifth</td></tr>
-<tr><td>Corporal Ashgrove</td><td>Yusuf Demir, Northfield</td><td class="n">10.0 to 7.8</td><td class="n">-22%</td><td class="n">78% to 66%</td><td class="n">1 to 4</td><td class="n">0 / 5</td><td class="n">34 vs 33</td></tr>
-<tr><td>Halfmoon</td><td>Simone Fischer, Westbury</td><td class="n">11.0 to 8.9</td><td class="n">-19%</td><td class="n">73% to 64%</td><td class="n">0 to 5</td><td class="n">1 / 5</td><td class="n">36 vs 37</td></tr>
-<tr class="g d"><td colspan="8">Gained pings</td></tr>
-<tr><td>The Gale</td><td>Kip, Eastgate</td><td class="n">13.0 to 18.6</td><td class="n">+43%</td><td class="n">78% to 70%</td><td class="n">4 to 8</td><td class="n">0 / 0</td><td class="n">33 vs 6</td></tr>
-<tr><td>Sgt. Falkirk</td><td>Owen Bramwell, Kingsbridge</td><td class="n">10.0 to 14.0</td><td class="n">+40%</td><td class="n">79% to 69%</td><td class="n">2 to 8</td><td class="n">2 / 0</td><td class="n">31 vs 5</td></tr>
-<tr><td>Captain Vantage</td><td>Mr. Ambrose, Hillcrest</td><td class="n">12.1 to 15.9</td><td class="n">+31%</td><td class="n">74% to 71%</td><td class="n">2 to 6</td><td class="n">1 / 0</td><td class="n">40 vs 40</td></tr>
-<tr><td>Stormwrack</td><td>Renata Kovač, Southport</td><td class="n">13.0 to 17.0</td><td class="n">+31%</td><td class="n">79% to 71%</td><td class="n">0 to 9</td><td class="n">1 / 0</td><td class="n">48 vs 48</td></tr>
-<tr><td>Ironvale</td><td>Teresa Alvarez, Riverside</td><td class="n">8.1 to 10.5</td><td class="n">+30%</td><td class="n">76% to 67%</td><td class="n">1 to 7</td><td class="n">2 / 0</td><td class="n">35 vs 34</td></tr>
-<tr><td>Nightwell</td><td>Marjorie Sung, Midtown</td><td class="n">15.1 to 18.9</td><td class="n">+25%</td><td class="n">76% to 67%</td><td class="n">3 to 8</td><td class="n">2 / 0</td><td class="n">35 vs 35</td></tr>
-<tr><td>Cindermark</td><td>Farid Haddad, Mill District</td><td class="n">9.1 to 11.3</td><td class="n">+24%</td><td class="n">79% to 69%</td><td class="n">1 to 5</td><td class="n">2 / 0</td><td class="n">31 vs 31</td></tr>
-<tr><td>The Drift</td><td>Beatrice Calloway, Greenway</td><td class="n">6.2 to 7.5</td><td class="n">+21%</td><td class="n">85% to 64%</td><td class="n">1 to 5</td><td class="n">1 / 0</td><td class="n">48 vs 48</td></tr>
-<tr><td>The Longcast</td><td>Graham Petrov, Lakeshore</td><td class="n">7.2 to 8.6</td><td class="n">+19%</td><td class="n">76% to 66%</td><td class="n">1 to 5</td><td class="n">1 / 0</td><td class="n">39 vs 38</td></tr>
-<tr><td>Sgt. Bulwark</td><td>Halloran, Foundry Row</td><td class="n">9.1 to 10.5</td><td class="n">+15%</td><td class="n">75% to 67%</td><td class="n">0 to 7</td><td class="n">0 / 0</td><td class="n">30 vs 30</td></tr>
+<tr class="g f"><td colspan="9">Lost about two thirds or more of their pings</td></tr>
+<tr><td>Farlight</td><td>Linda Pruitt, Uptown</td><td class="n">11.9 to 3.0</td><td class="n">-75%</td><td class="n">73% to 18%</td><td class="n">23% to 18%</td><td class="n">3 to 7</td><td class="n">1 / 11</td><td class="n">28 vs 27</td></tr>
+<tr><td>The Undertow</td><td>Desmond Okafor, Harborside</td><td class="n">11.9 to 3.8</td><td class="n">-68%</td><td class="n">77% to 21%</td><td class="n">21% to 14%</td><td class="n">1 to 9</td><td class="n">1 / 11</td><td class="n">40 vs 40</td></tr>
+<tr><td>Vesper</td><td>Aunt Dot, Old Town</td><td class="n">13.7 to 4.6</td><td class="n">-66%</td><td class="n">81% to 29%</td><td class="n">15% to 18%</td><td class="n">3 to 9</td><td class="n">0 / 0</td><td class="n">38 vs 6</td></tr>
+<tr><td>Meteor Mite</td><td>Kip, Eastgate</td><td class="n">11.1 to 3.8</td><td class="n">-66%</td><td class="n">69% to 21%</td><td class="n">29% to 21%</td><td class="n">2 to 8</td><td class="n">0 / 0</td><td class="n">33 vs 33</td></tr>
+<tr class="g s"><td colspan="9">Fell by about a fifth</td></tr>
+<tr><td>Corporal Ashgrove</td><td>Yusuf Demir, Northfield</td><td class="n">10.0 to 7.8</td><td class="n">-22%</td><td class="n">78% to 66%</td><td class="n">21% to 21%</td><td class="n">1 to 4</td><td class="n">0 / 5</td><td class="n">34 vs 33</td></tr>
+<tr><td>Halfmoon</td><td>Simone Fischer, Westbury</td><td class="n">11.0 to 8.9</td><td class="n">-19%</td><td class="n">73% to 64%</td><td class="n">28% to 21%</td><td class="n">0 to 5</td><td class="n">1 / 5</td><td class="n">36 vs 37</td></tr>
+<tr class="g d"><td colspan="9">Gained pings</td></tr>
+<tr><td>The Gale</td><td>Kip, Eastgate</td><td class="n">13.0 to 18.6</td><td class="n">+43%</td><td class="n">78% to 70%</td><td class="n">17% to 19%</td><td class="n">4 to 8</td><td class="n">0 / 0</td><td class="n">33 vs 6</td></tr>
+<tr><td>Sgt. Falkirk</td><td>Owen Bramwell, Kingsbridge</td><td class="n">10.0 to 14.0</td><td class="n">+40%</td><td class="n">79% to 69%</td><td class="n">17% to 15%</td><td class="n">2 to 8</td><td class="n">2 / 0</td><td class="n">31 vs 5</td></tr>
+<tr><td>Captain Vantage</td><td>Mr. Ambrose, Hillcrest</td><td class="n">12.1 to 15.9</td><td class="n">+31%</td><td class="n">74% to 71%</td><td class="n">24% to 19%</td><td class="n">2 to 6</td><td class="n">1 / 0</td><td class="n">40 vs 40</td></tr>
+<tr><td>Stormwrack</td><td>Renata Kovač, Southport</td><td class="n">13.0 to 17.0</td><td class="n">+31%</td><td class="n">79% to 71%</td><td class="n">21% to 14%</td><td class="n">0 to 9</td><td class="n">1 / 0</td><td class="n">48 vs 48</td></tr>
+<tr><td>Ironvale</td><td>Teresa Alvarez, Riverside</td><td class="n">8.1 to 10.5</td><td class="n">+30%</td><td class="n">76% to 67%</td><td class="n">22% to 15%</td><td class="n">1 to 7</td><td class="n">2 / 0</td><td class="n">35 vs 34</td></tr>
+<tr><td>Nightwell</td><td>Marjorie Sung, Midtown</td><td class="n">15.1 to 18.9</td><td class="n">+25%</td><td class="n">76% to 67%</td><td class="n">21% to 21%</td><td class="n">3 to 8</td><td class="n">2 / 0</td><td class="n">35 vs 35</td></tr>
+<tr><td>Cindermark</td><td>Farid Haddad, Mill District</td><td class="n">9.1 to 11.3</td><td class="n">+24%</td><td class="n">79% to 69%</td><td class="n">19% to 19%</td><td class="n">1 to 5</td><td class="n">2 / 0</td><td class="n">31 vs 31</td></tr>
+<tr><td>The Drift</td><td>Beatrice Calloway, Greenway</td><td class="n">6.2 to 7.5</td><td class="n">+21%</td><td class="n">85% to 64%</td><td class="n">13% to 18%</td><td class="n">1 to 5</td><td class="n">1 / 0</td><td class="n">48 vs 48</td></tr>
+<tr><td>The Longcast</td><td>Graham Petrov, Lakeshore</td><td class="n">7.2 to 8.6</td><td class="n">+19%</td><td class="n">76% to 66%</td><td class="n">22% to 19%</td><td class="n">1 to 5</td><td class="n">1 / 0</td><td class="n">39 vs 38</td></tr>
+<tr><td>Sgt. Bulwark</td><td>Halloran, Foundry Row</td><td class="n">9.1 to 10.5</td><td class="n">+15%</td><td class="n">75% to 67%</td><td class="n">25% to 15%</td><td class="n">0 to 7</td><td class="n">0 / 0</td><td class="n">30 vs 30</td></tr>
 </tbody>
 </table>
 </div>
@@ -299,7 +301,9 @@ ul.lim li{margin:4px 0}
     <li><b>Same volume:</b> 170 to 176 pings a week before 4.2 and 158 to 177 after. Nothing like a drop in total.</li>
     <li><b>Misses jump at release:</b> 2 to 6 missed pings a week before, then 38 in the release week, easing to 28, 24 and 21. Still about five times the old level.</li>
     <li><b>Share taken falls, then partly recovers:</b> about 77% before 4.2, 54% in the release week, then 66%, 67% and 73%. It has not got back to 77%.</li>
+    <li><b>Turned-down pings:</b> the share turned down fell a little (21% to 18%) and barely moved for the four (22% to 18%). Their drop comes from misses, not declines: 59% of their pings after 4.2 were missed, against 14% for the other twelve.</li>
     <li><b>Pings moved between people:</b> Farlight, The Undertow, Vesper and Meteor Mite lost about two thirds or more of their weekly pings. Ten other responders gained 15% to 43%.</li>
+    <li><b>Location:</b> callouts in the four's home areas still get pinged, but now to neighbours 14 minutes away. The nearest responder got the first ping 80% of the time before 4.2 and 61% after.</li>
     <li><b>The four never recover:</b> their pings fall every week after release, down to 0 to 1 by the week of 31 August.</li>
   </ul>
   <p class="caveat">Limits: only ten weeks of data and no earlier year. 4.2 changed the ranking weights and the ping wait together, so the data can't separate them. Why these four, and not others, is not in this data.</p>
@@ -307,9 +311,15 @@ ul.lim li{margin:4px 0}
 
 <h2>Weekly outcomes, whole network</h2>
 <p class="sub">Each bar is every ping sent that week, split by what happened to it. The red segment is missed pings.</p>
-<div class="wrap chart"><svg id="net" viewBox="0 0 960 330" role="img" aria-label="Weekly pings by outcome. About 172 pings a week throughout. Missed pings go from 2 to 6 a week to 38 in the week of 10 August, then 28, 24 and 21."></svg></div>
+<div class="wrap chart"><svg id="net" viewBox="0 0 960 350" role="img" aria-label="Weekly pings by outcome. About 172 pings a week throughout. Missed pings go from 2 to 6 a week to 38 in the week of 10 August, then 28, 24 and 21."></svg></div>
 <div class="legend"><span class="l-taken">Taken</span><span>Turned down</span><span class="l-miss">Missed</span></div>
-<p class="note"><b>Reading <span class="src">Fact</span>:</b> the bar height barely moves, so the change is in what happens to pings, not how many go out. Turned-down pings also fell after the release week (24 to 30 a week against 34 to 39 before). <b><span class="src">Guess</span></b> that some pings that would have been turned down now time out as misses. That is not tested. The 10 August week includes 2 days before the release.</p>
+<p class="note"><b>Reading <span class="src">Fact</span>:</b> the bar height barely moves, so the change is in what happens to pings, not how many go out. Turned-down pings fell after the release week (24 to 30 a week against 34 to 39 before). The next chart splits the three outcomes by group. The 10 August week includes 2 days before the release.</p>
+
+<h2>What happens to a ping, by group</h2>
+<p class="sub">Every ping ends one of three ways: taken, turned down or missed. Each bar shows the share of each, before and after 4.2, for the whole network, the four who went quiet (Farlight, The Undertow, Vesper, Meteor Mite) and the other twelve.</p>
+<div class="wrap chart"><svg id="mix" viewBox="0 0 960 250" role="img" aria-label="Share of pings taken, turned down and missed, before and after 4.2. The four lose most to missed pings, 59 percent after 4.2. Turned down barely changes."></svg></div>
+<div class="legend"><span class="l-taken">Taken</span><span>Turned down</span><span class="l-miss">Missed</span></div>
+<p class="note"><b>Reading <span class="src">Fact</span>:</b> across the network, taken fell about 13 points (77% to 64%), missed rose about 16 points (2% to 18%) and turned down fell 3 points (21% to 18%). For the four, 59% of their pings after 4.2 were missed, against 14% for the other twelve, while their turned-down share barely moved (22% to 18%). So the four's problem is misses, not declines. Misses rose for the other twelve too (2% to 14%), which fits the shorter 60-second wait hitting everyone, with the four hit hardest. <b><span class="src">Guess</span></b> that the fall in turned-down pings reflects pings going to closer responders, which is what 4.2 set out to do, or some would-be declines now timing out as misses. Neither is tested.</p>
 
 <h2>Pings per responder, week by week</h2>
 <p class="sub">Each cell is the number of pings that responder received that week. Darker means more. A red outline means 3 or more of those pings were missed.</p>
@@ -323,6 +333,93 @@ ul.lim li{margin:4px 0}
 <div class="legend"><span>Before 4.2 (29 Jun to 11 Aug)</span><span class="l-fall">After, fell</span><span class="l-gain">After, rose</span></div>
 <p class="note"><b>Reading <span class="src">Fact</span>:</b> the group that fell is small and the fall is sharp. Everyone else rose. <b><span class="src">Guess</span></b> that the pings the four lost went to the ten who gained. Total volume is flat, which fits, but the data doesn't show which pings went where.</p>
 
+<h2>Location and proximity</h2>
+<div class="exec">
+  <p class="findlabel">The finding</p>
+  <p class="finding">Callouts in the four responders' home areas still get pinged about as often as before, but the pings now go to neighbours 14 minutes away instead of the responder 5 minutes away.</p>
+  <ul>
+    <li><b>How the city is set up <span class="src">Fact</span>:</b> callouts come from 15 areas. In each, the system puts one responder 5 minutes away (two in Eastgate), two to four more at 14 minutes, and everyone else further out. All 1,696 pings went to someone within 14 minutes. Nobody further out was pinged, before or after 4.2.</li>
+    <li><b>The nearest gets the first ping less often <span class="src">Fact</span>:</b> 80% of first pings went to the 5-minute responder before 4.2 and 61% after. The rest went to a 14-minute responder.</li>
+    <li><b>Far pings used to be refused <span class="src">Fact</span>:</b> before 4.2, none of the 172 first pings to a 14-minute responder was taken (154 turned down, 18 missed). After 4.2, 30% were taken. That is the "pinged for a job far from home" complaint the release set out to fix.</li>
+    <li><b>The nearest now misses more <span class="src">Fact</span>:</b> a first ping to the 5-minute responder was taken 91% of the time before and 77% after, with misses going from 1% to 14%.</li>
+    <li><b>Everyone is pinged further from home <span class="src">Fact</span>:</b> the share of a responder's pings that were for their own home area fell from 83% to 61%, and fell for all 16. The average estimated trip for a pinged responder rose from 6.5 to 8.5 minutes.</li>
+  </ul>
+  <p class="caveat">Distances are the system's estimates, not what happened on the day. The data has no response times and no live acceptance scores, so it can't show why one responder was chosen over another.</p>
+</div>
+
+<h2>Who got the first ping, and what happened to it</h2>
+<p class="sub">The first ping for each callout (879 before 4.2, 440 after), split by who received it and how it ended. "Nearest" is the responder the system puts 5 minutes away. "Next nearest" is one at 14 minutes.</p>
+<div class="wrap chart"><svg id="first" viewBox="0 0 960 330" role="img" aria-label="First pings by distance. The nearest responder got 80 percent of first pings before 4.2 and 61 percent after. First pings to a 14-minute responder were never taken before and were taken 30 percent of the time after."></svg></div>
+<div class="legend"><span class="l-near">Nearest (5 min)</span><span class="l-next">Next nearest (14 min)</span><span class="l-taken">Taken</span><span>Turned down</span><span class="l-miss">Missed</span></div>
+<p class="note"><b>Reading <span class="src">Fact</span>:</b> 4.2 sent far more first pings to the second-nearest responder, and those were now taken three times in ten instead of never. At the same time the nearest responder's first pings went from almost always taken to missed one time in seven.</p>
+
+<h2>Share of each responder's pings that were for their own area</h2>
+<p class="sub">Of the pings each responder received, the percentage for a callout in their home area, before 4.2 (grey) and after (amber).</p>
+<div class="wrap chart"><svg id="home" viewBox="0 0 960 520" role="img" aria-label="Share of pings in the responder's home area before and after 4.2. It falls for all 16 responders, for example Captain Vantage from 78 to 51 percent."></svg></div>
+<div class="legend"><span>Before 4.2</span><span class="l-fall">After 4.2</span></div>
+<p class="note"><b>Reading <span class="src">Fact</span>:</b> the share fell for every responder. The Gale (93% to 78%) and Corporal Ashgrove (83% to 72%) fell least. Captain Vantage (78% to 51%), The Drift (92% to 57%) and Cindermark (81% to 52%) fell most.</p>
+
+<h2>Where the four's home-area pings went</h2>
+<div class="wrap">
+<table class="narrow">
+<thead><tr><th>Area</th><th>Home responder</th><th class="n">Their pings a week: before to after</th><th class="n">Neighbours' pings a week: before to after</th><th class="n">All pings for the area a week</th></tr></thead>
+<tbody>
+<tr><td>Uptown</td><td>Farlight</td><td class="n">9.4 to 1.6</td><td class="n">2.7 to 12.1</td><td class="n">12.1 to 13.7</td></tr>
+<tr><td>Harborside</td><td>The Undertow</td><td class="n">10.0 to 2.4</td><td class="n">2.4 to 9.7</td><td class="n">12.4 to 12.1</td></tr>
+<tr><td>Old Town</td><td>Vesper</td><td class="n">11.5 to 2.7</td><td class="n">1.9 to 14.0</td><td class="n">13.4 to 16.7</td></tr>
+<tr><td>Eastgate</td><td>Meteor Mite (with The Gale)</td><td class="n">9.9 to 2.4</td><td class="n">The Gale 12.1 to 14.5, others 3.3 to 3.8</td><td class="n">25.3 to 20.7</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note"><b>Reading <span class="src">Fact</span>:</b> the areas get about the same number of pings as before. What changed is who gets them. In Eastgate, where Meteor Mite and The Gale are both 5 minutes away, The Gale kept and grew its share while Meteor Mite lost it. Neighbours are the responders 14 minutes away in each area. Callouts in Eastgate dipped, which is why its total fell.</p>
+
+<h2>How proximity enters the ranking</h2>
+<p class="sub">From the routing code in <code>00-rook/code/dispatch-routing</code> (config.py, routing.py, history.py), as it stands now <span class="src">Fact</span>. The ranking adds up three weighted scores. Proximity is 1 minus the trip in minutes divided by 45, and zero at 45 minutes or more.</p>
+<div class="wrap">
+<table class="narrow">
+<thead><tr><th>Item</th><th class="n">Before 4.2</th><th class="n">From 4.2</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td>Weight on proximity</td><td class="n">0.45</td><td class="n">0.60</td><td>How much trip time counts in the ranking.</td></tr>
+<tr><td>Weight on recent acceptance</td><td class="n">0.40</td><td class="n">0.25</td><td>How much a responder's recent record counts.</td></tr>
+<tr><td>Proximity score, 5 min away</td><td class="n" colspan="2">0.89</td><td>1 minus 5 divided by 45.</td></tr>
+<tr><td>Proximity score, 14 min away</td><td class="n" colspan="2">0.69</td><td>1 minus 14 divided by 45.</td></tr>
+<tr><td>Lead the 5-minute responder gets over a 14-minute one</td><td class="n">0.090</td><td class="n">0.120</td><td>0.20 times the proximity weight.</td></tr>
+<tr><td>Acceptance-score gap that would overturn that lead</td><td class="n">0.23</td><td class="n">0.48</td><td>The lead divided by the acceptance weight. The score runs from 0 to 1.</td></tr>
+<tr><td>Ping wait</td><td class="n">90 s</td><td class="n">60 s</td><td>After this a ping counts as missed.</td></tr>
+<tr><td>Score change</td><td class="n" colspan="2">+0.08 taken, -0.12 turned down or missed</td><td>A miss costs the same as a decline. Nothing eases the score back up over time.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note"><b>Reading <span class="src">Guess</span>:</b> on paper, 4.2 makes the nearest responder harder to dislodge, yet they got the first ping less often afterwards. So something other than distance moved them down the list. The acceptance score is the likely candidate: more misses, each as costly as a decline, with no way back up. But live scores aren't in the database, so this is untested. It is a question for Wen Li.</p>
+
+<h2>Estimates against reality</h2>
+<p class="note" style="margin-top:0"><b>Fact:</b> for 13 of the 16 responders the system's travel estimate is within about a minute of the real trip, on average. Vesper, The Gale and Sgt. Falkirk are the exception: for them the real trip to any area they were pinged for was 2 minutes, against estimates of 5 to 14. Across all 15 areas their estimates run 26 to 32 minutes over on average. Vesper lost most of her pings, while The Gale and Falkirk gained, so the overestimate does not line up with who lost pings.</p>
+
+<h2>Areas, nearest responders and pings</h2>
+<div class="wrap">
+<table>
+<thead><tr><th>Area</th><th>5 minutes away</th><th>14 minutes away</th><th class="n">Callouts</th><th class="n">Pings: before to after</th></tr></thead>
+<tbody>
+<tr><td>Eastgate</td><td>Meteor Mite, The Gale</td><td>Nightwell, Sgt. Bulwark</td><td class="n">175</td><td class="n">159 to 77</td></tr>
+<tr><td>Midtown</td><td>Nightwell</td><td>Meteor Mite, The Gale, Vesper, Captain Vantage</td><td class="n">114</td><td class="n">106 to 63</td></tr>
+<tr><td>Old Town</td><td>Vesper</td><td>Nightwell, Captain Vantage, The Longcast</td><td class="n">110</td><td class="n">84 to 62</td></tr>
+<tr><td>Southport</td><td>Stormwrack</td><td>The Drift, The Undertow</td><td class="n">108</td><td class="n">76 to 48</td></tr>
+<tr><td>Harborside</td><td>The Undertow</td><td>Stormwrack, The Drift, Ironvale</td><td class="n">95</td><td class="n">78 to 45</td></tr>
+<tr><td>Uptown</td><td>Farlight</td><td>Sgt. Bulwark, Cindermark, Sgt. Falkirk</td><td class="n">90</td><td class="n">76 to 51</td></tr>
+<tr><td>Hillcrest</td><td>Captain Vantage</td><td>Vesper, Nightwell</td><td class="n">89</td><td class="n">64 to 38</td></tr>
+<tr><td>Kingsbridge</td><td>Sgt. Falkirk</td><td>Corporal Ashgrove, Farlight</td><td class="n">82</td><td class="n">66 to 34</td></tr>
+<tr><td>Westbury</td><td>Halfmoon</td><td>The Longcast, Corporal Ashgrove</td><td class="n">79</td><td class="n">67 to 28</td></tr>
+<tr><td>Northfield</td><td>Corporal Ashgrove</td><td>Sgt. Falkirk, Halfmoon</td><td class="n">73</td><td class="n">65 to 30</td></tr>
+<tr><td>Mill District</td><td>Cindermark</td><td>Farlight, Ironvale</td><td class="n">68</td><td class="n">53 to 30</td></tr>
+<tr><td>Foundry Row</td><td>Sgt. Bulwark</td><td>Meteor Mite, The Gale, Farlight</td><td class="n">66</td><td class="n">55 to 29</td></tr>
+<tr><td>Riverside</td><td>Ironvale</td><td>The Undertow, Cindermark</td><td class="n">64</td><td class="n">50 to 28</td></tr>
+<tr><td>Lakeshore</td><td>The Longcast</td><td>Halfmoon, Vesper</td><td class="n">54</td><td class="n">42 to 26</td></tr>
+<tr><td>Greenway</td><td>The Drift</td><td>The Undertow, Stormwrack</td><td class="n">52</td><td class="n">44 to 22</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">All 1,319 callouts. Estimates are the system's. Pings are counted on or after 12 August as "after", so the two periods are 44 and 26 days long.</p>
+
 <h2>Limits</h2>
 <ul class="lim">
   <li>Every ticket is written by a handler. What responders experienced is secondhand.</li>
@@ -331,7 +428,7 @@ ul.lim li{margin:4px 0}
   <li>The data starts on 29 June, so there is no earlier year to compare for seasonality.</li>
   <li>Handlers' figures such as "about twelve a week" match the pings table closely (Farlight 11.9 to 3.0, The Undertow 11.9 to 3.8).</li>
   <li>The after period is only 26 days, and 4.2 changed two things at once (ranking weights and the 60-second wait), so the data can't separate them.</li>
-  <li>The ranking weights and the recent-acceptance window haven't been read, so any story about why these four lost pings is a guess.</li>
+  <li>The ranking weights come from the code in the repository, but live acceptance scores, response times and who was available at the time are not in the database, so why one responder was chosen over another is a guess.</li>
 </ul>
 </main>
 <script>
@@ -434,10 +531,12 @@ ul.lim li{margin:4px 0}
     s.appendChild(el("text",{x:bx+bw/2,y:y(tot)-5,"text-anchor":"middle","class":"val"},tot));
     s.appendChild(el("text",{x:X+k*gw+gw/2,y:T+H+16,"text-anchor":"middle"},wk[k]));
     s.appendChild(el("text",{x:X+k*gw+gw/2,y:T+H+36,"text-anchor":"middle","class":"miss"},r[2]));
-    s.appendChild(el("text",{x:X+k*gw+gw/2,y:T+H+54,"text-anchor":"middle","class":"val"},Math.round(r[0]*100/tot)+"%"));
+    s.appendChild(el("text",{x:X+k*gw+gw/2,y:T+H+54,"text-anchor":"middle","class":"val"},r[1]));
+    s.appendChild(el("text",{x:X+k*gw+gw/2,y:T+H+72,"text-anchor":"middle","class":"val"},Math.round(r[0]*100/tot)+"%"));
   });
   s.appendChild(el("text",{x:X-8,y:T+H+36,"text-anchor":"end","class":"miss"},"Missed"));
-  s.appendChild(el("text",{x:X-8,y:T+H+54,"text-anchor":"end"},"Taken"));
+  s.appendChild(el("text",{x:X-8,y:T+H+54,"text-anchor":"end"},"Turned down"));
+  s.appendChild(el("text",{x:X-8,y:T+H+72,"text-anchor":"end"},"Taken %"));
   var rx=X+6*gw+gw*0.29;
   s.appendChild(el("line",{x1:rx,x2:rx,y1:T-4,y2:T+H,"class":"rel","stroke-dasharray":"4 3"}));
   s.appendChild(el("text",{x:rx-6,y:T-8,"text-anchor":"end","class":"lab"},"4.2 released 12 Aug"));
@@ -503,5 +602,70 @@ ul.lim li{margin:4px 0}
     b.appendChild(el("text",{x:BX+BW+70,y:cy+RH/2+4,"text-anchor":"middle","class":"lab"},(ch>0?"+":"−")+Math.abs(ch)+"%"));
   });
   b.setAttribute("viewBox","0 0 960 "+(BT+B.length*RH+44));
+
+  // 4. outcome mix by group
+  var G=[["Whole network",[[831,229,25],[391,110,110]]],["The four who went quiet",[[231,66,9],[13,10,33]]],["The other twelve",[[600,163,16],[378,100,77]]]];
+  var m=document.getElementById("mix"),MX=190,MW=470,MH=24,MT=34,gg=14,my=MT;
+  m.appendChild(el("text",{x:MX+MW+24,y:MT-14,"class":"lab"},"Taken \u00b7 Turned down \u00b7 Missed"));
+  G.forEach(function(g){
+    m.appendChild(el("text",{x:12,y:my+12,"class":"lab"},g[0]));
+    my+=18;
+    g[1].forEach(function(c,ci){
+      var n=c[0]+c[1]+c[2],x=MX,cl=["f-taken","f-down","f-miss"],nm=["Taken","Turned down","Missed"],gr=el("g",{});
+      gr.appendChild(el("title",{},g[0]+", "+(ci?"after":"before")+" 4.2\n"+n+" pings\nTaken: "+c[0]+"\nTurned down: "+c[1]+"\nMissed: "+c[2]));
+      c.forEach(function(v,k){var w=v*MW/n;gr.appendChild(el("rect",{x:x,y:my,width:w,height:MH-3,"class":cl[k]}));x+=w});
+      m.appendChild(gr);
+      m.appendChild(el("text",{x:MX-12,y:my+MH-8,"text-anchor":"end"},ci?"after 4.2":"before 4.2"));
+      m.appendChild(el("text",{x:MX+MW+24,y:my+MH-8,"class":"val"},Math.round(c[0]*100/n)+"% \u00b7 "+Math.round(c[1]*100/n)+"% \u00b7 "+Math.round(c[2]*100/n)+"%   ("+n.toLocaleString("en-US")+" pings)"));
+      my+=MH;
+    });
+    my+=gg;
+  });
+  m.setAttribute("viewBox","0 0 960 "+(my));
+})();
+</script>
+
+<script>
+(function(){
+  var NS="http://www.w3.org/2000/svg";
+  function el(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e}
+  function pct(v,n){return Math.round(v*100/n)}
+  // first-ping chart
+  var G=[["Who got the first ping",[[707,172],[268,172]],["f1","f3"],["Nearest","Next nearest"]],
+  ["First ping to the nearest (5 min): what happened",[[643,58,6],[206,25,37]],["f-taken","f-down","f-miss"],["Taken","Turned down","Missed"]],
+  ["First ping to the next nearest (14 min): what happened",[[0,154,18],[51,64,57]],["f-taken","f-down","f-miss"],["Taken","Turned down","Missed"]]];
+  var m=document.getElementById("first"),MX=190,MW=470,MH=24,my=26,gg=14;
+  G.forEach(function(g){
+    m.appendChild(el("text",{x:12,y:my+12,"class":"lab"},g[0]));my+=18;
+    g[1].forEach(function(c,ci){
+      var n=c.reduce(function(a,b){return a+b},0),x=MX,gr=el("g",{}),tip=g[0]+", "+(ci?"after":"before")+" 4.2\n"+n+" pings";
+      c.forEach(function(v,k){tip+="\n"+g[3][k]+": "+v;var w=v*MW/n;if(w>0)gr.appendChild(el("rect",{x:x,y:my,width:w,height:MH-3,"class":g[2][k]}));x+=w});
+      gr.appendChild(el("title",{},tip));m.appendChild(gr);
+      m.appendChild(el("text",{x:MX-12,y:my+MH-8,"text-anchor":"end"},ci?"after 4.2":"before 4.2"));
+      m.appendChild(el("text",{x:MX+MW+24,y:my+MH-8,"class":"val"},c.map(function(v){return pct(v,n)+"%"}).join(" \u00b7 ")+"   ("+n+" pings)"));
+      my+=MH;
+    });
+    my+=gg;
+  });
+  m.setAttribute("viewBox","0 0 960 "+my);
+  // home-area share
+  var H=[["Captain Vantage",78,51],["Cindermark",81,52],["Corporal Ashgrove",83,72],["Farlight",79,55],["Halfmoon",81,70],["Ironvale",80,59],["Meteor Mite",89,64],["Nightwell",80,54],["Sgt. Bulwark",77,56],["Sgt. Falkirk",86,54],["Stormwrack",83,63],["The Drift",92,57],["The Gale",93,78],["The Longcast",78,59],["The Undertow",84,64],["Vesper",84,59]];
+  H.sort(function(a,b){return (a[2]-a[1])-(b[2]-b[1])});
+  var b=document.getElementById("home"),BX=150,BW=620,RH=28,BT=16,sc=BW/100;
+  [0,25,50,75,100].forEach(function(t){b.appendChild(el("line",{x1:BX+t*sc,x2:BX+t*sc,y1:BT-4,y2:BT+H.length*RH,"class":"grid"}));b.appendChild(el("text",{x:BX+t*sc,y:BT+H.length*RH+16,"text-anchor":"middle"},t+"%"))});
+  b.appendChild(el("text",{x:BX+BW+70,y:BT-4,"text-anchor":"middle","class":"lab"},"Change"));
+  H.forEach(function(r,k){
+    var cy=BT+k*RH,g=el("g",{});
+    g.appendChild(el("title",{},r[0]+"\nBefore: "+r[1]+"% of pings in home area\nAfter: "+r[2]+"%"));
+    g.appendChild(el("rect",{x:BX,y:cy+3,width:r[1]*sc,height:9,rx:2,"class":"f-before"}));
+    g.appendChild(el("rect",{x:BX,y:cy+13,width:r[2]*sc,height:9,rx:2,"class":"f-fall"}));
+    g.appendChild(el("rect",{x:0,y:cy,width:960,height:RH,fill:"transparent"}));
+    b.appendChild(g);
+    b.appendChild(el("text",{x:BX-10,y:cy+RH/2+4,"text-anchor":"end"},r[0]));
+    b.appendChild(el("text",{x:BX+r[1]*sc+5,y:cy+12},r[1]+"%"));
+    b.appendChild(el("text",{x:BX+r[2]*sc+5,y:cy+22,"class":"val"},r[2]+"%"));
+    b.appendChild(el("text",{x:BX+BW+70,y:cy+RH/2+4,"text-anchor":"middle","class":"lab"},"\u2212"+(r[1]-r[2])+" pts"));
+  });
+  b.setAttribute("viewBox","0 0 960 "+(BT+H.length*RH+30));
 })();
 </script>

@@ -1,0 +1,44 @@
+<title>4.2 Strategy One-Pager</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500&display=swap">
+<style>
+/* Layout: one narrow reading column, five numbered sections of at most three sentences each, a quiet header line for caveats. */
+:root{
+  --bg:#f7f8fa; --fg:#1d2330; --muted:#5d6678; --line:#dde1e8; --card:#ffffff; --accent:#3b7bd8;
+  --head:'Space Grotesk',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#13171f; --fg:#e6e9f0; --muted:#9aa3b5; --line:#2b3140; --card:#1a1f2a; --accent:#5b95e6;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#13171f; --fg:#e6e9f0; --muted:#9aa3b5; --line:#2b3140; --card:#1a1f2a; --accent:#5b95e6;
+  color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.6;
+  padding-block:32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:760px;margin:0 auto}
+h1{font-family:var(--head);font-weight:500;font-size:26px;line-height:1.25;margin:0 0 8px;text-wrap:balance}
+.meta{color:var(--muted);font-size:13.5px;margin:0 0 22px;max-width:70ch}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:0 0 12px}
+h2{font-family:var(--head);font-weight:500;font-size:16px;margin:0 0 6px;display:flex;gap:10px;align-items:baseline}
+h2 .n{color:var(--accent)}
+p{margin:0;max-width:70ch}
+</style>
+<main>
+<h1>Rook Dispatch: the 4.2 ticket spike</h1>
+<p class="meta">One-page strategy, draft, for Helen and Marcus. Facts come from the database, the wiki and the routing code. Hypotheses are guesses and are not yet tested. Owners and dates are proposals, not yet agreed, and assume day 1 was 24 August.</p>
+
+<section><h2><span class="n">1</span>Problem, current situation</h2>
+<p>Since 4.2 shipped on 12 August, support tickets run about 3.6 times higher (27.7 a week against 7.6), driven by two complaints that had no tickets before release: callouts "gone before I could answer" and "my phone never goes off". Four responders (Farlight, The Undertow, Vesper, Meteor Mite) lost about two thirds of their pings, and all 45 ping tickets are still open. No keep, tune or revert decision has been made.</p></section>
+
+<section><h2><span class="n">2</span>How we know: supporting data</h2>
+<p>Missed pings rose from about 4 to about 30 a week and the share of pings taken fell from 77% to 64%, while total pings stayed flat. The four responders had 59% of their pings missed after 4.2, against 14% for the other twelve, and the nearest responder's share of first pings fell from 80% to 61%. The 45 ping tickets (none before 12 August, from 12 handlers) and four handler interviews describe the same two symptoms.</p></section>
+
+<section><h2><span class="n">3</span>What we want to do about it: hypotheses, stack ranked</h2>
+<p>Ranked by evidence: (1) the shorter 60-second wait turns slower answers into misses, and misses rose for all 16 responders; (2) a miss counts against a responder's place in the queue just like a decline, with nothing to rebuild it, so the same responders keep sliding and get fewer pings; (3) the proximity reweighting, least supported because pings now go further from home, not nearer. Recommended action: don't revert everything, and confirm 1 and 2 first. If confirmed, test restoring the 90-second wait on its own and let responders' scores recover over time.</p></section>
+
+<section><h2><span class="n">4</span>Gaps in our understanding</h2>
+<p>We have no live queue scores, response times or answer delays, so we can't show why these four lost pings and others did. 4.2 changed the wait and the ranking weights together, so the data can't separate their effects. Interviews cover four handlers and no responders, and two handlers file 23 of the 33 quiet-phone tickets, so ticket counts overstate how many separate problems there are.</p></section>
+
+<section><h2><span class="n">5</span>Next steps</h2>
+<p>By Fri 11 Sep: Wen Li confirms each responder's queue score before and after 12 August and whether a miss costing the same as a decline was intended, and Helen and Marcus agree a stopping rule. By Wed 16 Sep: Ravi provides how long responders take to answer (how many answer between 61 and 90 seconds) and Nadia provides her ticket breakdown. By Wed 23 Sep (day 30): decide keep, tune or revert, with any change shipped separately from the ranking weights.</p></section>
+</main>
