@@ -100,19 +100,17 @@ svg.ch .g{stroke:#2b3140;stroke-width:1}
   }
   var t=0,playing=true,last=null,raf=null;
 
-  // ---- sound: synthesized with the Web Audio API, scheduled from the timeline ----
-  var AC=null,master=null,noiseBuf=null,soundOn=false,ptr=0;
-  function initAudio(){
-    if(AC)return;
-    AC=new (window.AudioContext||window.webkitAudioContext)();
-    var comp=AC.createDynamicsCompressor();master=AC.createGain();master.gain.value=.6;master.connect(comp);comp.connect(AC.destination);
+  // ---- sound: the soundtrack is rendered once in the browser into a WAV, then played in an audio element kept in step with the timeline ----
+  var AC=null,master=null,noiseBuf=null,audioEl=null,soundOn=false,ready=false,wavUrl=null;
+  function buildGraph(ctx){
+    AC=ctx;var comp=AC.createDynamicsCompressor();master=AC.createGain();master.gain.value=.6;master.connect(comp);comp.connect(AC.destination);
     noiseBuf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);var d=noiseBuf.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   }
   function noise(at,dur,type,f0,f1,g,q){
     var s=AC.createBufferSource();s.buffer=noiseBuf;var f=AC.createBiquadFilter();f.type=type;f.Q.value=q||1;
     f.frequency.setValueAtTime(f0,at);if(f1)f.frequency.exponentialRampToValueAtTime(f1,at+dur);
     var v=AC.createGain();v.gain.setValueAtTime(0,at);v.gain.linearRampToValueAtTime(g,at+Math.min(.04,dur/3));v.gain.exponentialRampToValueAtTime(.001,at+dur);
-    s.connect(f);f.connect(v);v.connect(master);s.start(at,Math.random());s.stop(at+dur+.05);
+    s.connect(f);f.connect(v);v.connect(master);s.start(at,Math.random()*.2);s.stop(at+dur+.05);
   }
   function tone(at,type,f0,f1,dur,g,lp){
     var o=AC.createOscillator();o.type=type;o.frequency.setValueAtTime(f0,at);if(f1)o.frequency.exponentialRampToValueAtTime(f1,at+dur);
@@ -131,7 +129,6 @@ svg.ch .g{stroke:#2b3140;stroke-width:1}
     click:function(a){noise(a,.05,"bandpass",2200,0,.5,3);tone(a,"sine",180,60,.14,.5)},
     chord:function(a){[220,277.2,329.6,440].forEach(function(f){tone(a,"triangle",f,0,2.2,.16)});tone(a,"sine",55,0,2.4,.6)}
   };
-  // event list [time, fn, arg]
   var ev=[];
   function E(t,fn,a){ev.push([t,fn,a])}
   E(0,"riser",3.6);E(.9,"impact");E(2.2,"impact");
@@ -146,24 +143,43 @@ svg.ch .g{stroke:#2b3140;stroke-width:1}
   [29.6,30.8,32.0].forEach(function(x){E(x,"click")});
   [37.1,38.0,38.9].forEach(function(x){E(x,"tick",880)});
   E(42.15,"impact");E(42.2,"chord");
-  ev.sort(function(a,b){return a[0]-b[0]});
-  function seek(x){ptr=0;while(ptr<ev.length&&ev[ptr][0]<x)ptr++}
-  function schedule(now){
-    if(!AC||!soundOn)return;
-    var horizon=now+.2;
-    while(ptr<ev.length&&ev[ptr][0]<horizon){
-      var e=ev[ptr++],at=AC.currentTime+Math.max(0,e[0]-now)+.02;
-      if(e[0]>=now-.05)S[e[1]](at,e[2]);
-    }
+  function toWav(buf){
+    var d=buf.getChannelData(0),peak=0,i;for(i=0;i<d.length;i++)peak=Math.max(peak,Math.abs(d[i]));var gain=peak?0.9/peak:1;
+    var n=d.length,ab=new ArrayBuffer(44+n*2),v=new DataView(ab),r=buf.sampleRate;
+    function w(o,s){for(var j=0;j<s.length;j++)v.setUint8(o+j,s.charCodeAt(j))}
+    w(0,"RIFF");v.setUint32(4,36+n*2,true);w(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,r,true);v.setUint32(28,r*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,n*2,true);
+    for(i=0;i<n;i++){var x=Math.max(-1,Math.min(1,d[i]*gain));v.setInt16(44+i*2,x<0?x*32768:x*32767,true)}
+    return new Blob([ab],{type:"audio/wav"});
   }
-  $("snd").onclick=function(){
-    initAudio();if(AC.state==="suspended")AC.resume();
-    soundOn=!soundOn;this.textContent=soundOn?"Sound off":"Sound on";this.setAttribute("aria-pressed",soundOn);
-    seek(t);
+  var snd=$("snd");snd.disabled=true;snd.textContent="Preparing sound\u2026";
+  (function(){
+    var rate=44100,Off=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+    if(!Off){snd.textContent="Sound not supported";return}
+    var off=new Off(1,rate*(D+2),rate);buildGraph(off);
+    ev.forEach(function(e){S[e[1]](e[0]+.01,e[2])});
+    var p=off.startRendering();
+    function done(buf){
+      var blob=toWav(buf);wavUrl=URL.createObjectURL(blob);audioEl=new Audio(wavUrl);audioEl.preload="auto";ready=true;
+      snd.disabled=false;snd.textContent="Sound on";
+    }
+    if(p&&p.then)p.then(done,function(){snd.textContent="Sound not supported"});else off.oncomplete=function(e){done(e.renderedBuffer)};
+  })();
+  function sync(){
+    if(!audioEl||!soundOn)return;
+    if(playing){
+      if(audioEl.paused){var pr=audioEl.play();if(pr&&pr.catch)pr.catch(function(){soundOn=false;snd.textContent="Tap Sound on again";snd.setAttribute("aria-pressed",false)})}
+      if(Math.abs(audioEl.currentTime-t)>.3)audioEl.currentTime=t;
+    }else if(!audioEl.paused)audioEl.pause();
+  }
+  snd.onclick=function(){
+    if(!ready)return;
+    soundOn=!soundOn;snd.textContent=soundOn?"Sound off":"Sound on";snd.setAttribute("aria-pressed",soundOn);
+    if(soundOn){audioEl.currentTime=Math.min(t,D);audioEl.muted=false;if(playing){var pr=audioEl.play();if(pr&&pr.catch)pr.catch(function(){soundOn=false;snd.textContent="Tap Sound on again"})}}
+    else audioEl.pause();
   };
-  function tick(ts){if(last==null)last=ts;var dt=(ts-last)/1000;last=ts;if(playing){t+=dt;if(t>=D){t=D-.001;playing=false;$("pp").textContent="Replay"}render(t);schedule(t)}raf=requestAnimationFrame(tick)}
-  $("pp").onclick=function(){if(!playing){if(t>=D-.01){t=0;seek(0)}playing=true;$("pp").textContent="Pause";last=null}else{playing=false;$("pp").textContent="Play"}};
-  $("sc").oninput=function(){t=+this.value;render(t);seek(t);if(!playing)last=null};
+  function tick(ts){if(last==null)last=ts;var dt=(ts-last)/1000;last=ts;if(playing){t+=dt;if(t>=D){t=D-.001;playing=false;$("pp").textContent="Replay"}render(t);sync()}raf=requestAnimationFrame(tick)}
+  $("pp").onclick=function(){if(!playing){if(t>=D-.01){t=0;if(audioEl)audioEl.currentTime=0}playing=true;$("pp").textContent="Pause";last=null;sync()}else{playing=false;$("pp").textContent="Play";sync()}};
+  $("sc").oninput=function(){t=+this.value;render(t);if(audioEl)audioEl.currentTime=Math.min(t,D);if(!playing)last=null;sync()};
   render(0);raf=requestAnimationFrame(tick);
 })();
 </script>
