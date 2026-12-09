@@ -1,4 +1,7 @@
+<!DOCTYPE html>
 <title>4.2 Strategy One-Pager</title>
+<meta name="claude:search" content="A one-page strategy document about a spike in support tickets after a software release. It has colour-coded sections, a two-part summary of what users feel and the likely root cause, line charts, ranked hypothesis tiles and a next-steps table. Also called a strategy brief or one-pager.">
+
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500&display=swap">
 <style>
@@ -98,6 +101,14 @@ b.h1{color:var(--prop-fg)} b.h2{color:var(--guess-fg)} b.h3{color:var(--gap-fg)}
 .t1 .meter,.t2 .meter,.t3 .meter{background:rgba(127,127,127,.25)}
 .t4{grid-column:1/-1;border-top-color:var(--prop);background:var(--prop-bg)} .t4 .big{color:var(--prop-fg)}
 .t4 p{font-size:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:0 0 12px}
+.pane{border:1px solid var(--line);border-top:5px solid var(--gap);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.pane .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.pane .lbl{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pane h3{font-family:var(--head);font-weight:500;font-size:18px;line-height:1.3;margin:0}
+.pane p{font-size:14px}
+.p-feel{border-top-color:var(--fact);background:var(--fact-bg)} .p-feel h3{color:var(--fact-fg)}
+.p-root{border-top-color:var(--guess);background:var(--guess-bg)} .p-root h3{color:var(--guess-fg)}
 .tbl{overflow-x:auto;margin:16px 0 0;border:1px solid var(--line);border-radius:8px}
 .tbl table{width:100%;border-collapse:collapse;font-size:13px;min-width:620px}
 .tbl th{text-align:left;font-weight:500;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line);background:var(--prop-bg)}
@@ -113,6 +124,15 @@ b.h1{color:var(--prop-fg)} b.h2{color:var(--guess-fg)} b.h3{color:var(--gap-fg)}
   <div class="chips"><span class="chip c-prob">3.6x tickets since 12 Aug</span><span class="chip c-prob">4 responders lost ~2/3 of pings</span><span class="chip c-gap">Decision: keep, tune or revert, open</span></div>
   <div class="key"><span>Colour key:</span><span class="chip c-prob">Problem</span><span class="chip c-fact">Fact</span><span class="chip c-guess">Guess</span><span class="chip c-gap">Gap</span><span class="chip c-prop">Proposal</span></div>
 </header>
+
+<div class="two">
+  <div class="pane p-feel"><div class="top"><span class="lbl">Understanding 1</span><span class="chip c-fact">Fact</span></div>
+    <h3>The change users are feeling</h3>
+    <p>Handlers and responders feel two new things since 12 August: callouts "gone before I could answer" (15 tickets, 3 of 4 handlers interviewed) and phones that "never go off" (32 tickets, 2 of 4). Neither had a ticket before 4.2, and for the four hit hardest pings fell by about two thirds.</p></div>
+  <div class="pane p-root"><div class="top"><span class="lbl">Understanding 2</span><span class="chip c-guess">Guess</span></div>
+    <h3>The root of the issue</h3>
+    <p>The likeliest root is the 60-second wait: it turns slower answers into misses (about 4 to about 30 a week), which explains "gone before I could answer". A miss then costs a responder's queue place like a decline, with no way back, which would explain why the same four stop getting pings; live scores from Wen Li would confirm it.</p></div>
+</div>
 
 <section class="s1"><h2><span class="n">1</span>Problem, current situation<span class="chip c-prob">Problem</span></h2>
 <p>Since 4.2 shipped on 12 August, support tickets run about 3.6 times higher (27.7 a week against 7.6), driven by two complaints that had no tickets before release: callouts "gone before I could answer" and "my phone never goes off". Four responders (Farlight, The Undertow, Vesper, Meteor Mite) lost about two thirds of their pings, and all 45 ping tickets are still open. No keep, tune or revert decision has been made.</p>

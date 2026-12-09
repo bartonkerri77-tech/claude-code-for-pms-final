@@ -2,6 +2,12 @@
 
 For Helen and Marcus. Facts come from the rook-database, rook-wiki and the routing code. Hypotheses are my guesses and are not yet tested. Owners and dates are my proposals, not yet agreed, and assume day 1 was 24 August.
 
+## Two things to understand
+
+**1. The change users are feeling (fact).** Handlers and responders feel two new things since 12 August: callouts "gone before I could answer" (15 tickets, 3 of 4 handlers interviewed) and phones that "never go off" (32 tickets, 2 of 4). Neither had a ticket before 4.2, and for the four hit hardest pings fell by about two thirds.
+
+**2. The root of the issue (guess).** The likeliest root is the 60-second wait: it turns slower answers into misses (about 4 to about 30 a week), which explains "gone before I could answer". A miss then costs a responder's queue place like a decline, with no way back, which would explain why the same four stop getting pings; live scores from Wen Li would confirm it.
+
 ## 1. Problem, current situation
 
 Since 4.2 shipped on 12 August, support tickets run about 3.6 times higher (27.7 a week against 7.6), driven by two complaints that had no tickets before release: callouts "gone before I could answer" and "my phone never goes off". Four responders (Farlight, The Undertow, Vesper, Meteor Mite) lost about two thirds of their pings, and all 45 ping tickets are still open. No keep, tune or revert decision has been made.
