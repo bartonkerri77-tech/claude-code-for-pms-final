@@ -197,6 +197,20 @@ Add sound
 
 I can't hear the sound track
 
+### 44.
+
+If I needed to put together a 2 sentence pitch on what the data is telling us (interview, support tickets, pings), what could I say. What could we be able to glean from it?
+
+### 45.
+
+Reframe this as an understanding of two things
+
+1. the change the users are feeling
+2. the root of the issue
+
+
+Add this to the one pager
+
 ---
 
 ## What I found

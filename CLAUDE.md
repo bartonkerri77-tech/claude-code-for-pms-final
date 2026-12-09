@@ -109,3 +109,8 @@ Labels: **[Fact]** = stated in a wiki page, database row or the handoff doc. **[
 ### Open after the interview
 - Nobody has told me what Helen or Marcus expect in my first quarter; the goals above are my draft. Next step: ask Helen and adjust.
 - "Challenge" means challenge by default; I haven't said when to stop challenging, so ask if unsure.
+- [Fact] Module 3, jurisdiction (my stand-in: a callout in the responder's home area; the data doesn't define it): out-of-area pings were never taken before 4.2 (0 of 186) and 36% are taken after, and their share of all pings rose from 17% to 39%. In their own area the four still missed 53% of pings about 4 minutes away, so distance and jurisdiction don't explain their misses.
+- [Fact] Callouts where no ping was taken doubled, from 5.5% (48 of 879) to 11.1% (49 of 440). Not yet looked into.
+- [Guess] Replaying every responder's pings through the scoring code (start 0.5, +0.08 taken, -0.12 turned down or missed) takes all four to 0 by 6 Sep and no one else below 0.28. A responder needs to take over 60% of pings to hold their score. This is rebuilt, not live.
+- [Fact] Vesper, The Gale and Sgt. Falkirk, the only three with the flight tag, have travel estimates about 6x too high. This doesn't match who lost pings. [Guess] the estimate ignores how they travel. All four who lost pings share hazmat-tolerant, but four others hold it too.
+- Built in `02-super-hearing/`: score maths and per-responder counts in the ticket synthesis, "Confirm by" lines on the one-pager's bet tiles, and `responder-profiles.html` (cards, side-by-side table with anomalies, jurisdiction section). Open: live scores and answer times, what jurisdiction means in the product, why untaken callouts doubled.
