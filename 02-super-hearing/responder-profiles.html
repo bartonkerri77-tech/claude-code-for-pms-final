@@ -165,6 +165,44 @@ code{font-size:12.5px;background:var(--gap-bg);padding:1px 5px;border-radius:4px
 <div class="wrap"><table id="caps"></table></div>
 <p class="note"><b>Reading <span class="chip c-guess">Guess</span>:</b> <b>hazmat-tolerant</b> is the only tag all four share (4 of the 8 responders who hold it), and the other four who hold it did not lose pings the way the four did (Cindermark, Sgt. Bulwark and The Drift rose, Halfmoon fell about 19%), so it doesn't separate winners from losers on its own. <b>Flight</b> maps exactly to the travel-estimate outliers, which fits a system that estimates trip time the same way for everyone. The callouts table has no column for the tags a callout needed, so the 15% capability weight in the ranking can't be tested from this data.</p>
 
+<h2>Jurisdiction and response time</h2>
+<p class="sub" style="margin-bottom:10px">The database does not define jurisdiction, so this page uses a responder's home area as the stand-in <span class="chip c-guess">Guess</span>. <b>In jurisdiction</b> means the callout is in the responder's home area. <b>Out of jurisdiction</b> means any other area. Response time is shown two ways: <b>travel time</b> (system estimate and real minutes) and <b>time to take</b> (seconds from the first ping on a callout to the ping that was taken). How long a responder takes to answer a ping they take is not in the data. Counts are facts <span class="chip c-fact">Fact</span>.</p>
+
+<h3 style="margin:14px 0 8px">1. Outcomes, in and out of jurisdiction</h3>
+<div class="wrap"><table style="min-width:820px">
+<thead><tr><th>Group</th><th class="n">Pings</th><th>Outcome mix</th><th class="n">Taken</th><th class="n">Turned down</th><th class="n">Missed</th><th class="n">Estimated trip</th><th class="n">Actual trip</th></tr></thead>
+<tbody>
+<tr><td>In jurisdiction, before 4.2</td><td class="n">899</td><td style="min-width:170px"><div class="seg"><i class="k-taken" style="width:92.4%"></i><i class="k-down" style="width:6.9%"></i><i class="k-miss" style="width:0.7%"></i></div></td><td class="n">92%</td><td class="n">7%</td><td class="n">1%</td><td class="n">5.0 min</td><td class="n">4.3 min</td></tr>
+<tr><td>In jurisdiction, after 4.2</td><td class="n">370</td><td><div class="seg"><i class="k-taken" style="width:82.4%"></i><i class="k-down" style="width:7.3%"></i><i class="k-miss" style="width:10.3%"></i></div></td><td class="n">82%</td><td class="n">7%</td><td class="n r">10%</td><td class="n">5.0 min</td><td class="n">4.3 min</td></tr>
+<tr><td>Out of jurisdiction, before 4.2</td><td class="n">186</td><td><div class="seg"><i class="k-taken" style="width:0%"></i><i class="k-down" style="width:89.8%"></i><i class="k-miss" style="width:10.2%"></i></div></td><td class="n r">0%</td><td class="n">90%</td><td class="n">10%</td><td class="n">14.0 min</td><td class="n">12.1 min</td></tr>
+<tr><td>Out of jurisdiction, after 4.2</td><td class="n">241</td><td><div class="seg"><i class="k-taken" style="width:35.7%"></i><i class="k-down" style="width:34.4%"></i><i class="k-miss" style="width:29.9%"></i></div></td><td class="n a">36%</td><td class="n">34%</td><td class="n r">30%</td><td class="n">14.0 min</td><td class="n">11.5 min</td></tr>
+</tbody></table></div>
+<div class="key"><span>Bars:</span><span class="chip c-prop">taken</span><span class="chip c-gap">turned down</span><span class="chip c-prob">missed</span></div>
+<p class="note"><b>Reading <span class="chip c-fact">Fact</span>:</b> before 4.2 no out-of-area ping was ever taken (90% were turned down). After, about a third are. Out-of-area pings also rose from 17% to 39% of all pings (186 of 1,085, then 241 of 611). <b><span class="chip c-guess">Guess</span></b> that before 4.2 an out-of-area ping was effectively a refusal. The data does not say why a third are taken now.</p>
+
+<h3 style="margin:18px 0 8px">2. The four against the other twelve, after 4.2</h3>
+<div class="wrap"><table style="min-width:700px">
+<thead><tr><th>Group</th><th class="n">Pings</th><th class="n">Taken</th><th class="n">Missed</th><th class="n">Actual trip</th></tr></thead>
+<tbody>
+<tr class="four"><td>The four, in jurisdiction</td><td class="n">34</td><td class="n r">38%</td><td class="n r">53%</td><td class="n">4.1 min</td></tr>
+<tr class="four"><td>The four, out of jurisdiction</td><td class="n">22</td><td class="n r">0%</td><td class="n r">68%</td><td class="n">10.1 min</td></tr>
+<tr><td>Other twelve, in jurisdiction</td><td class="n">336</td><td class="n">87%</td><td class="n">6%</td><td class="n">4.3 min</td></tr>
+<tr><td>Other twelve, out of jurisdiction</td><td class="n">219</td><td class="n">39%</td><td class="n">26%</td><td class="n">11.7 min</td></tr>
+</tbody></table></div>
+<p class="note"><b>Reading <span class="chip c-fact">Fact</span>:</b> the four missed 53% of the pings in their own area, about 4 minutes from the callout. Before 4.2 their in-area pings were 90% taken and 1% missed. So distance and jurisdiction do not explain the four's misses.</p>
+
+<h3 style="margin:18px 0 8px">3. Time to take, by who took it</h3>
+<div class="wrap"><table style="min-width:700px">
+<thead><tr><th>Callouts</th><th class="n">Number</th><th class="n">Pings per callout</th><th class="n">Average time to take</th></tr></thead>
+<tbody>
+<tr><td>Taken in jurisdiction, before 4.2</td><td class="n">831</td><td class="n">1.24</td><td class="n">7 s</td></tr>
+<tr><td>Taken in jurisdiction, after 4.2</td><td class="n">305</td><td class="n">1.38</td><td class="n">16 s</td></tr>
+<tr><td>Taken out of jurisdiction, after 4.2</td><td class="n">86</td><td class="n">1.52</td><td class="n">23 s</td></tr>
+<tr><td>No ping taken, before 4.2</td><td class="n">48 (5.5%)</td><td class="n">1.13</td><td class="n">none</td></tr>
+<tr><td>No ping taken, after 4.2</td><td class="n a">49 (11.1%)</td><td class="n">1.20</td><td class="n">none</td></tr>
+</tbody></table></div>
+<p class="note"><b>Reading <span class="chip c-fact">Fact</span>:</b> most callouts are still taken on the first ping (median 0 seconds). Time to take rose because more callouts need a second ping, and each miss costs the full 60-second wait. Callouts where no ping was taken doubled, from 5.5% (48 of 879) to 11.1% (49 of 440). Before 4.2 no callout was taken out of jurisdiction, so there is no before row for that group. Time to take stops at the ping that was taken, so it excludes how long that responder took to answer.</p>
+
 <h2>Profiles</h2>
 <h3 style="margin:0 0 6px">All sixteen, side by side</h3>
 <p class="sub" style="margin-bottom:12px">One row per responder across the six lenses. Click a column heading to sort, and a row to jump to that responder's card. A red dot marks the four who lost most of their pings. Before is 29 June to 11 August and after is 12 August to 6 September. The open dot is before and the filled dot is after.</p>
@@ -179,6 +217,7 @@ code{font-size:12.5px;background:var(--gap-bg);padding:1px 5px;border-radius:4px
   <li>Most responders get 3 to 20 pings a week, so one week is noisy. Read the pattern across weeks and across the group, not one number.</li>
   <li>The rebuilt score assumes everyone started at 0.5 on 29 June, ignores earlier history, and applies the code as written. Live scores are not in the database.</li>
   <li>Answer times for taken pings are not in the data, so none of the lenses can show how long a responder takes to answer.</li>
+  <li>"Jurisdiction" is the responder's home area, not a defined field. If the product's real jurisdictions overlap or differ from home areas, the in and out groups would change.</li>
   <li>Ticket counts are every ticket about that responder, not only ping complaints. Handlers file them, so they reflect who files as much as who is affected.</li>
 </ul>
 </main>
