@@ -90,6 +90,45 @@ svg.sp .base{stroke:var(--line);stroke-width:1}
 .seg i{display:block;height:100%}
 .k-taken{background:var(--prop)} .k-down{background:var(--gap)} .k-miss{background:var(--prob)} .k-own{background:var(--fact)} .k-oth{background:var(--guess)} .k-est{background:var(--gap)} .k-act{background:var(--fact)} .k-t{background:#8a6fd1}
 .fl-note{display:inline-block;margin-top:3px}
+.an-box{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--guess);border-radius:10px;padding:12px 16px;margin:0 0 14px}
+.an-box h3{font-size:15px;margin:0 0 6px}
+.an-box ol{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:13.5px}
+.an-box li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start}
+.ab{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;border-radius:50%;background:var(--guess);color:#fff;font-size:11px;font-weight:500;line-height:1}
+.sbs{min-width:1120px}
+.sbs th.s{cursor:pointer;user-select:none}
+.sbs th.s:hover{color:var(--fg)}
+.sbs th .ar{color:var(--fg)}
+.sbs tbody tr{cursor:pointer}
+.sbs td:first-child,.sbs th:first-child{min-width:170px}
+.sbs td:last-child{min-width:230px}
+.sbs tbody tr:hover td{background:var(--gap-bg)}
+.sbs td{vertical-align:middle;padding:8px 10px}
+.sbs td.an{box-shadow:inset 0 0 0 2px var(--guess);border-radius:6px;position:relative}
+.sbs td .ab{position:absolute;top:3px;right:3px}
+.sbs .nm{font-weight:500;display:flex;align-items:center;gap:6px}
+.sbs .nm i{width:9px;height:9px;border-radius:50%;background:var(--prob);display:inline-block}
+.sbs .sm{color:var(--muted);font-size:12px}
+.sbs tr.four td:first-child{border-left:4px solid var(--prob)}
+.dumb{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.dumb span{font-size:12.5px;font-variant-numeric:tabular-nums}
+.trk{position:relative;width:96px;height:14px;flex:none}
+.trk::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:var(--line)}
+.trk .ln{position:absolute;top:6px;height:2px;background:var(--gap)}
+.trk .d0,.trk .d1{position:absolute;top:7px;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);box-sizing:border-box}
+.trk .d0{background:var(--card);border:2px solid var(--gap)}
+.trk .sc{position:absolute;left:0;top:3px;height:8px;border-radius:999px}
+.trk .tk{position:absolute;top:1px;width:2px;height:12px;background:var(--fg);opacity:.6}
+.sp2{display:flex;align-items:center;gap:8px}
+.sp2 svg{width:96px;height:28px;flex:none}
+.sp2 span{font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tv b{display:block;font-size:14px}
+.tv b.off{color:var(--prob-fg)}
+.tv .sm{display:block}
+.sbs td .tag{margin:0 3px 0 0}
+.hint{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.flash{animation:fl 1.6s ease-out}
+@keyframes fl{0%{box-shadow:0 0 0 4px var(--guess)}100%{box-shadow:0 0 0 0 transparent}}
 ul.lim{margin:8px 0 0;padding-left:20px;max-width:74ch}
 ul.lim li{margin:4px 0}
 code{font-size:12.5px;background:var(--gap-bg);padding:1px 5px;border-radius:4px}
@@ -127,7 +166,12 @@ code{font-size:12.5px;background:var(--gap-bg);padding:1px 5px;border-radius:4px
 <p class="note"><b>Reading <span class="chip c-guess">Guess</span>:</b> <b>hazmat-tolerant</b> is the only tag all four share (4 of the 8 responders who hold it), and the other four who hold it did not lose pings the way the four did (Cindermark, Sgt. Bulwark and The Drift rose, Halfmoon fell about 19%), so it doesn't separate winners from losers on its own. <b>Flight</b> maps exactly to the travel-estimate outliers, which fits a system that estimates trip time the same way for everyone. The callouts table has no column for the tags a callout needed, so the 15% capability weight in the ranking can't be tested from this data.</p>
 
 <h2>Profiles</h2>
-<div class="nav" id="nav"></div>
+<h3 style="margin:0 0 6px">All sixteen, side by side</h3>
+<p class="sub" style="margin-bottom:12px">One row per responder across the six lenses. Click a column heading to sort, and a row to jump to that responder's card. A red dot marks the four who lost most of their pings. Before is 29 June to 11 August and after is 12 August to 6 September. The open dot is before and the filled dot is after.</p>
+<div class="an-box"><h3>What stands out <span class="chip c-guess">Guess</span></h3><ol id="anoms"></ol><p class="hint">Amber rings in the table mark the cells each point is about. The counts are facts. The "why" in points 1 and 5 is not known.</p></div>
+<div class="wrap"><table class="sbs" id="sbs"></table></div>
+<p class="hint">First in usual area: share of callouts in the responder's home area where they got the first ping. Rebuilt score: 11 Aug to 6 Sep, replayed from the ping history, not live. Travel estimate: system estimate minus real average minutes, over all 15 areas.</p>
+<div class="nav" id="nav" style="margin-top:16px"></div>
 <div id="cards"></div>
 
 <h2>Limits</h2>
@@ -259,5 +303,52 @@ code{font-size:12.5px;background:var(--gap-bg);padding:1px 5px;border-radius:4px
   });
   document.getElementById("cards").innerHTML=html;
   document.getElementById("nav").innerHTML=nav;
+
+  // side by side table
+  var FIRST={"Vesper":[61,72,5,38],"Farlight":[44,59,4,31],"The Undertow":[50,63,8,32],"Meteor Mite":[43,118,6,57],"Corporal Ashgrove":[41,52,13,21],"Halfmoon":[46,56,18,23],"The Drift":[28,36,10,16],"The Longcast":[28,35,14,19],"Sgt. Bulwark":[34,44,15,22],"Cindermark":[39,46,15,22],"Ironvale":[33,41,18,23],"Captain Vantage":[54,59,22,30],"Stormwrack":[60,68,33,40],"Sgt. Falkirk":[42,54,24,28],"The Gale":[55,118,42,57],"Nightwell":[49,76,21,38]};
+  var S0={"Vesper":.96,"Farlight":.84,"The Undertow":.88,"Meteor Mite":1,"Corporal Ashgrove":.88,"Halfmoon":.88,"The Drift":1,"The Longcast":1,"Sgt. Bulwark":.80,"Cindermark":.96,"Ironvale":1,"Captain Vantage":.96,"Stormwrack":.88,"Sgt. Falkirk":1,"The Gale":.96,"Nightwell":.96};
+  R.forEach(function(r){var f=FIRST[r.n];r.fb=f[0]/f[1];r.fa=f[2]/f[3];r.gap=r.te[0]-r.te[1];r.s0=S0[r.n]});
+  var ANOM=[
+   {t:"<b>Travel estimate about six times too high</b> for Vesper (+32 min), The Gale (+27) and Sgt. Falkirk (+26). All three, and only these three, have the flight tag.",cells:["Vesper|travel","The Gale|travel","Sgt. Falkirk|travel"]},
+   {t:"<b>Same home area, opposite outcomes.</b> Meteor Mite and The Gale are both 5 minutes from Eastgate, with the same handler. Meteor Mite's share of first pings there fell from 36% to 11%. The Gale's rose from 47% to 74%.",cells:["Meteor Mite|first","The Gale|first"]},
+   {t:"<b>Misses.</b> After 4.2, 53% to 64% of the four's pings were missed. For the other twelve it was 10% to 18%.",cells:["Vesper|miss","Farlight|miss","The Undertow|miss","Meteor Mite|miss"]},
+   {t:"<b>Rebuilt score.</b> The four end at 0.00. The other twelve end between 0.72 and 1.00.",cells:["Vesper|score","Farlight|score","The Undertow|score","Meteor Mite|score"]},
+   {t:"<b>Partial decliners.</b> Corporal Ashgrove (about -22%) and Halfmoon (about -19%) lost around a fifth of their pings without the collapse the four had. Nothing in the data explains why.",cells:["Corporal Ashgrove|pings","Halfmoon|pings"]},
+   {t:"<b>Tickets don't match impact.</b> Vesper and Meteor Mite lost most of their pings and have no tickets about them, because their handlers (Aunt Dot, Kip) filed none.",cells:["Vesper|tix","Meteor Mite|tix"]}
+  ];
+  var FLAG={};ANOM.forEach(function(a,i){a.cells.forEach(function(k){(FLAG[k]=FLAG[k]||[]).push(i+1)})});
+  document.getElementById("anoms").innerHTML=ANOM.map(function(a,i){return '<li><span class="ab">'+(i+1)+'</span><span>'+a.t+'</span></li>'}).join("");
+  function mini(vals,col){var W=96,H=28,X=2,T=3,B=3,n=vals.length;function px(i){return X+i*(W-2*X)/(n-1)}function py(v){return T+(H-T-B)*(1-v/22)}
+    var d="";vals.forEach(function(v,i){d+=(i?"L":"M")+px(i).toFixed(1)+","+py(v).toFixed(1)});var rx=px(6.29).toFixed(1);
+    return '<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><line x1="'+rx+'" x2="'+rx+'" y1="2" y2="'+(H-2)+'" stroke="var(--gap)" stroke-width="1" stroke-dasharray="2 3"/><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+px(n-1).toFixed(1)+'" cy="'+py(vals[n-1]).toFixed(1)+'" r="2.8" fill="'+col+'"/></svg>'}
+  function dumb(a,b,max,col,fa,fb){var pa=Math.min(100,a/max*100),pb=Math.min(100,b/max*100),lo=Math.min(pa,pb),hi=Math.max(pa,pb);
+    return '<div class="dumb"><div class="trk"><i class="ln" style="left:'+lo.toFixed(1)+'%;width:'+(hi-lo).toFixed(1)+'%"></i><i class="d0" style="left:'+pa.toFixed(1)+'%"></i><i class="d1" style="left:'+pb.toFixed(1)+'%;background:'+col+'"></i></div><span>'+fa+' → '+fb+'</span></div>'}
+  function scorebar(a,b,col){return '<div class="dumb"><div class="trk" style="height:14px"><div style="position:absolute;left:0;right:0;top:3px;height:8px;border-radius:999px;background:var(--gap-bg)"></div><i class="sc" style="width:'+(b*100).toFixed(1)+'%;background:'+col+'"></i><i class="tk" style="left:'+(a*100).toFixed(1)+'%"></i></div><span>'+a.toFixed(2)+' → '+b.toFixed(2)+'</span></div>'}
+  var COLS=[{k:"name",l:"Responder"},{k:"pings",l:"Pings a week"},{k:"miss",l:"Missed %"},{k:"score",l:"Rebuilt score"},{k:"first",l:"First in usual area"},{k:"travel",l:"Travel estimate"},{k:"tix",l:"Tickets"},{k:"caps",l:"Capabilities"}];
+  var SORT={k:"pings",d:1};
+  var KEYF={name:function(r){return r.n},pings:function(r){return r.chg},miss:function(r){return r.miss2},score:function(r){return r.scEnd},first:function(r){return r.fa},travel:function(r){return Math.abs(r.gap)},tix:function(r){return r.t[1]}};
+  function cell(r,k,inner,extra){var f=FLAG[r.n+"|"+k];return '<td'+(f?' class="an"':'')+(extra||'')+'>'+inner+(f?f.map(function(i){return '<span class="ab">'+i+'</span>'}).join(""):'')+'</td>'}
+  function drawSbs(){
+    var rows=R.slice();
+    if(SORT.k!=="caps"){var kf=KEYF[SORT.k];rows.sort(function(a,b){var x=kf(a),y=kf(b);var c=typeof x==="string"?x.localeCompare(y):x-y;return c*SORT.d})}
+    var h='<thead><tr>'+COLS.map(function(c){var ar=SORT.k===c.k?'<span class="ar"> '+(SORT.d>0?"↑":"↓")+'</span>':'';return '<th class="'+(c.k==="caps"?"":"s")+'" data-k="'+c.k+'">'+c.l+ar+'</th>'}).join("")+'</tr></thead><tbody>';
+    rows.forEach(function(r){
+      var col=r.four?"var(--prob)":(r.chg>=.1?"var(--prop)":"var(--fact)");
+      var gapTxt=(r.gap>=0?"+":"−")+(Math.abs(r.gap)>=10?Math.round(Math.abs(r.gap)):f1(Math.abs(r.gap)))+" min";
+      h+='<tr'+(r.four?' class="four"':'')+' data-id="'+r.id+'">'
+       +'<td><div class="nm">'+r.n+(r.four?'<i title="One of the four"></i>':'')+'</div><div class="sm">'+r.a+' &middot; '+r.h+'</div></td>'
+       +cell(r,"pings",'<div class="sp2">'+mini(r.p,col)+'<span>'+Math.round(r.rb)+' → '+Math.round(r.ra)+'</span></div>')
+       +cell(r,"miss",dumb(r.miss1*100,r.miss2*100,100,r.miss2>=.4?"var(--prob)":"var(--gap)",pc(r.miss1)+"%",pc(r.miss2)+"%"))
+       +cell(r,"score",scorebar(r.s0,r.scEnd,r.scEnd<=.2?"var(--prob)":"var(--fact)"))
+       +cell(r,"first",dumb(r.fb*100,r.fa*100,100,r.fa<.4?"var(--prob)":(r.fa>r.fb?"var(--prop)":"var(--fact)"),pc(r.fb)+"%",pc(r.fa)+"%"))
+       +cell(r,"travel",'<div class="tv"><b'+(r.ratio>=2?' class="off"':'')+'>'+gapTxt+'</b><span class="sm">real avg '+Math.round(r.te[1])+' min</span></div>')
+       +cell(r,"tix",r.t[0]+r.t[1]===0?'<span class="sm">none filed</span>':dumb(r.t[0],r.t[1],20,"#8a6fd1",String(r.t[0]),String(r.t[1])))
+       +'<td>'+r.c.map(function(t){return '<span class="tag '+(t==="flight"?"fl":(t==="hazmat-tolerant"?"hz":""))+'">'+t+'</span>'}).join("")+'</td></tr>';
+    });
+    var t=document.getElementById("sbs");t.innerHTML=h+'</tbody>';
+    Array.prototype.forEach.call(t.querySelectorAll("th.s"),function(th){th.addEventListener("click",function(){var k=th.getAttribute("data-k");if(SORT.k===k)SORT.d=-SORT.d;else{SORT.k=k;SORT.d=k==="name"?1:(k==="pings"||k==="score"||k==="first"?1:-1)}drawSbs()})});
+    Array.prototype.forEach.call(t.querySelectorAll("tbody tr"),function(tr){tr.addEventListener("click",function(){var c=document.getElementById(tr.getAttribute("data-id"));if(c){c.scrollIntoView({behavior:"smooth",block:"start"});c.classList.remove("flash");void c.offsetWidth;c.classList.add("flash")}})});
+  }
+  drawSbs();
 })();
 </script>
