@@ -1,4 +1,7 @@
+<!DOCTYPE html>
 <title>Tickets and Pings</title>
+<meta name="claude:search" content="A long analysis page of support tickets and ping data after a software release. It has tables and charts of tickets by day and week, who filed what, per-responder ping trends, location and proximity, and a section explaining how ranking scores are computed with worked numbers. Also called a synthesis or data report.">
+
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500&display=swap">
 <style>
@@ -40,6 +43,9 @@ main{max-width:960px;margin:0 auto}
 h1{font-family:var(--head);font-weight:500;font-size:28px;line-height:1.2;margin:0 0 6px;text-wrap:balance}
 h2{font-family:var(--head);font-weight:500;font-size:18px;margin:32px 0 10px}
 .sub{color:var(--muted);margin:0 0 20px;max-width:68ch}
+h3{font-family:var(--head);font-weight:500;font-size:15px;margin:22px 0 8px}
+ol.steps{margin:0 0 6px;padding-left:22px;max-width:72ch}
+ol.steps li{margin:5px 0}
 .src{display:inline-block;font-size:12px;padding:1px 7px;border-radius:4px;background:var(--s-bg);color:var(--s-fg)}
 .wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
 table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:900px}
@@ -372,6 +378,93 @@ code{font-size:12.5px;background:var(--s-bg);padding:1px 5px;border-radius:4px}
 </table>
 </div>
 <p class="note"><b>Reading <span class="src">Fact</span>:</b> the areas get about the same number of pings as before. What changed is who gets them. In Eastgate, where Meteor Mite and The Gale are both 5 minutes away, The Gale kept and grew its share while Meteor Mite lost it. Neighbours are the responders 14 minutes away in each area. Callouts in Eastgate dipped, which is why its total fell.</p>
+
+<h2>How scores are computed: background and numbers</h2>
+<p class="sub">From the routing code in <code>00-rook/code/dispatch-routing</code> (routing.py, config.py, history.py, offer.py) <span class="src">Fact</span>. Every figure below is either a setting in the code or arithmetic on those settings. None is a live reading from the system, because live scores are not in the database.</p>
+
+<h3>1. From a callout to a ping</h3>
+<ol class="steps">
+  <li>A callout arrives. Everyone marked available in that region goes on a list. Nobody is removed: the score only sets the order.</li>
+  <li>Each responder gets a ranking score (below). The list is sorted highest first.</li>
+  <li>The top responder gets the ping and has the ping wait to answer: <b>60 seconds</b> from 4.2 (90 before).</li>
+  <li>If they take it, the callout is done and their recent-acceptance score goes up. If they turn it down, or the wait runs out (a miss), the score goes down by the same amount, and the ping moves to the next responder.</li>
+</ol>
+
+<h3>2. The three inputs</h3>
+<div class="wrap">
+<table class="narrow">
+<thead><tr><th>Input</th><th>How it is calculated</th><th class="n">Range</th><th class="n">Weight before 4.2</th><th class="n">Weight from 4.2</th></tr></thead>
+<tbody>
+<tr><td>Proximity</td><td>1 minus (estimated trip minutes divided by 45). Zero at 45 minutes or more.</td><td class="n">0 to 1</td><td class="n">0.45</td><td class="n">0.60</td></tr>
+<tr><td>Recent acceptance</td><td>A running score. Starts at 0.5. Taken adds 0.08. Turned down or missed subtracts 0.12. Never below 0 or above 1.</td><td class="n">0 to 1</td><td class="n">0.40</td><td class="n">0.25</td></tr>
+<tr><td>Capability match</td><td>Needed tags the responder has, divided by tags needed. 1 if none are needed.</td><td class="n">0 to 1</td><td class="n">0.15</td><td class="n">0.15</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Ranking score = proximity weight x proximity + acceptance weight x acceptance + capability weight x capability. The code says the weights only need to be relative to each other. They happen to add to 1.00 both before and from 4.2.</p>
+
+<h3>3. Proximity: trip time to score</h3>
+<div class="wrap">
+<table class="narrow">
+<thead><tr><th class="n">Estimated trip</th><th class="n">Proximity score</th><th class="n">Points in ranking before 4.2 (x 0.45)</th><th class="n">Points in ranking from 4.2 (x 0.60)</th></tr></thead>
+<tbody>
+<tr><td class="n">5 min</td><td class="n">0.89</td><td class="n">0.400</td><td class="n">0.533</td></tr>
+<tr><td class="n">14 min</td><td class="n">0.69</td><td class="n">0.310</td><td class="n">0.413</td></tr>
+<tr><td class="n">23 min</td><td class="n">0.49</td><td class="n">0.220</td><td class="n">0.293</td></tr>
+<tr><td class="n">32 min</td><td class="n">0.29</td><td class="n">0.130</td><td class="n">0.173</td></tr>
+<tr><td class="n">41 min</td><td class="n">0.09</td><td class="n">0.040</td><td class="n">0.053</td></tr>
+<tr><td class="n">45 min or more</td><td class="n">0.00</td><td class="n">0.000</td><td class="n">0.000</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">The estimates in the database come in steps of 9 minutes (5, 14, 23, 32, and so on), which is why these rows are the ones shown. Each step costs 0.20 of proximity, so 0.09 of ranking before 4.2 and 0.12 from 4.2.</p>
+
+<h3>4. Worked example: two responders, same tags</h3>
+<p class="sub" style="margin-bottom:10px">One is 5 minutes from the callout, the other 14. Both have the neutral acceptance score of 0.5 and can do everything the callout needs (capability 1.0).</p>
+<div class="wrap">
+<table class="narrow">
+<thead><tr><th>Step</th><th class="n">Before 4.2</th><th class="n">From 4.2</th></tr></thead>
+<tbody>
+<tr><td>Responder A, 5 min: proximity + acceptance + capability</td><td class="n">0.400 + 0.200 + 0.150 = <b>0.750</b></td><td class="n">0.533 + 0.125 + 0.150 = <b>0.808</b></td></tr>
+<tr><td>Responder B, 14 min: proximity + acceptance + capability</td><td class="n">0.310 + 0.200 + 0.150 = <b>0.660</b></td><td class="n">0.413 + 0.125 + 0.150 = <b>0.688</b></td></tr>
+<tr><td>A's lead</td><td class="n">0.090</td><td class="n">0.120</td></tr>
+<tr><td>Cost to A's ranking of one miss (0.12 x acceptance weight)</td><td class="n">0.048</td><td class="n">0.030</td></tr>
+<tr><td>Gain to A's ranking from one take (0.08 x acceptance weight)</td><td class="n">0.032</td><td class="n">0.020</td></tr>
+<tr><td>Misses in a row that cancel A's lead, if B stays level</td><td class="n">2 (0.096)</td><td class="n">4 (0.120)</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">On paper 4.2 makes a miss cheaper and the nearest responder harder to dislodge. Four straight misses take a responder from 0.50 to 0.02 on the acceptance score, and from there it takes six takes to get back to 0.50.</p>
+
+<h3>5. Direction of travel: why take rate matters</h3>
+<p class="sub" style="margin-bottom:10px">A take adds 0.08 and a miss or turn-down subtracts 0.12, so a responder's acceptance score only holds steady if they take <b>60%</b> of pings (0.12 / (0.12 + 0.08)). Below that it falls, above it it rises, until it hits 0 or 1.</p>
+<div class="wrap">
+<table class="narrow">
+<thead><tr><th>Take rate</th><th>Who</th><th class="n">Change in acceptance score per 10 pings</th><th>Direction</th></tr></thead>
+<tbody>
+<tr><td class="n">77%</td><td>Whole network, before 4.2 (average)</td><td class="n">+0.34</td><td>Rising</td></tr>
+<tr><td class="n">64%</td><td>Whole network, after 4.2 (average)</td><td class="n">-0.02</td><td>Roughly flat</td></tr>
+<tr><td class="n">60%</td><td>Break-even</td><td class="n">0.00</td><td>Flat</td></tr>
+<tr><td class="n">about 23%</td><td>The four, after 4.2 (100 minus 59 missed minus 18 turned down)</td><td class="n">-0.74</td><td>Falling to the floor</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note"><b>Reading <span class="src">Guess</span>:</b> the arithmetic is firm, but it assumes every ping is counted the way the code says and that nothing else moves the score. A responder at the floor still gets pings (nobody is removed) but sits at the bottom of the list, and to take a ping they must first be offered one. Those are the live scores that Wen Li would have.</p>
+
+<h3>6. What we can and can't see</h3>
+<div class="wrap">
+<table class="narrow">
+<thead><tr><th>Item</th><th>Status</th><th>Where it would come from</th></tr></thead>
+<tbody>
+<tr><td>Weights, points, 45-minute horizon, ping wait</td><td><span class="src">Fact</span> in the code</td><td>config.py</td></tr>
+<tr><td>Outcome of every ping (taken, turned down, missed)</td><td><span class="src">Fact</span> in the database</td><td>pings table</td></tr>
+<tr><td>Each responder's live acceptance score</td><td>Not available</td><td>Wen Li. In history.py it is an in-memory dictionary, so I can't tell whether it survives a restart.</td></tr>
+<tr><td>Any time window on "recent"</td><td>None in the code</td><td>A 2019 TODO asks whether scores should ease back toward 0.5. It was left as is.</td></tr>
+<tr><td>How long responders take to answer (how many answer in 61 to 90 seconds)</td><td>Not available</td><td>Ravi</td></tr>
+<tr><td>Whether a miss costing the same as a decline was intended</td><td>Unanswered</td><td>Wen Li, Marcus</td></tr>
+</tbody>
+</table>
+</div>
 
 <h2>How proximity enters the ranking</h2>
 <p class="sub">From the routing code in <code>00-rook/code/dispatch-routing</code> (config.py, routing.py, history.py), as it stands now <span class="src">Fact</span>. The ranking adds up three weighted scores. Proximity is 1 minus the trip in minutes divided by 45, and zero at 45 minutes or more.</p>
