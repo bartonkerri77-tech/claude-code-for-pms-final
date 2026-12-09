@@ -365,6 +365,35 @@ code{font-size:12.5px;background:var(--s-bg);padding:1px 5px;border-radius:4px}
 <div class="legend"><span>Before 4.2</span><span class="l-fall">After 4.2</span></div>
 <p class="note"><b>Reading <span class="src">Fact</span>:</b> the share fell for every responder. The Gale (93% to 78%) and Corporal Ashgrove (83% to 72%) fell least. Captain Vantage (78% to 51%), The Drift (92% to 57%) and Cindermark (81% to 52%) fell most.</p>
 
+<h2>Ping counts per responder, own area and other areas</h2>
+<p class="sub" style="margin-bottom:10px">Every ping is counted once, by where the callout was. "Own area" is a callout in the responder's home area (from the responders table). "Other" is a callout anywhere else. Counts come from the database <span class="src">Fact</span>.</p>
+<div class="wrap">
+<table>
+<thead><tr><th>Responder</th><th>Home area</th><th class="n">Before: own area</th><th class="n">Before: other</th><th class="n">Before: total</th><th class="n">After: own area</th><th class="n">After: other</th><th class="n">After: total</th><th class="n">Total per week: before to after</th></tr></thead>
+<tbody>
+<tr class="f"><td>Vesper</td><td>Old Town</td><td class="n">72</td><td class="n">14</td><td class="n">86</td><td class="n">10</td><td class="n">7</td><td class="n">17</td><td class="n">13.7 to 4.6</td></tr>
+<tr class="f"><td>Farlight</td><td>Uptown</td><td class="n">59</td><td class="n">16</td><td class="n">75</td><td class="n">6</td><td class="n">5</td><td class="n">11</td><td class="n">11.9 to 3.0</td></tr>
+<tr class="f"><td>The Undertow</td><td>Harborside</td><td class="n">63</td><td class="n">12</td><td class="n">75</td><td class="n">9</td><td class="n">5</td><td class="n">14</td><td class="n">11.9 to 3.8</td></tr>
+<tr class="f"><td>Meteor Mite</td><td>Eastgate</td><td class="n">62</td><td class="n">8</td><td class="n">70</td><td class="n">9</td><td class="n">5</td><td class="n">14</td><td class="n">11.1 to 3.8</td></tr>
+<tr><td>Halfmoon</td><td>Westbury</td><td class="n">56</td><td class="n">13</td><td class="n">69</td><td class="n">23</td><td class="n">10</td><td class="n">33</td><td class="n">11.0 to 8.9</td></tr>
+<tr><td>Corporal Ashgrove</td><td>Northfield</td><td class="n">52</td><td class="n">11</td><td class="n">63</td><td class="n">21</td><td class="n">8</td><td class="n">29</td><td class="n">10.0 to 7.8</td></tr>
+<tr><td>The Drift</td><td>Greenway</td><td class="n">36</td><td class="n">3</td><td class="n">39</td><td class="n">16</td><td class="n">12</td><td class="n">28</td><td class="n">6.2 to 7.5</td></tr>
+<tr><td>The Longcast</td><td>Lakeshore</td><td class="n">35</td><td class="n">10</td><td class="n">45</td><td class="n">19</td><td class="n">13</td><td class="n">32</td><td class="n">7.2 to 8.6</td></tr>
+<tr><td>Sgt. Bulwark</td><td>Foundry Row</td><td class="n">44</td><td class="n">13</td><td class="n">57</td><td class="n">22</td><td class="n">17</td><td class="n">39</td><td class="n">9.1 to 10.5</td></tr>
+<tr><td>Cindermark</td><td>Mill District</td><td class="n">46</td><td class="n">11</td><td class="n">57</td><td class="n">22</td><td class="n">20</td><td class="n">42</td><td class="n">9.1 to 11.3</td></tr>
+<tr><td>Ironvale</td><td>Riverside</td><td class="n">41</td><td class="n">10</td><td class="n">51</td><td class="n">23</td><td class="n">16</td><td class="n">39</td><td class="n">8.1 to 10.5</td></tr>
+<tr><td>Captain Vantage</td><td>Hillcrest</td><td class="n">59</td><td class="n">17</td><td class="n">76</td><td class="n">30</td><td class="n">29</td><td class="n">59</td><td class="n">12.1 to 15.9</td></tr>
+<tr><td>Stormwrack</td><td>Southport</td><td class="n">68</td><td class="n">14</td><td class="n">82</td><td class="n">40</td><td class="n">23</td><td class="n">63</td><td class="n">13.0 to 17.0</td></tr>
+<tr><td>Sgt. Falkirk</td><td>Kingsbridge</td><td class="n">54</td><td class="n">9</td><td class="n">63</td><td class="n">28</td><td class="n">24</td><td class="n">52</td><td class="n">10.0 to 14.0</td></tr>
+<tr><td>The Gale</td><td>Eastgate</td><td class="n">76</td><td class="n">6</td><td class="n">82</td><td class="n">54</td><td class="n">15</td><td class="n">69</td><td class="n">13.0 to 18.6</td></tr>
+<tr><td>Nightwell</td><td>Midtown</td><td class="n">76</td><td class="n">19</td><td class="n">95</td><td class="n">38</td><td class="n">32</td><td class="n">70</td><td class="n">15.1 to 18.8</td></tr>
+<tr class="s"><td>All 16</td><td></td><td class="n">899</td><td class="n">186</td><td class="n">1,085</td><td class="n">370</td><td class="n">241</td><td class="n">611</td><td class="n">172.6 to 164.5</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Before is 29 June to 11 August (44 days, 6.3 weeks). After is 12 August to 6 September (26 days, 3.7 weeks). The count columns are raw, so compare the "per week" column across periods. The four are shaded and listed first.</p>
+<p class="note"><b>Reading <span class="src">Fact</span>:</b> the four's own-area pings fell from 59 to 72 each to 6 to 10 each, about 75% to 83% fewer per week. Their pings for other areas also fell, from 8 to 16 to 5 to 7. For almost everyone else, pings for other areas rose even in a shorter period (Nightwell 19 to 32, Sgt. Falkirk 9 to 24). Own-area share fell from 83% to 61% overall (899 of 1,085 to 370 of 611). So the lost pings were not only their home-area ones: they lost both.</p>
+
 <h2>Where the four's home-area pings went</h2>
 <div class="wrap">
 <table class="narrow">
