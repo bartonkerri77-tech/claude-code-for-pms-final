@@ -542,6 +542,77 @@ code{font-size:12.5px;background:var(--s-bg);padding:1px 5px;border-radius:4px}
 </div>
 <p class="note">All 1,319 callouts. Estimates are the system's. Pings are counted on or after 12 August as "after", so the two periods are 44 and 26 days long.</p>
 
+<h2>Three more cuts: score replay, gaps between pings, handlers</h2>
+<p class="sub">Each cut was chosen to test one hypothesis. Counts come from the database <span class="src">Fact</span>. The replay is my own calculation <span class="src">Guess</span>.</p>
+
+<h3>1. Replaying the acceptance score from the ping history (tests: misses push responders down)</h3>
+<p class="sub" style="margin-bottom:10px">Every responder's pings, in time order, run through the code's rules: start at 0.5, taken +0.08, turned down or missed -0.12, kept between 0 and 1. This is a rebuilt score, not the live one.</p>
+<div class="wrap">
+<table class="narrow">
+<thead><tr><th>Responder</th><th class="n">Score on 11 Aug</th><th class="n">Score on 6 Sep</th><th class="n">Lowest before 12 Aug</th><th class="n">Lowest from 12 Aug</th></tr></thead>
+<tbody>
+<tr class="f"><td>Vesper</td><td class="n">0.96</td><td class="n">0.00</td><td class="n">0.46</td><td class="n">0.00</td></tr>
+<tr class="f"><td>Farlight</td><td class="n">0.84</td><td class="n">0.00</td><td class="n">0.30</td><td class="n">0.00</td></tr>
+<tr class="f"><td>The Undertow</td><td class="n">0.88</td><td class="n">0.00</td><td class="n">0.46</td><td class="n">0.00</td></tr>
+<tr class="f"><td>Meteor Mite</td><td class="n">1.00</td><td class="n">0.00</td><td class="n">0.34</td><td class="n">0.00</td></tr>
+<tr><td>Ironvale</td><td class="n">1.00</td><td class="n">0.72</td><td class="n">0.38</td><td class="n">0.52</td></tr>
+<tr><td>Sgt. Falkirk</td><td class="n">1.00</td><td class="n">0.76</td><td class="n">0.58</td><td class="n">0.72</td></tr>
+<tr><td>Stormwrack</td><td class="n">0.88</td><td class="n">0.76</td><td class="n">0.58</td><td class="n">0.44</td></tr>
+<tr><td>The Drift</td><td class="n">1.00</td><td class="n">0.84</td><td class="n">0.58</td><td class="n">0.72</td></tr>
+<tr><td>Nightwell</td><td class="n">0.96</td><td class="n">0.88</td><td class="n">0.54</td><td class="n">0.28</td></tr>
+<tr><td>Captain Vantage</td><td class="n">0.96</td><td class="n">0.92</td><td class="n">0.54</td><td class="n">0.60</td></tr>
+<tr><td>Cindermark</td><td class="n">0.96</td><td class="n">0.96</td><td class="n">0.42</td><td class="n">0.72</td></tr>
+<tr><td>The Gale</td><td class="n">0.96</td><td class="n">0.96</td><td class="n">0.58</td><td class="n">0.64</td></tr>
+<tr><td>The Longcast</td><td class="n">1.00</td><td class="n">0.96</td><td class="n">0.34</td><td class="n">0.60</td></tr>
+<tr><td>Corporal Ashgrove</td><td class="n">0.88</td><td class="n">1.00</td><td class="n">0.58</td><td class="n">0.64</td></tr>
+<tr><td>Halfmoon</td><td class="n">0.88</td><td class="n">1.00</td><td class="n">0.58</td><td class="n">0.56</td></tr>
+<tr><td>Sgt. Bulwark</td><td class="n">0.80</td><td class="n">1.00</td><td class="n">0.46</td><td class="n">0.48</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note"><b>Reading <span class="src">Fact</span>, arithmetic:</b> on this replay the four were at 0.84 to 1.00 before 4.2, some of the best scores in the group, and all four were at zero by 6 September. None of the other twelve went below 0.28. <b><span class="src">Guess</span></b> that this is the mechanism behind the four losing pings. The replay assumes everyone started at 0.5 on 29 June, ignores any history before that, and applies the code as written. It can't show whether the score drop came before the pings dried up or after. Wen Li's live scores would settle both.</p>
+
+<h3>2. Gap between consecutive pings in a callout (tests: the 60-second wait)</h3>
+<p class="sub" style="margin-bottom:10px">Pings in a callout go out one at a time, so the gap to the next ping shows how long the previous one took to resolve. A taken ping has no next ping, so its answer time can't be seen this way.</p>
+<div class="wrap">
+<table class="narrow">
+<thead><tr><th>Outcome</th><th>Period</th><th class="n">Pings with a next ping</th><th class="n">Shortest gap (s)</th><th class="n">Median gap (s)</th><th class="n">Longest gap (s)</th></tr></thead>
+<tbody>
+<tr><td>Missed</td><td>Before 4.2</td><td class="n">22</td><td class="n">91</td><td class="n">92</td><td class="n">93</td></tr>
+<tr><td>Missed</td><td>From 4.2</td><td class="n">87</td><td class="n">61</td><td class="n">62</td><td class="n">63</td></tr>
+<tr><td>Turned down</td><td>Before 4.2</td><td class="n">184</td><td class="n">6</td><td class="n">22</td><td class="n">40</td></tr>
+<tr><td>Turned down</td><td>From 4.2</td><td class="n">84</td><td class="n">6</td><td class="n">23</td><td class="n">40</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note"><b>Reading <span class="src">Fact</span>:</b> a missed ping runs the full wait, about 90 seconds before 4.2 and about 60 after (the extra 1 to 3 seconds is hand-off time). No turn-down took longer than 40 seconds in either period. <b><span class="src">Guess</span></b> that the 60-second wait can't explain the 3-point fall in turned-down pings (21% to 18%), because every turn-down happens well inside it. That part of the shift must come from who is being pinged. This cut can't say how many answers took 61 to 90 seconds. That needs answer times from Ravi.</p>
+
+<h3>3. By handler (tests: is this one handler's problem)</h3>
+<div class="wrap">
+<table class="narrow">
+<thead><tr><th>Handler</th><th>Responder</th><th class="n">Pings before</th><th class="n">Pings from 12 Aug</th><th class="n">Missed from 12 Aug</th></tr></thead>
+<tbody>
+<tr class="f"><td>Aunt Dot</td><td>Vesper</td><td class="n">86</td><td class="n">17</td><td class="n">9</td></tr>
+<tr class="f"><td>Desmond Okafor</td><td>The Undertow</td><td class="n">75</td><td class="n">14</td><td class="n">9</td></tr>
+<tr class="f"><td>Linda Pruitt</td><td>Farlight</td><td class="n">75</td><td class="n">11</td><td class="n">7</td></tr>
+<tr class="f"><td>Kip</td><td>Meteor Mite</td><td class="n">70</td><td class="n">14</td><td class="n">8</td></tr>
+<tr><td>Kip</td><td>The Gale</td><td class="n">82</td><td class="n">69</td><td class="n">8</td></tr>
+<tr><td>Simone Fischer</td><td>Halfmoon</td><td class="n">69</td><td class="n">33</td><td class="n">5</td></tr>
+<tr><td>Yusuf Demir</td><td>Corporal Ashgrove</td><td class="n">63</td><td class="n">29</td><td class="n">4</td></tr>
+<tr><td>Marjorie Sung</td><td>Nightwell</td><td class="n">95</td><td class="n">70</td><td class="n">8</td></tr>
+<tr><td>Renata Kova&ccaron;</td><td>Stormwrack</td><td class="n">82</td><td class="n">63</td><td class="n">9</td></tr>
+<tr><td>Mr. Ambrose</td><td>Captain Vantage</td><td class="n">76</td><td class="n">59</td><td class="n">6</td></tr>
+<tr><td>Owen Bramwell</td><td>Sgt. Falkirk</td><td class="n">63</td><td class="n">52</td><td class="n">8</td></tr>
+<tr><td>Farid Haddad</td><td>Cindermark</td><td class="n">57</td><td class="n">42</td><td class="n">5</td></tr>
+<tr><td>Halloran</td><td>Sgt. Bulwark</td><td class="n">57</td><td class="n">39</td><td class="n">7</td></tr>
+<tr><td>Teresa Alvarez</td><td>Ironvale</td><td class="n">51</td><td class="n">39</td><td class="n">7</td></tr>
+<tr><td>Graham Petrov</td><td>The Longcast</td><td class="n">45</td><td class="n">32</td><td class="n">5</td></tr>
+<tr><td>Beatrice Calloway</td><td>The Drift</td><td class="n">39</td><td class="n">28</td><td class="n">5</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note"><b>Reading <span class="src">Fact</span>:</b> the four have four different handlers, so it is not one handler's problem. Kip looks after both Meteor Mite (fell) and The Gale (rose). Pruitt and Okafor, who handle two of the four, filed 23 of the 33 quiet-phone tickets. Aunt Dot's Vesper lost the most pings (86 to 17) and she filed no tickets, so ticket counts show who files, not who is hit hardest. Missed counts here are raw over 26 days.</p>
+
 <h2>Limits</h2>
 <ul class="lim">
   <li>Every ticket is written by a handler. What responders experienced is secondhand.</li>

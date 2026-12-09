@@ -18,7 +18,7 @@ Missed pings rose from about 4 to about 30 a week and the share of pings taken f
 
 ## 3. What we want to do about it: hypotheses, stack ranked
 
-Ranked by evidence: (1) the shorter 60-second wait turns slower answers into misses, and misses rose for all 16 responders; (2) a miss counts against a responder's place in the queue just like a decline, with nothing to rebuild it, so the same responders keep sliding and get fewer pings; (3) the proximity reweighting, least supported because pings now go further from home, not nearer. Recommended action: don't revert everything, and confirm 1 and 2 first. If confirmed, test restoring the 90-second wait on its own and let responders' scores recover over time.
+Ranked by evidence: (1) the shorter 60-second wait turns slower answers into misses, and misses rose for all 16 responders (missed pings now run exactly 60 seconds, 90 before); (2) a miss counts against a responder's place in the queue just like a decline, with nothing to rebuild it, so the same responders keep sliding and get fewer pings (a score rebuilt from the ping history takes all four from 0.84 to 1.00 down to zero, and no one else below 0.28, though it is rebuilt, not live); (3) the proximity reweighting, least supported because pings now go further from home, not nearer. Recommended action: don't revert everything, and confirm 1 and 2 first. If confirmed, test restoring the 90-second wait on its own and let responders' scores recover over time.
 
 ## 4. Gaps in our understanding
 
