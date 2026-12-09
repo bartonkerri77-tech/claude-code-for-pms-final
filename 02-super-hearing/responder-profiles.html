@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<title>Responder Profiles</title>
+<meta name="claude:search" content="A profile page for 16 responders after a software release. Each responder has a card with six comparisons against the other 15: ping volume, outcome mix, location, travel estimate, a rebuilt acceptance score, and handler with tickets, plus capability tags. It opens with a summary per comparison, an all-responders grid and a capability-tag table. Also called a scorecard or responder comparison.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500&display=swap">
+<style>
+/* Layout: one reading column. A summary per lens, an all-16 grid shaded by simple thresholds, a capability-tag table, then one profile card per responder sorted by change in pings. Every card has the same six rows: a small picture, this responder, and all 16. Hues: blue fact, amber guess, red problem, green gain, grey neutral. */
+:root{
+  --bg:#f7f8fa; --fg:#1d2330; --muted:#5d6678; --line:#dde1e8; --card:#ffffff;
+  --prob:#d4574d; --prob-bg:#fbe3e1; --prob-fg:#9b2a22;
+  --fact:#3b7bd8; --fact-bg:#e4edfb; --fact-fg:#1d4f9a;
+  --guess:#d99a2b; --guess-bg:#fbefd5; --guess-fg:#7a4f08;
+  --gap:#8d95a5; --gap-bg:#eceef2; --gap-fg:#4d5668;
+  --prop:#3f9b64; --prop-bg:#e2f2e8; --prop-fg:#1f6a3d;
+  --head:'Space Grotesk',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#13171f; --fg:#e6e9f0; --muted:#9aa3b5; --line:#2b3140; --card:#1a1f2a;
+  --prob:#e8776d; --prob-bg:#3c1f1d; --prob-fg:#f2a49d;
+  --fact:#5b95e6; --fact-bg:#1b2c47; --fact-fg:#9cc2f5;
+  --guess:#e0a84a; --guess-bg:#3a2d12; --guess-fg:#f0c675;
+  --gap:#737d90; --gap-bg:#232936; --gap-fg:#b2bacb;
+  --prop:#4fae76; --prop-bg:#17301f; --prop-fg:#8fd3a7;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#13171f; --fg:#e6e9f0; --muted:#9aa3b5; --line:#2b3140; --card:#1a1f2a;
+  --prob:#e8776d; --prob-bg:#3c1f1d; --prob-fg:#f2a49d;
+  --fact:#5b95e6; --fact-bg:#1b2c47; --fact-fg:#9cc2f5;
+  --guess:#e0a84a; --guess-bg:#3a2d12; --guess-fg:#f0c675;
+  --gap:#737d90; --gap-bg:#232936; --gap-fg:#b2bacb;
+  --prop:#4fae76; --prop-bg:#17301f; --prop-fg:#8fd3a7;
+  color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55;
+  padding-block:32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:980px;margin:0 auto}
+h1{font-family:var(--head);font-weight:500;font-size:28px;line-height:1.2;margin:0 0 6px;text-wrap:balance}
+h2{font-family:var(--head);font-weight:500;font-size:18px;margin:34px 0 10px}
+h3{font-family:var(--head);font-weight:500;font-size:17px;margin:0}
+p{margin:0}
+.sub{color:var(--muted);margin:0 0 18px;max-width:72ch}
+.note{color:var(--muted);font-size:13px;max-width:74ch;margin:10px 0 0}
+.chip{display:inline-block;font-size:12px;font-weight:500;padding:1px 8px;border-radius:4px;white-space:nowrap}
+.c-prob{background:var(--prob-bg);color:var(--prob-fg)} .c-fact{background:var(--fact-bg);color:var(--fact-fg)}
+.c-guess{background:var(--guess-bg);color:var(--guess-fg)} .c-gap{background:var(--gap-bg);color:var(--gap-fg)} .c-prop{background:var(--prop-bg);color:var(--prop-fg)}
+.lenses{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+.lens{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--gap);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:13.5px}
+.lens .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lens .no{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.lens h3{font-size:15px}
+.l1{border-top-color:var(--fact)} .l2{border-top-color:var(--prob)} .l3{border-top-color:var(--guess)} .l4{border-top-color:var(--gap)} .l5{border-top-color:var(--prop)} .l6{border-top-color:#8a6fd1} .l7{border-top-color:var(--fg)}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:860px}
+th{font-weight:500;text-align:left;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;vertical-align:bottom}
+td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td.n,th.n{text-align:center;font-variant-numeric:tabular-nums}
+td.n{font-weight:500}
+td.r{background:var(--prob-bg);color:var(--prob-fg)} td.a{background:var(--guess-bg);color:var(--guess-fg)} td.g{background:var(--prop-bg);color:var(--prop-fg)}
+tr.four td:first-child{border-left:4px solid var(--prob)}
+tr.net td{background:var(--gap-bg);color:var(--gap-fg);font-weight:500}
+.key{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;color:var(--muted);margin:10px 0 0;align-items:center}
+.tag{display:inline-block;font-size:11.5px;padding:0 7px;border-radius:999px;background:var(--gap-bg);color:var(--gap-fg);margin:0 4px 4px 0;white-space:nowrap}
+.tag.fl{background:var(--fact-bg);color:var(--fact-fg);font-weight:500}
+.tag.hz{background:var(--guess-bg);color:var(--guess-fg);font-weight:500}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.nav a{font-size:12.5px;padding:2px 9px;border:1px solid var(--line);border-radius:999px;color:var(--fg);text-decoration:none;background:var(--card)}
+.nav a.f{border-color:var(--prob);color:var(--prob-fg)}
+.card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gap);border-radius:10px;padding:14px 16px;margin:0 0 14px}
+.card.four{border-left-color:var(--prob)} .card.up{border-left-color:var(--prop)}
+.card .hd{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 2px}
+.card .meta{color:var(--muted);font-size:13px;margin:0 0 6px}
+.card .head{font-size:14px;margin:0 0 8px;font-weight:500}
+.rows{display:grid;gap:0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:104px 236px minmax(0,1fr) minmax(0,1fr);gap:4px 14px;padding:8px 0;border-bottom:1px solid var(--line);align-items:center;font-size:13px}
+.row:last-child{border-bottom:none}
+.row .lb{font-weight:500;font-size:12.5px}
+.row .lb span{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+.row .me{color:var(--fg)} .row .all{color:var(--muted)}
+.colh{display:grid;grid-template-columns:104px 236px minmax(0,1fr) minmax(0,1fr);gap:4px 14px;padding:6px 0;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:760px){.row,.colh{grid-template-columns:90px minmax(0,1fr)}.row .vis{grid-column:1/-1}.colh{display:none}.row .me,.row .all{grid-column:2}}
+svg.sp{display:block;width:100%;height:auto}
+svg.sp text{font-family:var(--body);font-size:10px;fill:var(--muted)}
+svg.sp .band{fill:var(--gap);fill-opacity:.25}
+svg.sp .ln{fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+svg.sp .rel{stroke:var(--fg);stroke-width:1;stroke-dasharray:2 3}
+svg.sp .base{stroke:var(--line);stroke-width:1}
+.bars{display:grid;gap:3px}
+.br{display:grid;grid-template-columns:42px minmax(0,1fr);gap:6px;align-items:center;font-size:11px;color:var(--muted)}
+.seg{display:flex;height:11px;border-radius:3px;overflow:hidden;background:var(--gap-bg)}
+.seg i{display:block;height:100%}
+.k-taken{background:var(--prop)} .k-down{background:var(--gap)} .k-miss{background:var(--prob)} .k-own{background:var(--fact)} .k-oth{background:var(--guess)} .k-est{background:var(--gap)} .k-act{background:var(--fact)} .k-t{background:#8a6fd1}
+.fl-note{display:inline-block;margin-top:3px}
+ul.lim{margin:8px 0 0;padding-left:20px;max-width:74ch}
+ul.lim li{margin:4px 0}
+code{font-size:12.5px;background:var(--gap-bg);padding:1px 5px;border-radius:4px}
+</style>
+<main>
+<h1>Responder profiles: each of the 16 against all the others</h1>
+<p class="sub">One card per responder, with the same six lenses and the same measures, set against the other 15. Counts come from the rook-database (pings, callouts, responders, travel times, support tickets) <span class="chip c-fact">Fact</span>. Readings and the rebuilt acceptance score are calculated from those tables and are not live system values <span class="chip c-guess">Guess</span>. Before is 29 June to 11 August (44 days) and after is 12 August to 6 September (26 days), so every comparison uses per-week figures or shares, not raw counts.</p>
+
+<h2>Summary by lens</h2>
+<div class="lenses">
+  <div class="lens l1"><div class="top"><span class="no">Lens 1</span><span class="chip c-fact">Fact</span></div><h3>Ping volume</h3>
+    <p>Total pings stayed flat (about 173 to 165 a week), but they moved. The four fell 66% to 75%, ten responders rose 15% to 43%, and Ashgrove and Halfmoon fell about 20%.</p></div>
+  <div class="lens l2"><div class="top"><span class="no">Lens 2</span><span class="chip c-fact">Fact</span></div><h3>Outcome mix</h3>
+    <p>Misses rose for all 16 (2% to 18% of pings). The four had 59% of their pings missed after 4.2, against 14% for the other twelve. Turn-downs barely moved.</p></div>
+  <div class="lens l3"><div class="top"><span class="no">Lens 3</span><span class="chip c-fact">Fact</span></div><h3>Location</h3>
+    <p>The share of pings for a responder's own area fell for all 16 (83% to 61%). The four lost pings in both their own and other areas. The winners gained mostly in other areas.</p></div>
+  <div class="lens l4"><div class="top"><span class="no">Lens 4</span><span class="chip c-fact">Fact</span> <span class="chip c-guess">Guess</span></div><h3>Travel estimate</h3>
+    <p>For 13 responders the estimate is within a minute of reality. Three are about six times off: Vesper, The Gale and Sgt. Falkirk, the only three with the <b>flight</b> tag. Guess: the estimate ignores how they travel.</p></div>
+  <div class="lens l5"><div class="top"><span class="no">Lens 5</span><span class="chip c-guess">Guess</span></div><h3>Rebuilt acceptance score</h3>
+    <p>Replaying each responder's pings through the code's rules takes all four to zero by 6 September. No one else drops below 0.28. This is a rebuild, not the live score.</p></div>
+  <div class="lens l6"><div class="top"><span class="no">Lens 6</span><span class="chip c-fact">Fact</span></div><h3>Handler and tickets</h3>
+    <p>The four have four different handlers. Tickets follow the handler, not the impact: Vesper and Meteor Mite lost most of their pings and have no tickets about them, because Aunt Dot and Kip filed none.</p></div>
+  <div class="lens l7"><div class="top"><span class="no">Capability tags</span><span class="chip c-fact">Fact</span> <span class="chip c-guess">Guess</span></div><h3>Across all six lenses</h3>
+    <p>All four share the <b>hazmat-tolerant</b> tag, but so do four who did not lose pings. The three flight responders are the travel-estimate outliers. The data does not record which tags a callout needed, so capability match can't be tested.</p></div>
+</div>
+
+<h2>All 16 at a glance</h2>
+<p class="sub" style="margin-bottom:10px">Sorted by change in pings per week, biggest fall first. The four are marked with a red edge. Shading is simple thresholds, set out under the table.</p>
+<div class="wrap"><table id="grid"></table></div>
+<div class="key"><span>Shading:</span><span class="chip c-prob">red: change at or below -50%, missed 40% or more, taken under 40%, estimate 2x or more off, score 0.2 or less, 15+ tickets</span><span class="chip c-guess">amber: change -50% to -10%, missed 15% to 39%, taken below the network's 64%, own-area share below 61%, score under 0.8, 8 to 14 tickets</span><span class="chip c-prop">green: pings up 10% or more</span></div>
+
+<h2>Capability tags across the six lenses</h2>
+<p class="sub" style="margin-bottom:10px">Each row groups the responders who hold that tag. A responder with three tags appears in three rows, so rows overlap and don't add up.</p>
+<div class="wrap"><table id="caps"></table></div>
+<p class="note"><b>Reading <span class="chip c-guess">Guess</span>:</b> <b>hazmat-tolerant</b> is the only tag all four share (4 of the 8 responders who hold it), and the other four who hold it did not lose pings the way the four did (Cindermark, Sgt. Bulwark and The Drift rose, Halfmoon fell about 19%), so it doesn't separate winners from losers on its own. <b>Flight</b> maps exactly to the travel-estimate outliers, which fits a system that estimates trip time the same way for everyone. The callouts table has no column for the tags a callout needed, so the 15% capability weight in the ranking can't be tested from this data.</p>
+
+<h2>Profiles</h2>
+<div class="nav" id="nav"></div>
+<div id="cards"></div>
+
+<h2>Limits</h2>
+<ul class="lim">
+  <li>Most responders get 3 to 20 pings a week, so one week is noisy. Read the pattern across weeks and across the group, not one number.</li>
+  <li>The rebuilt score assumes everyone started at 0.5 on 29 June, ignores earlier history, and applies the code as written. Live scores are not in the database.</li>
+  <li>Answer times for taken pings are not in the data, so none of the lenses can show how long a responder takes to answer.</li>
+  <li>Ticket counts are every ticket about that responder, not only ping complaints. Handlers file them, so they reflect who files as much as who is affected.</li>
+</ul>
+</main>
+<script>
+(function(){
+  var WB=44/7, WA=26/7;
+  var FOUR=["Vesper","Farlight","The Undertow","Meteor Mite"];
+  // p: pings per week (29 Jun to 31 Aug weeks). m: missed per week. bo/ao: taken, turned down, missed before/after.
+  // own: [own-area before, other before, own-area after, other after]. te: [avg estimate min, avg actual min]. sc: rebuilt score at end of each week. t: tickets about them [before, after].
+  var R=[
+  {n:"Vesper",h:"Aunt Dot",a:"Old Town",c:["flight","de-escalation","hazmat-tolerant"],p:[14,13,15,14,13,14,12,5,2,1],m:[0,1,1,0,1,0,4,3,1,1],bo:[70,13,3],ao:[5,3,9],own:[72,14,10,7],te:[38.0,6.3],sc:[.88,1,1,1,.88,.96,.68,.28,.04,0],t:[0,0]},
+  {n:"Farlight",h:"Linda Pruitt",a:"Uptown",c:["cold-weather","hazmat-tolerant","de-escalation"],p:[12,12,11,12,13,12,10,3,1,0],m:[0,0,1,1,0,1,4,2,1,0],bo:[55,17,3],ao:[2,2,7],own:[59,16,6,5],te:[27.8,27.3],sc:[.86,1,1,1,1,.80,.40,.04,0,0],t:[3,16]},
+  {n:"The Undertow",h:"Desmond Okafor",a:"Harborside",c:["aquatic","hazmat-tolerant","structural-entry"],p:[12,11,12,13,12,12,11,4,1,1],m:[0,0,1,0,0,0,5,2,1,1],bo:[58,16,1],ao:[3,2,9],own:[63,12,9,5],te:[40.4,39.6],sc:[.86,1,1,.96,.92,1,.32,.04,0,0],t:[4,17]},
+  {n:"Meteor Mite",h:"Kip",a:"Eastgate",c:["crowd-management","de-escalation","hazmat-tolerant"],p:[11,12,10,11,12,11,10,4,2,1],m:[0,0,0,1,1,0,4,2,1,1],bo:[48,20,2],ao:[3,3,8],own:[62,8,9,5],te:[32.6,32.7],sc:[.58,.88,.76,.84,.88,1,.56,.28,.04,0],t:[0,0]},
+  {n:"Corporal Ashgrove",h:"Yusuf Demir",a:"Northfield",c:["structural-entry","cold-weather","de-escalation","crowd-management"],p:[10,11,10,9,10,10,10,8,7,7],m:[0,0,1,0,0,0,1,1,1,1],bo:[49,13,1],ao:[19,6,4],own:[52,11,21,8],te:[33.8,33.2],sc:[.90,1,.88,1,.96,1,.80,.84,.96,1],t:[4,10]},
+  {n:"Halfmoon",h:"Simone Fischer",a:"Westbury",c:["aquatic","hazmat-tolerant","crowd-management"],p:[11,10,11,12,11,11,11,9,8,8],m:[0,0,0,0,0,0,2,2,1,0],bo:[50,19,0],ao:[21,7,5],own:[56,13,23,10],te:[36.2,37.1],sc:[.76,.92,.88,.92,.88,.96,.72,.64,.68,1],t:[3,12]},
+  {n:"The Drift",h:"Beatrice Calloway",a:"Greenway",c:["de-escalation","aquatic","hazmat-tolerant"],p:[6,6,7,6,6,6,7,7,8,8],m:[0,0,0,0,0,1,2,1,1,1],bo:[33,5,1],ao:[18,5,5],own:[36,3,16,12],te:[47.6,47.7],sc:[.78,1,1,1,.88,1,.80,.88,.84,.84],t:[6,7]},
+  {n:"The Longcast",h:"Graham Petrov",a:"Lakeshore",c:["aquatic","cold-weather","de-escalation"],p:[7,7,8,7,7,7,8,8,9,9],m:[0,1,0,0,0,0,1,1,2,1],bo:[34,10,1],ao:[21,6,5],own:[35,10,19,13],te:[38.6,38.1],sc:[.66,.82,.96,.88,.88,1,.72,.96,.88,.96],t:[4,7]},
+  {n:"Sgt. Bulwark",h:"Halloran",a:"Foundry Row",c:["structural-entry","crowd-management","hazmat-tolerant","cold-weather"],p:[9,9,10,9,8,9,10,10,11,11],m:[0,0,0,0,0,0,2,1,2,2],bo:[43,14,0],ao:[26,6,7],own:[44,13,22,17],te:[30.2,30.0],sc:[.82,1,1,1,1,.76,.56,.96,1,1],t:[0,0]},
+  {n:"Cindermark",h:"Farid Haddad",a:"Mill District",c:["hazmat-tolerant","structural-entry","cold-weather"],p:[9,9,8,10,9,9,10,11,12,12],m:[0,0,1,0,0,0,1,1,2,1],bo:[45,11,1],ao:[29,8,5],own:[46,11,22,20],te:[30.8,30.8],sc:[.82,.96,.92,.88,.84,1,.92,.80,.92,.96],t:[4,6]},
+  {n:"Ironvale",h:"Teresa Alvarez",a:"Riverside",c:["structural-entry","aquatic","de-escalation"],p:[8,8,9,8,7,8,9,10,11,12],m:[0,0,0,0,1,0,1,2,2,2],bo:[39,11,1],ao:[26,6,7],own:[41,10,23,16],te:[35.0,34.3],sc:[.74,.78,1,1,1,.96,.80,.76,1,.72],t:[7,8]},
+  {n:"Captain Vantage",h:"Mr. Ambrose",a:"Hillcrest",c:["structural-entry","crowd-management","de-escalation"],p:[12,13,12,11,12,12,13,15,17,18],m:[0,1,0,1,0,0,1,2,1,2],bo:[56,18,2],ao:[42,11,6],own:[59,17,30,29],te:[40.4,40.3],sc:[1,.96,.92,1,.88,.84,.88,.96,.88,.92],t:[0,1]},
+  {n:"Stormwrack",h:"Renata Kovač",a:"Southport",c:["aquatic","cold-weather","crowd-management"],p:[13,13,12,14,13,13,14,16,18,19],m:[0,0,0,0,0,0,3,2,2,2],bo:[65,17,0],ao:[45,9,9],own:[68,14,40,23],te:[47.6,47.5],sc:[.84,1,.96,1,1,.96,.56,1,1,.76],t:[6,7]},
+  {n:"Sgt. Falkirk",h:"Owen Bramwell",a:"Kingsbridge",c:["flight","structural-entry","aquatic"],p:[10,10,11,10,9,10,11,13,15,16],m:[1,1,0,0,0,0,2,2,2,2],bo:[50,11,2],ao:[36,8,8],own:[54,9,28,24],te:[31.4,5.2],sc:[1,1,1,1,1,1,1,.88,1,.76],t:[3,8]},
+  {n:"The Gale",h:"Kip",a:"Eastgate",c:["flight","crowd-management","cold-weather"],p:[13,12,13,14,13,13,15,17,20,21],m:[1,0,0,1,1,0,3,2,2,2],bo:[64,14,4],ao:[48,13,8],own:[76,6,54,15],te:[32.6,5.5],sc:[.84,1,.96,1,.84,1,.84,1,1,.96],t:[0,0]},
+  {n:"Nightwell",h:"Marjorie Sung",a:"Midtown",c:["cold-weather","crowd-management","structural-entry"],p:[15,14,15,16,15,15,16,18,20,21],m:[1,0,1,1,0,0,2,2,2,2],bo:[72,20,3],ao:[47,15,8],own:[76,19,38,32],te:[35.0,34.5],sc:[.90,1,1,.88,1,.96,.44,1,.72,.88],t:[4,8]}
+  ];
+  function sum(a){return a.reduce(function(x,y){return x+y},0)}
+  function med(a){var s=a.slice().sort(function(x,y){return x-y}),k=s.length;return k%2?s[(k-1)/2]:(s[k/2-1]+s[k/2])/2}
+  function f1(x){return (Math.round(x*10)/10).toFixed(1)}
+  function pc(x){return Math.round(x*100)}
+  function sg(x){var v=Math.round(x*100);return (v>0?"+":(v<0?"−":""))+Math.abs(v)+"%"}
+  R.forEach(function(r){
+    r.tb=sum(r.bo); r.ta=sum(r.ao);
+    r.rb=r.tb/WB; r.ra=r.ta/WA; r.chg=r.ra/r.rb-1;
+    r.take1=r.bo[0]/r.tb; r.take2=r.ao[0]/r.ta; r.miss1=r.bo[2]/r.tb; r.miss2=r.ao[2]/r.ta; r.down1=r.bo[1]/r.tb; r.down2=r.ao[1]/r.ta;
+    r.o1=r.own[0]/r.tb; r.o2=r.own[2]/r.ta;
+    r.ratio=r.te[0]/r.te[1]; r.scEnd=r.sc[9]; r.four=FOUR.indexOf(r.n)>-1;
+    r.id=r.n.toLowerCase().replace(/[^a-z]+/g,"-").replace(/^-|-$/g,"");
+  });
+  R.sort(function(a,b){return a.chg-b.chg});
+  var N={tb:sum(R.map(function(r){return r.tb})),ta:sum(R.map(function(r){return r.ta}))};
+  N.tk1=sum(R.map(function(r){return r.bo[0]}))/N.tb; N.tk2=sum(R.map(function(r){return r.ao[0]}))/N.ta;
+  N.ms1=sum(R.map(function(r){return r.bo[2]}))/N.tb; N.ms2=sum(R.map(function(r){return r.ao[2]}))/N.ta;
+  N.dn1=sum(R.map(function(r){return r.bo[1]}))/N.tb; N.dn2=sum(R.map(function(r){return r.ao[1]}))/N.ta;
+  N.ow1=sum(R.map(function(r){return r.own[0]}))/N.tb; N.ow2=sum(R.map(function(r){return r.own[2]}))/N.ta;
+  N.rb=N.tb/WB/16; N.ra=N.ta/WA/16; N.medchg=med(R.map(function(r){return r.chg}));
+  N.medsc=med(R.map(function(r){return r.scEnd})); N.tkb=sum(R.map(function(r){return r.t[0]})); N.tka=sum(R.map(function(r){return r.t[1]}));
+  N.none=R.filter(function(r){return r.t[0]+r.t[1]===0}).length;
+
+  // grid
+  var g='<thead><tr><th>Responder</th><th class="n">Pings per week: before to after</th><th class="n">Change</th><th class="n">Taken after</th><th class="n">Missed after</th><th class="n">Own-area share after</th><th class="n">Estimate vs actual (x)</th><th class="n">Rebuilt score, 6 Sep</th><th class="n">Tickets: before to after</th></tr></thead><tbody>';
+  function cl(c){return c?' class="n '+c+'"':' class="n"'}
+  R.forEach(function(r){
+    var cChg=r.chg<=-.5?"r":(r.chg<=-.1?"a":(r.chg>=.1?"g":""));
+    var cTk=r.take2<.4?"r":(r.take2<N.tk2?"a":"");
+    var cMs=r.miss2>=.4?"r":(r.miss2>=.15?"a":"");
+    var cOw=r.o2<N.ow2?"a":"";
+    var cRt=r.ratio>=2?"r":"";
+    var cSc=r.scEnd<=.2?"r":(r.scEnd<.8?"a":"");
+    var cTi=r.t[1]>=15?"r":(r.t[1]>=8?"a":"");
+    g+='<tr'+(r.four?' class="four"':'')+'><td><a href="#'+r.id+'" style="color:inherit">'+r.n+'</a></td><td class="n">'+f1(r.rb)+' to '+f1(r.ra)+'</td><td'+cl(cChg)+'>'+sg(r.chg)+'</td><td'+cl(cTk)+'>'+pc(r.take2)+'%</td><td'+cl(cMs)+'>'+pc(r.miss2)+'%</td><td'+cl(cOw)+'>'+pc(r.o2)+'%</td><td'+cl(cRt)+'>'+f1(r.ratio)+'</td><td'+cl(cSc)+'>'+r.scEnd.toFixed(2)+'</td><td'+cl(cTi)+'>'+r.t[0]+' to '+r.t[1]+'</td></tr>';
+  });
+  g+='<tr class="net"><td>All 16</td><td class="n">'+f1(N.rb)+' to '+f1(N.ra)+' (average)</td><td class="n">median '+sg(N.medchg)+'</td><td class="n">'+pc(N.tk2)+'%</td><td class="n">'+pc(N.ms2)+'%</td><td class="n">'+pc(N.ow2)+'%</td><td class="n">median '+f1(med(R.map(function(r){return r.ratio})))+'</td><td class="n">median '+N.medsc.toFixed(2)+'</td><td class="n">'+N.tkb+' to '+N.tka+'</td></tr></tbody>';
+  document.getElementById("grid").innerHTML=g;
+
+  // capability table
+  var tags={};R.forEach(function(r){r.c.forEach(function(t){(tags[t]=tags[t]||[]).push(r)})});
+  var order=Object.keys(tags).sort(function(a,b){return tags[b].length-tags[a].length||a.localeCompare(b)});
+  var c='<thead><tr><th>Tag</th><th class="n">Responders (of the four)</th><th class="n">Lens 1: pings per week, before to after</th><th class="n">Lens 2: missed after</th><th class="n">Lens 3: own-area share after</th><th class="n">Lens 4: estimate vs actual (x)</th><th class="n">Lens 5: average rebuilt score, 6 Sep</th><th class="n">Lens 6: tickets before to after</th></tr></thead><tbody>';
+  order.forEach(function(t){
+    var L=tags[t],fo=L.filter(function(r){return r.four}).length;
+    var sb=sum(L.map(function(r){return r.tb})),sa=sum(L.map(function(r){return r.ta}));
+    var cls=(t==="flight"?"":"");
+    c+='<tr><td><span class="tag '+(t==="flight"?"fl":(t==="hazmat-tolerant"?"hz":""))+'">'+t+'</span></td><td class="n">'+L.length+' ('+fo+')</td><td class="n">'+f1(sb/WB)+' to '+f1(sa/WA)+'</td><td class="n">'+pc(sum(L.map(function(r){return r.ao[2]}))/sa)+'%</td><td class="n">'+pc(sum(L.map(function(r){return r.own[2]}))/sa)+'%</td><td class="n">'+f1(sum(L.map(function(r){return r.te[0]}))/sum(L.map(function(r){return r.te[1]})))+'</td><td class="n">'+(sum(L.map(function(r){return r.scEnd}))/L.length).toFixed(2)+'</td><td class="n">'+sum(L.map(function(r){return r.t[0]}))+' to '+sum(L.map(function(r){return r.t[1]}))+'</td></tr>';
+  });
+  c+='<tr class="net"><td>All 16</td><td class="n">16 (4)</td><td class="n">'+f1(N.tb/WB)+' to '+f1(N.ta/WA)+'</td><td class="n">'+pc(N.ms2)+'%</td><td class="n">'+pc(N.ow2)+'%</td><td class="n">'+f1(sum(R.map(function(r){return r.te[0]}))/sum(R.map(function(r){return r.te[1]})))+'</td><td class="n">'+(sum(R.map(function(r){return r.scEnd}))/16).toFixed(2)+'</td><td class="n">'+N.tkb+' to '+N.tka+'</td></tr></tbody>';
+  document.getElementById("caps").innerHTML=c;
+
+  // cards
+  var COL={fact:getComputedStyle(document.documentElement).getPropertyValue("--fact")};
+  function spark(vals,ymax,lo,hi,cls){
+    var W=236,H=46,X=3,B=8,T=3,n=vals.length;
+    function px(i){return X+i*(W-2*X)/(n-1)} function py(v){return T+(H-T-B)*(1-v/ymax)}
+    var s='<svg class="sp" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Weekly values, 29 June to 31 August">';
+    var p="";hi.forEach(function(v,i){p+=(i?"L":"M")+px(i).toFixed(1)+","+py(v).toFixed(1)});for(var i=n-1;i>=0;i--)p+="L"+px(i).toFixed(1)+","+py(lo[i]).toFixed(1);
+    s+='<path class="band" d="'+p+'Z"/>';
+    s+='<line class="base" x1="'+X+'" x2="'+(W-X)+'" y1="'+py(0)+'" y2="'+py(0)+'"/>';
+    var rx=px(6.29);s+='<line class="rel" x1="'+rx.toFixed(1)+'" x2="'+rx.toFixed(1)+'" y1="'+T+'" y2="'+py(0)+'"/>';
+    var d="";vals.forEach(function(v,i){d+=(i?"L":"M")+px(i).toFixed(1)+","+py(v).toFixed(1)});
+    s+='<path class="ln" d="'+d+'" stroke="'+cls+'"/>';
+    s+='<circle cx="'+px(n-1).toFixed(1)+'" cy="'+py(vals[n-1]).toFixed(1)+'" r="3" fill="'+cls+'"/>';
+    s+='<text x="'+X+'" y="'+(H-1)+'">29 Jun</text><text x="'+rx.toFixed(1)+'" y="'+(H-1)+'" text-anchor="middle">4.2</text><text x="'+(W-X)+'" y="'+(H-1)+'" text-anchor="end">31 Aug</text></svg>';
+    return s;
+  }
+  function seg(parts,ks,title){var t=sum(parts)||1;return '<div class="seg" title="'+title+'">'+parts.map(function(v,i){return '<i class="'+ks[i]+'" style="width:'+(v/t*100).toFixed(1)+'%"></i>'}).join("")+'</div>'}
+  function bar(label,v,max,k){return '<div class="br"><span>'+label+'</span><div class="seg"><i class="'+k+'" style="width:'+Math.min(100,v/max*100).toFixed(1)+'%"></i></div></div>'}
+  var html="",nav="";
+  R.forEach(function(r){
+    var others=R.filter(function(o){return o!==r});
+    var loP=[],hiP=[],loS=[],hiS=[];
+    for(var i=0;i<10;i++){var ps=others.map(function(o){return o.p[i]}),ss=others.map(function(o){return o.sc[i]});loP.push(Math.min.apply(null,ps));hiP.push(Math.max.apply(null,ps));loS.push(Math.min.apply(null,ss));hiS.push(Math.max.apply(null,ss))}
+    var lineCol=r.four?"var(--prob)":(r.chg>=.1?"var(--prop)":"var(--fact)");
+    var verb=r.chg<=-.5?"Lost most of their pings":(r.chg<=-.1?"Pings fell":(r.chg>=.1?"Gained pings":"Little change in pings"));
+    var head=verb+" ("+f1(r.rb)+" to "+f1(r.ra)+" a week, "+sg(r.chg)+"), and "+pc(r.miss2)+"% of pings after 4.2 were missed.";
+    var tags=r.c.map(function(t){return '<span class="tag '+(t==="flight"?"fl":(t==="hazmat-tolerant"?"hz":""))+'">'+t+'</span>'}).join("");
+    var tix=r.t[0]+r.t[1]===0?"No tickets about them (handler filed none)":"Tickets about them: "+r.t[0]+" before, "+r.t[1]+" after";
+    var travel='Estimate '+f1(r.te[0])+' min, actual '+f1(r.te[1])+' min ('+f1(r.ratio)+'x)'+(r.ratio>=2?'<br><span class="chip c-guess fl-note">flight tag: estimate about '+Math.round(r.ratio)+'x too high</span>':"");
+    html+='<div class="card '+(r.four?"four":(r.chg>=.1?"up":""))+'" id="'+r.id+'">'
+     +'<div class="hd"><h3>'+r.n+'</h3>'+(r.four?'<span class="chip c-prob">One of the four</span>':'<span class="chip c-gap">One of the other twelve</span>')+'</div>'
+     +'<p class="meta">Handler: '+r.h+' &middot; Home area: '+r.a+'</p><div>'+tags+'</div>'
+     +'<p class="head">'+head+'</p>'
+     +'<div class="colh"><span>Lens</span><span>Picture</span><span>This responder</span><span>All 16</span></div><div class="rows">'
+     +'<div class="row"><div class="lb">1. Ping volume<span>pings per week</span></div><div class="vis">'+spark(r.p,25,loP,hiP,lineCol)+'</div><div class="me">'+f1(r.rb)+' to '+f1(r.ra)+' a week ('+sg(r.chg)+')</div><div class="all">Average '+f1(N.rb)+' to '+f1(N.ra)+'. Median change '+sg(N.medchg)+'. Grey band: the other 15.</div></div>'
+     +'<div class="row"><div class="lb">2. Outcome mix<span>share of pings</span></div><div class="vis"><div class="bars"><div class="br"><span>Before</span>'+seg(r.bo,["k-taken","k-down","k-miss"],"Taken, turned down, missed before 4.2")+'</div><div class="br"><span>After</span>'+seg(r.ao,["k-taken","k-down","k-miss"],"Taken, turned down, missed after 4.2")+'</div></div></div><div class="me">Taken '+pc(r.take1)+'% to '+pc(r.take2)+'%. Missed '+pc(r.miss1)+'% to '+pc(r.miss2)+'%. Turned down '+pc(r.down1)+'% to '+pc(r.down2)+'%.</div><div class="all">Taken '+pc(N.tk1)+'% to '+pc(N.tk2)+'%. Missed '+pc(N.ms1)+'% to '+pc(N.ms2)+'%. Turned down '+pc(N.dn1)+'% to '+pc(N.dn2)+'%. Green taken, grey turned down, red missed.</div></div>'
+     +'<div class="row"><div class="lb">3. Location<span>own area vs other</span></div><div class="vis"><div class="bars"><div class="br"><span>Before</span>'+seg([r.own[0],r.own[1]],["k-own","k-oth"],"Own area, other areas, before")+'</div><div class="br"><span>After</span>'+seg([r.own[2],r.own[3]],["k-own","k-oth"],"Own area, other areas, after")+'</div></div></div><div class="me">Own-area share '+pc(r.o1)+'% to '+pc(r.o2)+'%. Pings in other areas '+r.own[1]+' to '+r.own[3]+' (raw, 44 days vs 26).</div><div class="all">Own-area share '+pc(N.ow1)+'% to '+pc(N.ow2)+'%, falling for all 16. Blue own area, amber other areas.</div></div>'
+     +'<div class="row"><div class="lb">4. Travel estimate<span>system vs real minutes</span></div><div class="vis"><div class="bars">'+bar("System",r.te[0],50,"k-est")+bar("Actual",r.te[1],50,"k-act")+'</div></div><div class="me">'+travel+'</div><div class="all">13 of 16 are within a minute. The three outliers are the three with the flight tag.</div></div>'
+     +'<div class="row"><div class="lb">5. Rebuilt score<span>rebuilt, not live</span></div><div class="vis">'+spark(r.sc,1,loS,hiS,lineCol)+'</div><div class="me">'+r.sc[0].toFixed(2)+' (week of 29 Jun) to '+r.scEnd.toFixed(2)+' (week of 31 Aug)</div><div class="all">Median on 6 Sep '+N.medsc.toFixed(2)+'. Only the four reach zero. Grey band: the other 15.</div></div>'
+     +'<div class="row"><div class="lb">6. Handler and tickets<span>tickets about them</span></div><div class="vis"><div class="bars">'+bar("Before",r.t[0],20,"k-t")+bar("After",r.t[1],20,"k-t")+'</div></div><div class="me">'+tix+'</div><div class="all">All 16: '+N.tkb+' to '+N.tka+' tickets. '+N.none+' responders have none (their handlers filed none).</div></div>'
+     +'</div></div>';
+    nav+='<a href="#'+r.id+'"'+(r.four?' class="f"':'')+'>'+r.n+'</a>';
+  });
+  document.getElementById("cards").innerHTML=html;
+  document.getElementById("nav").innerHTML=nav;
+})();
+</script>
