@@ -86,6 +86,17 @@ th{font-weight:600;font-size:13.5px;color:var(--muted)}
 .flow div{background:var(--panel);border-top:3px solid var(--ev);padding:10px 12px;font-size:14px;border-radius:0 0 6px 6px}
 .flow div:last-child{border-top-color:var(--guess)}
 .flow b{display:block;font-family:'Space Grotesk',sans-serif;font-size:15px;margin-bottom:2px}
+.mhead,.mrow{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr) 4.2em;gap:10px;align-items:center}
+.mhead{font-size:13.5px;color:var(--muted);font-weight:600;margin-top:12px}
+.mhead span:last-child,.mrow .u{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mrow{padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.mrow.act{color:var(--muted)}
+.mtrack{display:flex;align-items:center;gap:8px}
+.mtrack i{display:block;height:18px;border-radius:3px;background:var(--ev)}
+.mrow.act .mtrack i{background:var(--gap)}
+.mrow.base .mtrack i{background:var(--harm)}
+.mtrack b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.mhead{display:none}.mrow{grid-template-columns:minmax(0,1fr) 3.6em}.mrow .mtrack{grid-column:1/2;grid-row:2}.mrow .u{grid-row:1/3;grid-column:2}}
 ul{margin:0;padding-left:20px}li{margin-bottom:6px;max-width:70ch}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.row{grid-template-columns:1.6em minmax(0,1fr) 2.6em;row-gap:6px}.row .nm{grid-column:2/4}.row .bar{grid-column:2/3}.row .rk{grid-row:1/3}.yn{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 5px}.figs div{border-right:0;border-bottom:1px solid var(--line)}}
@@ -117,6 +128,33 @@ ul{margin:0;padding-left:20px}li{margin-bottom:6px;max-width:70ch}
   <h2>Each hypothesis, its likely root cause and its test</h2>
   <p class="note">On the dot lines, grey = before 4.2 and red = after. Owners are proposed; dates count from the working-team meeting.</p>
   <div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>A replay model backs #1 and #2, and turns against #4</h2>
+  <p class="note"><span class="chip c-guess">Model</span> The real pings from 12 Aug to 6 Sep, replayed through the routing code's scoring rules with one thing changed at a time. Compare each what-if with "4.2 as shipped", not with the actual figures. Code and data: <code>04-x-ray-vision/model/</code>.</p>
+  <div class="mhead"><span></span><span>The four's pings a week</span><span>Untaken</span></div>
+  <div id="mbars"></div>
+  <div class="two" style="margin-top:20px">
+    <div>
+      <p class="lab">What it says</p>
+      <ul>
+        <li><b>#1 supported, if the assumption holds.</b> A 90s wait is the only change that keeps the four's pings and also cuts untaken callouts.</li>
+        <li><b>#2 supported.</b> With misses free, the four get their pings back, but untaken callouts don't change, because the misses still happen.</li>
+        <li><b>#3 refined.</b> Untaken callouts move with the wait (#1), not the penalty (#2).</li>
+        <li><b>#4 points the other way.</b> The old weights would have cost the four more pings. Raising proximity protected near responders.</li>
+      </ul>
+    </div>
+    <div>
+      <p class="lab">How far to trust it</p>
+      <ul>
+        <li>The code's top-ranked responder matches the real first ping only 69% of the time before 4.2 and 63% after. Something is missing, most likely who was actually available.</li>
+        <li>The model explains about three quarters of the four's drop, not all of it.</li>
+        <li>The 90s rows assume extra misses would have been answers. Ravi's answer times would confirm or kill that.</li>
+        <li>Each responder answers at their own observed rates, so the model can't show people changing behaviour. Starting everyone at 0.5 on 12 Aug gives 5.3 a week instead of 6.0, so the conclusions don't change.</li>
+      </ul>
+    </div>
+  </div>
 </div></section>
 
 <section class="band top" style="border-top:1px solid var(--line)"><div class="wrap">
@@ -152,7 +190,7 @@ ul{margin:0;padding-left:20px}li{margin-bottom:6px;max-width:70ch}
 {
 const figs=[
   ['7.6 <s>→</s> 27.7','Tickets a week, about 3.6×'],
-  ['4 <s>→</s> 28','Missed pings a week (about)'],
+  ['4 <s>→</s> 30','Missed pings a week (110 in 26 days)'],
   ['77% <s>→</s> 64%','Pings taken, network-wide'],
   ['5.5% <s>→</s> 11.1%','Callouts nobody took']
 ];
@@ -161,17 +199,17 @@ document.getElementById('figs').innerHTML=figs.map(f=>`<div><div class="fig-n">$
 const H=[
  {n:'The 60s wait records slower answers as misses',ev:3,h:3,c:3,
   belief:'Some responders answer between 61 and 90 seconds from ping send. Since 4.2 those answers are recorded as misses.',
-  m:[['Ping wait (seconds)',90,60,''],['Missed pings a week (about)',4,28,''],['Pings taken, network-wide',77,64,'%'],['"Gone before I could answer" tickets',0,15,'']],
-  extra:'3 of 4 handlers describe it. Ambrose: a slower answer "used to still win". Still to confirm: the 60s clock starts when the push call returns, and nobody yet knows whether that means server send or phone delivery.',
+  m:[['Ping wait (seconds)',90,60,''],['Missed pings a week (about)',4,30,''],['Pings taken, network-wide',77,64,'%'],['"Gone before I could answer" tickets',0,15,'']],
+  extra:'3 of 4 handlers describe it. Ambrose: a slower answer "used to still win". Still to confirm: the 60s clock starts when the push call returns, and nobody yet knows whether that means server send or phone delivery. A miss could also be a ping that never reached the phone, which would fit the "phone never goes off" tickets; the push step is a placeholder in this code.',
   root:'The wait was cut without checking how long responders actually take to answer. The roadmap row says "tune", with no target and no data.',
-  test:'Pull answer times for pings taken before 12 Aug, if answer timestamps are stored. Ask whether anyone looked at answer times before choosing 60s.',
+  test:'Pull answer times for pings taken before 12 Aug, if answer timestamps are stored, and push delivery logs to separate "too slow" from "never arrived". Ask whether anyone looked at answer times before choosing 60s.',
   yes:'A real share of takes came in between 61 and 90s. Without stored timestamps it can only be supported, not confirmed.',no:'Almost nobody answered after 60s.',
   who:'Ravi, Nadia',due:'+5 days'},
  {n:'A miss costs as much as a refusal, and only takes win it back',ev:2,h:3,c:1,
   belief:'A miss costs the same as a refusal, and scores climb back only through takes, never with time. So the extra misses from #1 may push some responders to the bottom of the order, where fewer pings means fewer chances to recover. Builds on #1.',
-  m:[['"Phone quiet" tickets',0,32,'']],
+  m:[['Turned down, share of all pings',21,18,'%'],['Missed, share of all pings',2,18,'%'],['The four: misses as a share of their "no"s',12,77,'%'],['"Phone quiet" tickets',0,32,'']],
   pair:['Share of pings missed after 4.2','The four: 59%','Other 12: 14%',59,14],
-  extra:'Code: a miss or refusal costs −0.12 and a take earns +0.08, so a responder must take over 60% of pings to hold their score. The four lost 66 to 75% of their pings. Caution: 59% against 14% is partly a denominator effect, and misses alone don’t separate the four (7 to 9 each, against 4 to 9 for others). Interviews only partly back it: Kip says Meteor Mite is quiet while The Gale is non-stop, but no handler described the loop. Rebuilt score (a model): starting everyone at 0.5 on 29 Jun, the four reach 0.84 to 1.00 by 12 Aug and 0 by 6 Sep. If the 12 Aug deploy reset scores, they started at 0.5 that day instead.',
+  extra:'Nobody is refusing more: turn-downs fell slightly, and every extra "no" since 4.2 is a miss. Before 4.2 the four mostly just said no; since, about 3 in 4 of their "no"s are misses (33 of 43), against 44% for the other twelve. So the responders sliding down are mostly not answering in time, not refusing. Code: a miss or refusal costs −0.12 and a take earns +0.08, so a responder must take over 60% of pings to hold their score. The four lost 66 to 75% of their pings. Caution: 59% against 14% is partly a denominator effect, and misses alone don’t separate the four (7 to 9 each, against 4 to 9 for others). Interviews only partly back it: Kip says Meteor Mite is quiet while The Gale is non-stop, but no handler described the loop. Rebuilt score (a model): starting everyone at 0.5 on 29 Jun, the four reach 0.84 to 1.00 by 12 Aug and 0 by 6 Sep. If the 12 Aug deploy reset scores, they started at 0.5 that day instead.',
   root:'4.2 made an unchanged rule fire about 9× more often (about 2% to 18% of pings missed). The rule was deliberate in 2019; whether it still holds is a product decision.',
   test:'Check whether scores are stored, and whether a deploy resets them to 0.5. Compare release-week miss counts per responder, before the four sank, as well as overall rates. Replay the pings with misses costing nothing.',
   yes:'Stored scores (or, failing that, the replay) show the four sinking after their release-week misses, and keeping their place when misses cost nothing.',no:'The four’s scores did not drop, or their release-week misses were no higher than others’.',
@@ -215,6 +253,15 @@ document.getElementById('chart').innerHTML=H.map((x,i)=>{
   const row=`<div class="row${i<2?' lead':''}"><div class="rk">${i+1}</div><div class="nm">${x.n}</div><div class="bar" role="img" aria-label="Evidence ${e}, harm ${x.h}, cost ${x.c}, total ${t} of 12"><i class="e" style="width:${pc(e)}"></i><i class="h" style="width:${pc(x.h)}"></i><i class="k" style="width:${pc(x.c)}"></i></div><div class="tot">${t}</div></div>`;
   return row+(i===1?'<div class="stop">Settle these two first (with #3 running alongside)</div>':'');
 }).join('');
+
+const MB=[
+ ['Before 4.2 (actual)',12.2,5.5,'act'],['After 4.2 (actual)',3.8,11.1,'act'],
+ ['Model: 4.2 as shipped',6.0,7.3,'base'],
+ ['#2 Misses cost nothing',10.5,7.3,''],['#4 Old weights back',5.0,7.3,''],
+ ['#1 90s wait, half of extra misses answered (assumption)',8.3,3.4,''],
+ ['#1 90s wait, all extra misses answered (assumption)',10.0,1.1,'']
+];
+document.getElementById('mbars').innerHTML=MB.map(x=>`<div class="mrow ${x[3]}"><span>${x[0]}</span><div class="mtrack"><i style="width:${(x[1]/12.2*85).toFixed(1)}%"></i><b>${x[1].toFixed(1)}</b></div><span class="u">${x[2].toFixed(1)}%</span></div>`).join('');
 
 const S={s:['Backs it','c-cost'],x:['Against','c-harm'],p:['Partly','c-guess'],o:['Silent','c-gap']};
 const G=[['s','s','s','s'],['s','s','s','p'],['o','s','o','o'],['p','x','o','o'],['o','p','x','o'],['o','x','o','o']];

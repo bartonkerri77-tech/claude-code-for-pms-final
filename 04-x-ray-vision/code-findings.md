@@ -15,6 +15,8 @@ Source: the routing code in `00-rook/code/dispatch-routing/` (config.py, routing
 - **[Fact]** Two comments in the code say it is deliberate. `history.py`: "Same either way — we asked and we didn't get a yes." `offer.py`: everything downstream "treats the last two the same way."
 - **[Fact]** A take adds 0.08 and a miss or turn-down subtracts 0.12. On the ranking score a miss costs 0.030 from 4.2 (0.048 before). Nothing eases a score back up over time (a 2019 TODO asks whether it should).
 - **[Fact]** Before 4.2 about 2% of pings were missed. From 4.2, with a 60-second wait, about 18% are, and each one counts as a refusal. The four responders who lost most of their pings had 59% missed and about 18% turned down.
+- **[Fact]** Nobody is refusing more. Turn-downs fell slightly after 4.2 (21% to 18% of pings), so every extra "no" is a miss. Misses were 10% of all "no"s before and 50% after. For the four, misses went from 12% of their "no"s (9 of 75) to 77% (33 of 43), against 44% for the other twelve. Source: pings table.
+- **[Guess]** So most responders being marked down as if they turned jobs down are not answering in time. A miss could also be a ping that never reached the phone; the push step is a placeholder here, so only answer times or push logs can tell.
 - **Not known:** whether treating them the same was intended. The engineering manager's 14 Aug question on the 4.2 release page is unanswered.
 
 ## 2. Does the code match the written 4.2 requirements?
@@ -33,6 +35,7 @@ Source: the routing code in `00-rook/code/dispatch-routing/` (config.py, routing
 - **[Fact]** The only stated reason is one line on the release page: "long requested by responders who cover wide areas."
 - **Not specified anywhere:** whether the proximity change should apply to responders who turn jobs down, whether a miss should cost the same as a decline, and how the shorter wait should interact with the acceptance score.
 - **[Fact]** The intent was to favour closer responders, yet the nearest responder got the first ping less often after 4.2 (80% to 61%). **[Guess]** the gap comes from how the wait and the score loop interact, not from a spec miss.
+- **[Guess, model]** A replay of the ping data through these rules (in `model/`) says the reweight protected near responders: with the old weights, the four would have had fewer pings (about 5.0 a week, against 6.0 with the 4.2 weights). Making misses free gives them about 10.5. The model matches the real first ping only about two thirds of the time, so it is a comparison, not a measurement.
 
 ## 3. What was built but not part of the requirements
 
