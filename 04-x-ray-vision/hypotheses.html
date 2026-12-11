@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.2 ranked hypotheses</title>
+<meta name="claude:search" content="A ranked list of six hypotheses for a rise in support tickets after a software release, for a working team to test. Each one has a score bar, before-and-after metrics, a likely root cause, a test with pass and fail conditions, a proposed owner and a due date. Includes a grid showing which data sources back or contradict each one, and a stopping rule. Similar to a research plan or hypothesis backlog.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a decision document for colleagues, finding first, calm and dense
+   IDEA an investigation board's ranked list: each suspect, the evidence for and against, and the test that settles it
+   PICTURE stacked score bars for all six hypotheses, with the stopping-rule line drawn under the top two
+   COLOUR the course pages' own system: fact blue, guess amber, problem red, next-step green on white or near-black
+   TYPE Space Grotesk for headings and figures, Inter for text, matching the other Module 2 and 4 pages
+   LAYOUT finding and key figures on top, score chart full width; then one card per hypothesis; phone stacks everything */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#12151c);--panel:light-dark(#f5f6f8,#1a1e27);--ink:light-dark(#161b26,#e8ebf1);--muted:light-dark(#566074,#9ea7b8);--line:light-dark(#dde1e8,#2c3242);
+  --ev:light-dark(#2f6fd0,#6aa0ec);--ev-bg:light-dark(#e3ecfa,#1b2b45);
+  --harm:light-dark(#c9473d,#ec7b71);--harm-bg:light-dark(#fbe3e1,#3d201e);
+  --cost:light-dark(#2f8a57,#58b882);--cost-bg:light-dark(#e1f1e7,#16301f);
+  --guess:light-dark(#9a6200,#f0c675);--guess-bg:light-dark(#fbefd5,#3a2d12);
+  --gap:light-dark(#5d6678,#b2bacb);--gap-bg:light-dark(#eceef2,#262c39)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+.top{background:var(--panel);border-bottom:1px solid var(--line)}
+h1,h2,h3,.fig-n{font-family:'Space Grotesk',system-ui,sans-serif;letter-spacing:-.02em}
+h1{font-size:clamp(30px,4.4vw,44px);line-height:1.08;margin:0 0 12px;font-weight:700;text-wrap:balance;max-width:22ch}
+h2{font-size:24px;line-height:1.2;margin:0 0 6px;font-weight:700;text-wrap:balance}
+h3{font-size:19px;line-height:1.25;margin:0;font-weight:700}
+p{margin:0 0 12px;max-width:70ch}
+.lede{font-size:17px;max-width:66ch}
+.note{font-size:13.5px;color:var(--muted)}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.c-ev{background:var(--ev-bg);color:var(--ev)}.c-harm{background:var(--harm-bg);color:var(--harm)}.c-cost{background:var(--cost-bg);color:var(--cost)}.c-guess{background:var(--guess-bg);color:var(--guess)}.c-gap{background:var(--gap-bg);color:var(--gap)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:0;margin:22px 0 0;border-top:2px solid var(--ink)}
+.figs div{padding:12px 14px 4px 0;border-right:1px solid var(--line)}
+.figs div:last-child{border-right:0}
+.fig-n{font-size:clamp(24px,3vw,30px);font-weight:700;white-space:nowrap;line-height:1.1}
+.fig-n s{color:var(--muted);text-decoration:none;font-weight:500;font-size:.7em}
+.figs small{display:block;font-size:13.5px;color:var(--muted);margin-top:4px}
+.chart{margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 10px;margin:8px 0 14px}
+.row{display:grid;grid-template-columns:2.2em minmax(0,15em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.rk{font:700 22px 'Space Grotesk',system-ui,sans-serif;color:var(--muted)}
+.row.lead .rk{color:var(--ink)}
+.nm{font-weight:600;font-size:15px;line-height:1.3}
+.bar{display:flex;height:22px;border-radius:4px;overflow:hidden;background:var(--gap-bg)}
+.bar i{display:block;height:100%}
+.bar .e{background:var(--ev)}.bar .h{background:var(--harm)}.bar .k{background:var(--cost)}
+.tot{font:700 20px 'Space Grotesk',system-ui,sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+.stop{display:flex;align-items:center;gap:10px;margin:2px 0;font-size:13.5px;font-weight:600;color:var(--cost)}
+.stop::before,.stop::after{content:"";flex:1;border-top:2px dashed var(--cost)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:13.5px;color:var(--muted)}
+.grid td{white-space:nowrap}
+.cards{display:grid;gap:16px}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:var(--bg)}
+.card.lead{border-color:var(--ink)}
+.ch{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline;margin-bottom:10px}
+.ch .rk{font-size:26px}
+.belief{font-size:17px;font-weight:500;margin:0 0 14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 28px}
+.lab{font-size:13.5px;font-weight:600;color:var(--muted);margin:0 0 6px}
+.m{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin:0 0 10px}
+.m .t{font-size:14px}
+.m .v{font:600 14px Inter,sans-serif;white-space:nowrap;text-align:right}
+.m .dumb{grid-column:1/-1;position:relative;height:14px}
+.dumb .ln{position:absolute;top:6px;height:2px;background:var(--line)}
+.dumb .d{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%)}
+.dumb .b{background:var(--gap)}
+.dumb .a{background:var(--harm)}
+.test{background:var(--panel);border-radius:8px;padding:12px 14px;font-size:14.5px}
+.test p{margin:0 0 6px}
+.yn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}
+.yn div{font-size:14px;padding:8px 10px;border-radius:6px}
+.yes{background:var(--cost-bg)}.no{background:var(--harm-bg)}
+.yn b{display:block;font-size:13px}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+.flow div{background:var(--panel);border-top:3px solid var(--ev);padding:10px 12px;font-size:14px;border-radius:0 0 6px 6px}
+.flow div:last-child{border-top-color:var(--guess)}
+.flow b{display:block;font-family:'Space Grotesk',sans-serif;font-size:15px;margin-bottom:2px}
+ul{margin:0;padding-left:20px}li{margin-bottom:6px;max-width:70ch}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row{grid-template-columns:1.6em minmax(0,1fr) 2.6em;row-gap:6px}.row .nm{grid-column:2/4}.row .bar{grid-column:2/3}.row .rk{grid-row:1/3}.yn{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 5px}.figs div{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <p class="note">Rook Dispatch · version agreed in a role-played review with the working team (Marcus, Wen Li, Ravi, Nadia); real sign-off pending · fictional course scenario</p>
+  <h1>Two linked causes lead: the 60-second wait, and a miss penalty that never wears off</h1>
+  <p class="lede">Six possible causes of the ticket spike since Release 4.2, ranked by evidence, harm and cost to test. #1 and #2 show up in all four sources; #3 is the harm we are trying to stop, so it is tested now. Results from a replay count as supported, not confirmed, and the investigation stays open while #3 is untested and 45 tickets are open.</p>
+  <div class="figs" id="figs"></div>
+  <p class="note" style="margin-top:10px">Before = 29 Jun to 11 Aug 2026; after = 12 Aug to 7 Sep 2026. From the rook-database and the routing code.</p>
+</div></header>
+
+<section class="band"><div class="wrap">
+  <h2>The ranking: evidence counts double</h2>
+  <p class="note">Each hypothesis scores 1 to 3 on evidence (doubled), harm if true, and cost to test (3 = cheapest), for a maximum of 12. <span class="chip c-guess">Guess</span> These scores are judgement calls for the team to challenge.</p>
+  <div class="legend"><span class="chip c-ev">Evidence ×2</span><span class="chip c-harm">Harm</span><span class="chip c-cost">Cheap to test</span></div>
+  <div class="chart" id="chart"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Where each hypothesis shows up</h2>
+  <p class="note">Agreement between sources shows where to look; each hypothesis still needs its own test to pass. #4 and #6 are contradicted by their own ping data.</p>
+  <div class="scroll"><table class="grid" id="grid"></table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Each hypothesis, its likely root cause and its test</h2>
+  <p class="note">On the dot lines, grey = before 4.2 and red = after. Owners are proposed; dates count from the working-team meeting.</p>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band top" style="border-top:1px solid var(--line)"><div class="wrap">
+  <h2>How we get from here to a decision</h2>
+  <p>The meeting sets the test order. Root cause and keep, tune or revert come after the results, because changes to a numbered release go through Helen.</p>
+  <div class="flow">
+    <div><b>Before the meeting</b>Marcus and Wen check whether scores and answer times are stored, and whether a deploy resets scores to 0.5</div>
+    <div><b>Now</b>#3 split of untaken callouts starts; Nadia tells affected handlers</div>
+    <div><b>+5 days</b>#1, #2 and the seasonal check back; Wen answers the 14 Aug question</div>
+    <div><b>+10 to +15 days</b>#4 replay back; travel bug logged; team agrees root cause</div>
+    <div><b>Then</b>Recommendation to Helen: keep, tune or revert</div>
+  </div>
+  <h3 style="margin-top:26px">What the team agreed</h3>
+  <ul style="margin-top:6px">
+    <li><b>Supported is not confirmed.</b> A replay of ping history is a model. It can support #1 or #2; only stored scores or answer times can confirm them.</li>
+    <li><b>The investigation stays open</b> while #3 is untested and the 45 tickets are open.</li>
+    <li><b>No routing release</b>, including restoring the 90s wait, until the replays for #2 and #4 are done. Routing settings ship inside a release, so any release changes one value at a time.</li>
+    <li><b>Handlers hear "under investigation, no cause yet"</b> from Nadia, with no fix date or revert promised.</li>
+    <li><b>Wen answers Marcus’s 14 Aug question</b> (was a miss meant to cost the same as a refusal?) by +5 days. Whether the rule should still hold is a product decision.</li>
+  </ul>
+  <h3 style="margin-top:26px">A root cause underneath all six <span class="chip c-guess">Guess</span></h3>
+  <p style="margin-top:6px">4.2 shipped two routing changes together, with no baseline, no target and no written decision. That is why #1, #2 and #4 cannot be separated in the data now. A rule of one routing change per release, with a baseline recorded first, would prevent a repeat.</p>
+  <h3 style="margin-top:22px">Limits</h3>
+  <ul style="margin-top:6px">
+    <li>Scores for #2 are rebuilt from ping history and assume everyone started at 0.5 on 29 Jun. Live scores are held in memory only and may not have been saved.</li>
+    <li>Interviews cover four handlers and no responders. Two handlers filed 23 of the quiet-phone tickets; the count is 32 or 33 depending on the source, which Nadia is reconciling.</li>
+    <li>This version was agreed in a role-played review built from the same files, not with the real team. Nobody played Priya or Helen.</li>
+    <li>There is no last-year data, and the data runs only from 29 Jun to 7 Sep.</li>
+  </ul>
+</div></section>
+
+<script>
+{
+const figs=[
+  ['7.6 <s>→</s> 27.7','Tickets a week, about 3.6×'],
+  ['4 <s>→</s> 28','Missed pings a week (about)'],
+  ['77% <s>→</s> 64%','Pings taken, network-wide'],
+  ['5.5% <s>→</s> 11.1%','Callouts nobody took']
+];
+document.getElementById('figs').innerHTML=figs.map(f=>`<div><div class="fig-n">${f[0]}</div><small>${f[1]}</small></div>`).join('');
+
+const H=[
+ {n:'The 60s wait records slower answers as misses',ev:3,h:3,c:3,
+  belief:'Some responders answer between 61 and 90 seconds from ping send. Since 4.2 those answers are recorded as misses.',
+  m:[['Ping wait (seconds)',90,60,''],['Missed pings a week (about)',4,28,''],['Pings taken, network-wide',77,64,'%'],['"Gone before I could answer" tickets',0,15,'']],
+  extra:'3 of 4 handlers describe it. Ambrose: a slower answer "used to still win". Still to confirm: the 60s clock starts when the push call returns, and nobody yet knows whether that means server send or phone delivery.',
+  root:'The wait was cut without checking how long responders actually take to answer. The roadmap row says "tune", with no target and no data.',
+  test:'Pull answer times for pings taken before 12 Aug, if answer timestamps are stored. Ask whether anyone looked at answer times before choosing 60s.',
+  yes:'A real share of takes came in between 61 and 90s. Without stored timestamps it can only be supported, not confirmed.',no:'Almost nobody answered after 60s.',
+  who:'Ravi, Nadia',due:'+5 days'},
+ {n:'A miss costs as much as a refusal, and only takes win it back',ev:2,h:3,c:1,
+  belief:'A miss costs the same as a refusal, and scores climb back only through takes, never with time. So the extra misses from #1 may push some responders to the bottom of the order, where fewer pings means fewer chances to recover. Builds on #1.',
+  m:[['"Phone quiet" tickets',0,32,'']],
+  pair:['Share of pings missed after 4.2','The four: 59%','Other 12: 14%',59,14],
+  extra:'Code: a miss or refusal costs −0.12 and a take earns +0.08, so a responder must take over 60% of pings to hold their score. The four lost 66 to 75% of their pings. Caution: 59% against 14% is partly a denominator effect, and misses alone don’t separate the four (7 to 9 each, against 4 to 9 for others). Interviews only partly back it: Kip says Meteor Mite is quiet while The Gale is non-stop, but no handler described the loop. Rebuilt score (a model): starting everyone at 0.5 on 29 Jun, the four reach 0.84 to 1.00 by 12 Aug and 0 by 6 Sep. If the 12 Aug deploy reset scores, they started at 0.5 that day instead.',
+  root:'4.2 made an unchanged rule fire about 9× more often (about 2% to 18% of pings missed). The rule was deliberate in 2019; whether it still holds is a product decision.',
+  test:'Check whether scores are stored, and whether a deploy resets them to 0.5. Compare release-week miss counts per responder, before the four sank, as well as overall rates. Replay the pings with misses costing nothing.',
+  yes:'Stored scores (or, failing that, the replay) show the four sinking after their release-week misses, and keeping their place when misses cost nothing.',no:'The four’s scores did not drop, or their release-week misses were no higher than others’.',
+  who:'Wen Li, Marcus',due:'+5 days'},
+ {n:'Untaken callouts doubled: the harm measure',ev:1,h:3,c:2,
+  belief:'Callouts with no ping taken doubled. We think this is mostly a downstream result of #1 and #2.',
+  m:[['Callouts where no ping was taken',5.5,11.1,'%']],
+  extra:'48 of 879 callouts before, 49 of 440 after. Pings per callout rose from about 1.2 to about 1.5 while callouts dipped (Ravi’s estimate). This is the worst harm on the list: an incident with no responder. Low scores reorder the list but never shorten it, so only no-answers and refusals use it up.',
+  root:'Each area’s list is short: one responder about 5 minutes away and 2 to 4 at 14 minutes, nobody further. More misses use it up faster.',
+  test:'For the 49 untaken callouts, count pings sent, misses against refusals, and whether one of the four was on the list. Split callouts where the list ran out from coverage gaps.',
+  yes:'Most ran out through misses and refusals on a short list.',no:'Most were coverage gaps, where nobody available had the right tags.',
+  who:'Ravi',due:'Now, in parallel'},
+ {n:'Proximity reweight changed the order on its own',ev:1,h:2,c:2,
+  belief:'Does raising proximity from 0.45 to 0.60 change who gets the first ping when the 60s wait and miss penalty are held fixed?',
+  m:[['Proximity weight',0.45,0.60,''],['First ping to the nearest responder',80,61,'%'],['Pings outside the responder’s own area',17,39,'%']],
+  extra:'The data points the other way: after 4.2 the nearest responder got the first ping less often, and pings went further from home. The code shows the weights changed, not what that did.',
+  root:'The weights were picked with no spec or target; the only stated reason is "long requested by responders who cover wide areas". Score drops from misses may outweigh any change from distance.',
+  test:'Re-run the post-4.2 pings with the old weights (0.45 and 0.40), keeping the 60s wait and the miss penalty.',
+  yes:'The first-ping order changes a lot.',no:'The order barely changes. Drop it.',
+  who:'Wen Li, Ravi',due:'+10 days'},
+ {n:'The spike is seasonal',ev:1,h:1,c:2,
+  belief:'The spike is a normal late-summer pattern, not the release (Priya’s view).',
+  m:[['New ticket types (gone + quiet)',0,45,'']],
+  extra:'Callouts fell 9 to 21% after 4.2, which partly fits. But two ticket types went from zero to 45 starting on release day, and a seasonal change would build gradually. There is no last-year data. Ties #6 on score; ranked above it because its check is cheap and settles Priya’s view.',
+  root:'A normal drop in late-summer demand.',
+  test:'Week one: check whether callouts were already falling through July, and whether tickets rose gradually or jumped on 12 Aug. Later: last year’s data, if an archive exists.',
+  yes:'Callouts were already falling in July, and tickets rose gradually.',no:'A sharp jump on 12 Aug with a flat July.',
+  who:'Ravi',due:'+5 days'},
+ {n:'Wrong travel estimates for flight-tagged responders',ev:1,h:1,c:2,
+  belief:'Travel estimates (since 4.1) are wrong for flight-tagged responders. Logged as a separate bug, not a 4.2 cause.',
+  m:[],
+  extra:'Vesper, The Gale and Sgt. Falkirk, the only three with the flight tag, have estimates about 6× too high (26 to 32 minutes over). But The Gale gained the most pings, and travel estimates arrived in 4.1, not 4.2.',
+  root:'The estimate appears to ignore how a responder travels: its description says it is based on the road network.',
+  test:'Compare estimated against actual times by capability tag, and check those three’s share of pings from 29 Jun (when the data starts) to 12 Aug. Check for any ticket about wrong travel times.',
+  yes:'The error tracks the flight tag and hit their pings before 4.2.',no:'It doesn’t. Keep it as a separate bug.',
+  who:'Wen Li, Nadia',due:'+15 days'}
+];
+
+document.getElementById('chart').innerHTML=H.map((x,i)=>{
+  const e=x.ev*2,t=e+x.h+x.c,pc=v=>(v/12*100).toFixed(2)+'%';
+  const row=`<div class="row${i<2?' lead':''}"><div class="rk">${i+1}</div><div class="nm">${x.n}</div><div class="bar" role="img" aria-label="Evidence ${e}, harm ${x.h}, cost ${x.c}, total ${t} of 12"><i class="e" style="width:${pc(e)}"></i><i class="h" style="width:${pc(x.h)}"></i><i class="k" style="width:${pc(x.c)}"></i></div><div class="tot">${t}</div></div>`;
+  return row+(i===1?'<div class="stop">Settle these two first (with #3 running alongside)</div>':'');
+}).join('');
+
+const S={s:['Backs it','c-cost'],x:['Against','c-harm'],p:['Partly','c-guess'],o:['Silent','c-gap']};
+const G=[['s','s','s','s'],['s','s','s','p'],['o','s','o','o'],['p','x','o','o'],['o','p','x','o'],['o','x','o','o']];
+document.getElementById('grid').innerHTML='<thead><tr><th>Hypothesis</th><th>Code</th><th>Ping data</th><th>Tickets</th><th>Interviews</th></tr></thead><tbody>'+
+  G.map((r,i)=>`<tr><td><b>${i+1}</b> ${H[i].n.split(' ').slice(0,4).join(' ')}…</td>${r.map(k=>`<td><span class="chip ${S[k][1]}">${S[k][0]}</span></td>`).join('')}</tr>`).join('')+'</tbody>';
+
+const fmt=(v,u)=>(Number.isInteger(v)?v:v.toFixed(2).replace(/0$/,''))+u;
+const dumb=m=>{
+  const [t,b,a,u]=m; if(b===null) return '';
+  const mx=Math.max(b,a)*1.1||1,pb=b/mx*100,pa=a/mx*100,lo=Math.min(pb,pa),w=Math.abs(pa-pb);
+  return `<div class="t">${t}</div><div class="v">${fmt(b,u)} → ${fmt(a,u)}</div><div class="dumb"><span class="ln" style="left:${lo}%;width:${w}%"></span><span class="d b" style="left:${pb}%"></span><span class="d a" style="left:${pa}%"></span></div>`;
+};
+document.getElementById('cards').innerHTML=H.map((x,i)=>{
+  const t=x.ev*2+x.h+x.c;
+  const ms=x.m.map(dumb).filter(Boolean).map(s=>`<div class="m">${s}</div>`).join('');
+  const pair=x.pair?`<div class="m"><div class="t">${x.pair[0]}</div><div class="v">${x.pair[1]} · ${x.pair[2]}</div><div class="dumb"><span class="ln" style="left:${x.pair[4]}%;width:${x.pair[3]-x.pair[4]}%"></span><span class="d b" style="left:${x.pair[4]}%"></span><span class="d a" style="left:${x.pair[3]}%"></span></div></div>`:'';
+  return `<article class="card${i<2?' lead':''}">
+   <div class="ch"><span class="rk">${i+1}</span><h3>${x.n}</h3><span class="chip c-ev">Score ${t} of 12</span></div>
+   <p class="belief">${x.belief}</p>
+   <div class="two">
+    <div><p class="lab">How it shows up <span class="chip c-ev">Fact</span></p>${pair}${ms}<p style="font-size:14.5px;margin:0">${x.extra}</p></div>
+    <div><p class="lab">Likely root cause <span class="chip c-guess">Guess</span></p><p style="font-size:14.5px">${x.root}</p>
+     <div class="test"><p><b>Test:</b> ${x.test}</p><p class="note" style="margin:0">Owner (proposed): <b>${x.who}</b> · Due: <b>${x.due}</b></p>
+      <div class="yn"><div class="yes"><b>Confirmed if</b>${x.yes}</div><div class="no"><b>Ruled out if</b>${x.no}</div></div></div></div>
+   </div></article>`;
+}).join('');
+}
+</script>
+</body>
+</html>
