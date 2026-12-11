@@ -16,9 +16,47 @@ It then saves your work to GitHub.
 
 ### 1.
 
+Reacclimate me to the .md and other files saved in repo from Modules 1-4.
+
 ### 2.
 
+I want to revisit the codebase tour
+
 ### 3.
+
+now that we have a code base tour, I want to piece togeher a set of stacked ranked hypothesis that we can bring to the team. Interview me until you are 95% complete
+
+### 4.
+
+Can you write this as what we believe and how it is represented
+
+### 5.
+
+Hypothesize a root cause for each and a test
+
+### 6.
+
+turn the hypothesis into a shareable, visual, metrics driven document
+
+### 7.
+
+after the artifact is created, play the role of the stakeholder using different models (opus, sonnet) and i want the stakeholders to debate until they are aligned on my proposed stack ranking and understanding of each hypothesis statement. Come back to me once they are aligned
+
+### 8.
+
+can we model it
+
+### 9.
+
+Refresh my memory you were looking through this folder 00-rook/code/dispatch-routing/, correct?
+
+### 10.
+
+I need to respond to this question and test a theory
+
+### 11.
+
+Assess if any artifacts need to be updated and recommend changes based on the testing, interview me before changing
 
 ---
 
