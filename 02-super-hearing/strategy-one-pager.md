@@ -18,7 +18,18 @@ Missed pings rose from about 4 to about 30 a week and the share of pings taken f
 
 ## 3. What we want to do about it: hypotheses, stack ranked
 
-Ranked by evidence: (1) the shorter 60-second wait turns slower answers into misses, and misses rose for all 16 responders (missed pings now run exactly 60 seconds, 90 before); (2) a miss counts against a responder's place in the queue just like a decline, with nothing to rebuild it, so the same responders keep sliding and get fewer pings (a score rebuilt from the ping history takes all four from 0.84 to 1.00 down to zero, and no one else below 0.28, though it is rebuilt, not live); (3) the proximity reweighting, least supported because pings now go further from home, not nearer. Recommended action: don't revert everything, and confirm 1 and 2 first. If confirmed, test restoring the 90-second wait on its own and let responders' scores recover over time.
+Six bets from the Module 4 review, each scored out of 12 on evidence (counted twice), harm and cost to test; the scores are judgement calls, and a replay can make a bet "supported", not "confirmed".
+
+| # | Bet | Score | Evidence | Confirm by |
+| --- | --- | --- | --- | --- |
+| 1 | The 60-second wait turns slower answers into misses | 12 | Misses rose for all 16 responders; missed pings now run exactly 60 seconds (90 before) | Wed 16 Sep: Ravi, answers between 61 and 90 seconds before 4.2 |
+| 2 | A miss costs as much as a refusal, with no way back, so the same responders slide | 8 | A rebuilt score takes all four to zero, no one else below 0.28; replayed with misses free, the four keep about 10.5 pings a week against 6.0 | Fri 11 Sep: Wen Li, live scores and whether this was intended |
+| 3 | Untaken callouts doubled: the harm to measure | 7 | 48 of 879 (5.5%) to 49 of 440 (11.1%); the replay ties this to the wait, not the penalty | Wed 16 Sep: split the 49 untaken callouts |
+| 4 | The proximity reweighting is the cause | 6 | Against it: pings go further from home, and the old weights would have given the four fewer pings (5.0 a week) | Fri 11 Sep: Wen Li, score split by part |
+| 5 | The spike is seasonal | 5 | Callouts dipped 9 to 21%, but two ticket types went from zero to 45 on release day; no last-year data | Cheap check of Priya's view |
+| 6 | Wrong travel estimates for flight-tagged responders | 5 | About 6 times too high for Vesper, The Gale, Sgt. Falkirk, but The Gale gained most and this dates from 4.1 | Log as a separate bug |
+
+Recommended action: don't revert everything, and ship no routing release until the Bet 2 and Bet 4 replays are done. Then change one value at a time, starting with restoring the 90-second wait, the only change in the replay that also cuts untaken callouts, and let responders' scores recover over time.
 
 ## 4. Gaps in our understanding
 
@@ -26,4 +37,4 @@ We have no live queue scores, response times or answer delays, so we can't show 
 
 ## 5. Next steps
 
-By Fri 11 Sep: Wen Li confirms each responder's queue score before and after 12 August and whether a miss costing the same as a decline was intended, and Helen and Marcus agree a stopping rule. By Wed 16 Sep: Ravi provides how long responders take to answer (how many answer between 61 and 90 seconds) and Nadia provides her ticket breakdown. By Wed 23 Sep (day 30): decide keep, tune or revert, with any change shipped separately from the ranking weights.
+By Fri 11 Sep: Wen Li confirms each responder's queue score before and after 12 August and whether a miss costing the same as a decline was intended, and Helen and Marcus agree a stopping rule. By Wed 16 Sep: Ravi provides how long responders take to answer (how many answer between 61 and 90 seconds) and splits the 49 untaken callouts, and Nadia provides her ticket breakdown. By Wed 23 Sep (day 30): decide keep, tune or revert, with any change shipped separately from the ranking weights.

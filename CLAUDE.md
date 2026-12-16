@@ -87,7 +87,7 @@ Labels: **[Fact]** = stated in a wiki page, database row or the handoff doc. **[
 - Roadmap items against a numbered release are locked; changes go through Helen. Where sources disagree or are silent, say so.
 
 ### Database findings (detail in `02-super-hearing/ticket-synthesis.html`)
-- [Fact] Tickets: 48 before 12 Aug (about 7.6 a week), 107 after (about 27.7 a week, about 3.6x). "Gone before I could answer" (15) and "phone quiet" (32) had 0 tickets before 12 Aug; all 45 are open.
+- [Fact] Tickets: 48 before 12 Aug (about 7.6 a week), 107 after (about 27.7 a week, about 3.6x). "Gone before I could answer" (15) and "phone quiet" (32) had 0 tickets before 12 Aug; 45 tickets in all (2 fit both), all open.
 - [Fact] Pings: missed went from about 4 a week to about 30; taken fell from 77% to 64%, for all 16 responders. Total pings a week barely moved (about 173 to 165).
 - [Fact] Farlight, The Undertow, Vesper and Meteor Mite lost 66% to 75% of their weekly pings, with 4 or 5 misses each in the release week, then fell every week. Ten responders gained 15% to 43% (The Gale most). Ashgrove and Halfmoon fell about 20%.
 - [Fact] Meteor Mite and The Gale share Eastgate and the same travel estimate, with opposite outcomes. Three responders (Vesper, Gale, Falkirk) have travel estimates 26 to 32 minutes over actual; unexplained.
@@ -110,6 +110,7 @@ Labels: **[Fact]** = stated in a wiki page, database row or the handoff doc. **[
 - Nobody has told me what Helen or Marcus expect in my first quarter; the goals above are my draft. Next step: ask Helen and adjust.
 - "Challenge" means challenge by default; I haven't said when to stop challenging, so ask if unsure.
 - [Fact] Module 3, jurisdiction (my stand-in: a callout in the responder's home area; the data doesn't define it): out-of-area pings were never taken before 4.2 (0 of 186) and 36% are taken after, and their share of all pings rose from 17% to 39%. In their own area the four still missed 53% of pings about 4 minutes away, so distance and jurisdiction don't explain their misses.
+- The responder I picked: Meteor Mite
 - [Fact] Callouts where no ping was taken doubled, from 5.5% (48 of 879) to 11.1% (49 of 440). Not yet looked into.
 - [Guess] Replaying every responder's pings through the scoring code (start 0.5, +0.08 taken, -0.12 turned down or missed) takes all four to 0 by 6 Sep and no one else below 0.28. A responder needs to take over 60% of pings to hold their score. This is rebuilt, not live.
 - [Fact] Vesper, The Gale and Sgt. Falkirk, the only three with the flight tag, have travel estimates about 6x too high. This doesn't match who lost pings. [Guess] the estimate ignores how they travel. All four who lost pings share hazmat-tolerant, but four others hold it too.

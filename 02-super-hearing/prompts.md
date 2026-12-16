@@ -217,6 +217,6 @@ Add this to the one pager
 
 **Lab A, the interviews:** Based on the interviews, the trouble with 4.2 is callouts moving on before the responder can answer (3 of 4 handlers) and some responders' phones going quiet (2 of 4).
 
-**Lab B, the tickets:** Based on the tickets, here is what we found: two complaints that did not exist before 12 August, callouts gone before responders can answer (15 tickets) and phones going quiet (32 tickets), with ticket volume about 3.6 times higher and the quiet-phone tickets concentrated on four responders.
+**Lab B, the tickets:** Based on the tickets, here is what we found: two complaints that did not exist before 12 August, callouts gone before responders can answer (15 tickets) and phones going quiet (32 tickets), with ticket volume about 3.6 times higher and the quiet-phone tickets coming from four handlers and naming only two of the four responders who lost pings (Farlight, The Undertow).
 
-**Lab C, both piles:** The trouble with 4.2 is two different problems with different shapes: lost callouts that many handlers report, and quiet phones that the interviews could only hint at and the tickets showed were concentrated in four responders, with the cause still to be found.
+**Lab C, both piles:** The trouble with 4.2 is two different problems with different shapes: lost callouts that many handlers report, and quiet phones that the interviews could only hint at and the tickets and pings together showed were concentrated in four responders, with the cause still to be found.
