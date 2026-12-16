@@ -16,6 +16,10 @@ The working method from Modules 1 to 5, as a repeatable flow. Five stages, each 
 - **Privacy.** Never assume or work out a real identity behind a cover name, role or handle. Keep customer-facing material free of other people's names and habits.
 - **Role-play is not research.** Any review by simulated stakeholders or users is labelled "role-play, not real people" wherever it's reported.
 
+## Templates
+
+Every artifact has a skeleton in `templates.md` (in this skill's folder): headings in order, table shapes, target length, which sections are required (checked at the gate) and which are optional. **Read the matching template before writing each artifact, and follow its shape.** If you drop an optional section, note why in `progress.md`. A required section missing from the template's shape is a ⚠ at the gate.
+
 ## Where things live
 
 One folder per idea, named by the PM (for example `ideas/<short-name>/`), inside the project folder. If the PM starts from an artifact that already lives elsewhere, ask whether to put `progress.md` beside it or in a new idea folder:
@@ -35,17 +39,7 @@ One folder per idea, named by the PM (for example `ideas/<short-name>/`), inside
 2. If the PM brings an existing artifact (for example a brief), offer to start at that stage's gate. Note in `progress.md` which earlier stages were skipped; their gate checks then show "not run" rather than pass. "Not run" never blocks a later gate, but list it so the PM knows what wasn't checked.
 3. Otherwise start at Stage 1.
 
-`progress.md` format:
-
-```
-# <idea> · progress
-| Stage | Status | Gate | Date | Notes / overrides |
-| 1 Context | done | passed | 2026-09-08 | |
-| 2 Data | in progress | | | |
-...
-## Open questions
-- ...
-```
+`progress.md` follows its template in `templates.md`.
 
 ## Stage 1 · Context interview
 
@@ -59,7 +53,7 @@ Interview the PM in rounds of up to 4 multiple-choice questions (always allow th
 - constraints (policy, commitments, dates) and what's out of scope
 - a stopping rule: what evidence would settle it, and when to stop looking
 
-Then play back what you heard in a short table and ask for an OK. Write `context.md`.
+Then play back what you heard in a short table and ask for an OK. Write `context.md` from its template.
 
 **Gate 1**
 
@@ -74,7 +68,7 @@ Then play back what you heard in a short table and ask for an OK. Write `context
 
 ## Stage 2 · Data and synthesis
 
-Read the named sources. Build `synthesis.md`: what each source says, with counts, before/after comparisons on the same basis (per week, share of total), and a "what this doesn't show" line per source. Keep the symptom (what people report) apart from the cause (why it happens).
+Read the named sources. Build `synthesis.md` from its template: what each source says, with counts, before/after comparisons on the same basis (per week, share of total), and a "what this doesn't show" line per source. Keep the symptom (what people report) apart from the cause (why it happens).
 
 **Gate 2**: run review-checklist checks 1 to 5 (fact/claim/guess, who said it, numbers hold up, sources disagree or silent, symptom vs cause) on `synthesis.md`, plus:
 
@@ -85,7 +79,7 @@ Read the named sources. Build `synthesis.md`: what each source says, with counts
 
 ## Stage 3 · Hypotheses and tests
 
-Write `hypotheses.md`: a ranked list. For each:
+Write `hypotheses.md` from its template: a ranked list. For each:
 
 | Field | What it holds |
 | --- | --- |
@@ -114,7 +108,7 @@ Build `hypotheses.html` as a visual, shareable page of the same content (publish
 
 ## Stage 4 · Decision brief
 
-Write `brief.md` for the decision-maker. It must have:
+Write `brief.md` for the decision-maker from its template. It must have:
 
 - **In one minute:** what happened, the recommendation, the decision needed
 - the point of view, with labels on every claim
@@ -130,7 +124,7 @@ Write `brief.md` for the decision-maker. It must have:
 
 ## Stage 5 · Prototype (optional)
 
-Build `prototype.html`: a single page someone can click through, showing the idea from the point of view of the person it happens to, with a before/after (today vs proposed) toggle where it helps. Rules learned in Module 5:
+Build `prototype.html` following the layout in its template: a single page someone can click through, showing the idea from the point of view of the person it happens to, with a before/after (today vs proposed) toggle where it helps. Rules learned in Module 5:
 
 - Buttons that trigger events beat a fixed story; avoid dates unless they matter.
 - Mark what's new in the proposed version.
