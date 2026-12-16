@@ -87,7 +87,7 @@ Labels: **[Fact]** = stated in a wiki page, database row or the handoff doc. **[
 - Roadmap items against a numbered release are locked; changes go through Helen. Where sources disagree or are silent, say so.
 
 ### Database findings (detail in `02-super-hearing/ticket-synthesis.html`)
-- [Fact] Tickets: 48 before 12 Aug (about 7.6 a week), 107 after (about 27.7 a week, about 3.6x). "Gone before I could answer" (15) and "phone quiet" (32) had 0 tickets before 12 Aug; all 45 are open.
+- [Fact] Tickets: 48 before 12 Aug (about 7.6 a week), 107 after (about 27.7 a week, about 3.6x). "Gone before I could answer" (15) and "phone quiet" (32) had 0 tickets before 12 Aug; 45 tickets in all (2 fit both), all open.
 - [Fact] Pings: missed went from about 4 a week to about 30; taken fell from 77% to 64%, for all 16 responders. Total pings a week barely moved (about 173 to 165).
 - [Fact] Farlight, The Undertow, Vesper and Meteor Mite lost 66% to 75% of their weekly pings, with 4 or 5 misses each in the release week, then fell every week. Ten responders gained 15% to 43% (The Gale most). Ashgrove and Halfmoon fell about 20%.
 - [Fact] Meteor Mite and The Gale share Eastgate and the same travel estimate, with opposite outcomes. Three responders (Vesper, Gale, Falkirk) have travel estimates 26 to 32 minutes over actual; unexplained.
