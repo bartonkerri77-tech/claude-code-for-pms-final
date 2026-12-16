@@ -139,6 +139,12 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--fact);outline-
 .share th:first-child,.share td:first-child{text-align:left}
 .share th{font-size:13.5px;color:var(--muted);font-weight:600}
 .share tr.me td{font-weight:600}
+.supply{margin-top:20px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;border-left:4px solid var(--guess)}
+.supply .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:10px}
+.supply .tile{background:var(--panel);border-radius:10px;padding:10px 12px;font-size:14px}
+.supply .tile .big{font:700 22px/1.15 'Space Grotesk',sans-serif;margin:2px 0}
+.supply .open{font-size:14px;margin:10px 0 0;padding:10px 12px;border:1px dashed var(--line);border-radius:8px}
+@media(max-width:820px){.supply .grid{grid-template-columns:minmax(0,1fr)}}
 .up{color:var(--prop)}.down{color:var(--today)}
 .strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .sh{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
@@ -224,6 +230,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--fact);outline-
   </div>
 
   <div class="share" id="share"></div>
+  <div class="supply" id="supply"></div>
 
   <p class="lbl" style="margin-top:22px">What each stakeholder sees so far</p>
   <div class="strip" id="strip"></div>
@@ -237,7 +244,8 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--fact);outline-
     <li><span class="chip c-guess">Assumption</span> Every responder in the area, not just the persona, answers with their own real after-4.2 mix. How misses are played (late, no answer, or never arrived) is your choice in the controls, because we don't know how late real misses were.</li>
     <li><span class="chip c-guess">Sample</span> Proposed values (90s, −0.03 per miss, 0 for an undelivered ping, +0.06 per quiet week, the flag rule) are for discussion, not decided.</li>
     <li>Ranking score = 0.60 × nearness (1 − minutes ÷ 45) + 0.25 × record (the 4.2 weights). Capability tags (0.15) aren't shown and are treated as equal. The top responder who isn't already out on a job gets the first ping; if they don't take it, it passes down the order.</li>
-    <li>Not covered: the travel-estimate problem for flight-tagged responders, why some responders lost a fifth of their pings, and Supply issues, which are tracked separately with the Supply owner.</li>
+    <li><span class="chip c-fact">Fact</span> Supply view: the Supply one-pager says maintenance scheduling reads the Responder Availability Record, which Dispatch writes and Supply can't change, and books maintenance into periods where callout load is lowest. <span class="chip c-guess">Assumption</span> that the record's "load" moves with pings. The wiki doesn't say whether it counts pings, takes or stated availability, and there is no Supply data in the database.</li>
+    <li>Not covered: the travel-estimate problem for flight-tagged responders, why some responders lost a fifth of their pings, and Supply requisition issues, which are tracked separately with the Supply owner.</li>
   </ul>
 </div></section>
 <div class="toast" id="toast" role="status"></div>
@@ -431,6 +439,23 @@ function shareHtml(){
    <tr><td>Callouts nobody took</td><td>${A.st.untaken}</td><td>${B.st.untaken}</td><td class="${B.st.untaken<A.st.untaken?'up':''}">${B.st.untaken-A.st.untaken}</td><td></td></tr></table></div>`;
 }
 
+function supplyHtml(){
+  const wk=(a,days)=>a.reduce((x,y)=>x+y,0)/days*7,b=wk(P.bo,44),a=wk(AO[P.n],26),drop=Math.round((1-a/b)*100);
+  const run=r=>{const S=sim(r,ev),c=S.st.calls,n=c.length;return {n,per10:n?S.me.pings/n*10:0,quiet:n>=16&&S.st.base>0&&S.st.cur<=S.st.base/2}};
+  const T=run(R.today),Pp=run(R.prop),cur=v==='today'?T:Pp,h=H();
+  const real=drop>=40?`<b>Looks like a quiet stretch.</b> Load fell ${drop}%, so this is the kind of window Supply books maintenance into.`:(drop>0?`Load fell ${drop}%: a smaller dip, less likely to read as a quiet window.`:`Load rose ${-drop}%: Supply would keep maintenance away from this period.`);
+  const sim1=cur.n<16?`Send at least 16 callouts to see how the record reads (${cur.n} so far).`:(cur.quiet?`<b>Reads as a quiet window</b>: ${P.n}'s share of callouts halved. Maintenance would likely be booked now.`:`<b>Normal load</b>: maintenance would wait for a quieter window.`);
+  const both=T.n?`Pings per 10 callouts in this run: <b>${T.per10.toFixed(1)}</b> today · <b>${Pp.per10.toFixed(1)}</b> proposed.`:'Send some callouts to compare.';
+  return `<h3>Supply · quartermaster's maintenance planner <span class="chip c-guess">Sample view</span></h3>
+   <p class="note" style="margin:6px 0 0">Supply reads Dispatch's availability record and books ${aud==='cust'?'kit':h+"'s kit"} maintenance for ${P.n} into the periods where callout load is lowest. Supply can't change the record, so routing changes reach it with no warning. ${F}</p>
+   <div class="grid">
+    <div class="tile"><div class="note">Real callout load, pings a week ${F}</div><div class="big">${b.toFixed(1)} → ${a.toFixed(1)}</div>${real}</div>
+    <div class="tile"><div class="note">How the record reads in this run (${v==='today'?'today':'proposed'})</div><div class="big">${cur.n<16?'—':cur.quiet?'Quiet':'Normal'}</div>${sim1}</div>
+    <div class="tile"><div class="note">If routing changes</div><div class="big">${T.n&&Pp.per10>T.per10?'Load returns':'Little change'}</div>${both}${T.n&&Pp.per10>T.per10?' Maintenance booked into the "quiet" weeks could land just as callouts come back.':''}</div>
+   </div>
+   <div class="open"><span class="chip c-guess">Open question</span> Does the record count pings, takes, or the responder's stated availability? This view assumes pings. If it counts stated availability, 4.2 changed nothing for Supply. Ask the Supply owner before any routing release, and tell them which responders' load will jump back.</div>`;
+}
+
 function stripHtml(S,rules){
   const st=S.st,t=v==='today',pinged=st.taken+st.declined+st.missed+(t?0:st.lost),rate=pinged?Math.round(st.missed/pinged*100):0,h=H();
   const tix=st.gone+(t?st.lost:0);
@@ -448,7 +473,7 @@ function personaHtml(){
   const scope=[];
   if(P.mild)scope.push('Why this responder lost about a fifth of their pings is unexplained; this proposal may not change it.');
   if(P.flight)scope.push('The travel estimate for flight-tagged responders is far too high. This proposal doesn\'t fix that.');
-  scope.push('Supply issues are tracked separately with the Supply owner.');
+  scope.push('Supply requisition issues (such as slow approvals) are tracked separately; the Supply view below covers only maintenance scheduling.');
   $('pcard').innerHTML=`<div><h3>${P.n} <span class="note" style="font-weight:400">with ${h}</span></h3>${cu?'':`<p class="kv">${P.note} ${F}</p>`}<p class="kv note">${P.c}</p></div>
    <div><p class="kv note">Pings a week, before → after 12 Aug</p><p class="big">${wk(P.bo,44)} → ${wk(AO[P.n],26)}</p><p class="kv note">After 4.2: ${t} taken · ${d} turned down · ${m} missed (${Math.round(m/tot*100)}%)</p></div>
    <div><p class="kv note">Handler</p><p class="kv"><b>${h}</b></p>${cu?'':`<p class="kv">${FILE[P.f](h)}</p>`}<p class="kv note">Others in ${P.a}: ${P.near.map(x=>x[0]+' ('+x[1]+' min)').join(', ')}</p></div>
@@ -477,6 +502,7 @@ function render(){
   $('rank').innerHTML=rankHtml(S);
   $('why').innerHTML=whyHtml(S,rules);
   $('share').innerHTML=shareHtml();
+  $('supply').innerHTML=supplyHtml();
   $('strip').innerHTML=stripHtml(S,rules);
   $('news').style.display=v==='prop'?'block':'none';
   if(pending) countdown(rules.wait);
