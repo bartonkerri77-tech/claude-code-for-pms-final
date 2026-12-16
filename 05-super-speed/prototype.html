@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meteor Mite prototype</title>
+<meta name="claude:search" content="An interactive prototype where you trigger callouts and choose what one responder does (take, turn down, answer late, miss, ping never arrives) and watch their phone, their handler's console and the area ranking react. Toggle between today's rules and proposed rules to replay the same events under each. Similar to a product simulator or before-and-after sandbox.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#12151c);--panel:light-dark(#f4f5f8,#1a1e27);--ink:light-dark(#161b26,#e8ebf1);--muted:light-dark(#566074,#9ea7b8);--line:light-dark(#dde1e8,#2c3242);
+  --today:light-dark(#c9473d,#ec7b71);--today-bg:light-dark(#fbe3e1,#3d201e);
+  --prop:light-dark(#2f8a57,#58b882);--prop-bg:light-dark(#e1f1e7,#16301f);
+  --fact:light-dark(#2f6fd0,#6aa0ec);--fact-bg:light-dark(#e3ecfa,#1b2b45);
+  --guess:light-dark(#9a6200,#f0c675);--guess-bg:light-dark(#fbefd5,#3a2d12);
+  --phone:#0f1218;--screen:#171b23;--sink:#232936;--stxt:#e9ecf2;--smut:#98a1b3;--v:var(--today)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,32px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(28px,3.6vw,40px);line-height:1.08;text-wrap:balance}
+h2{font-size:21px;line-height:1.2}
+h3{font-size:17px}
+p{margin:0 0 10px;max-width:72ch}
+.note{font-size:13.5px;color:var(--muted)}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:16px}
+.top p{margin:6px 0 0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--panel)}
+.seg button{font:600 15px Inter,sans-serif;border:0;background:none;color:var(--muted);padding:0 18px;min-height:40px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true][data-v=today]{background:var(--today);color:#fff}
+.seg button[aria-pressed=true][data-v=prop]{background:var(--prop);color:#fff}
+.ctl{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel);margin-bottom:20px;display:grid;gap:10px}
+.grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grp .gl{font-size:13.5px;font-weight:600;color:var(--muted);width:9.5em}
+.ctl button{font:600 14.5px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.ctl button.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctl button:disabled{opacity:.38;cursor:default}
+.ctl .hint{font-size:13.5px;color:var(--muted)}
+button:focus-visible{outline:3px solid var(--fact);outline-offset:2px}
+.stage{display:grid;grid-template-columns:300px minmax(0,1.1fr) minmax(0,.9fr);gap:20px;align-items:start}
+.lbl{font-size:13.5px;font-weight:600;color:var(--muted);margin:0 0 8px}
+.col{display:flex;flex-direction:column;gap:16px}
+.phone{width:300px;max-width:100%;margin:0 auto;background:var(--phone);border-radius:42px;padding:12px;box-shadow:0 1px 0 #2b3140 inset,0 18px 40px -24px rgba(0,0,0,.6)}
+.scr{background:var(--screen);color:var(--stxt);border-radius:32px;height:580px;overflow:hidden;display:flex;flex-direction:column;font-size:14px}
+.sbar{display:flex;justify-content:space-between;padding:12px 22px 6px;font-size:13px;font-weight:600}
+.island{width:90px;height:24px;background:#000;border-radius:14px;margin:-2px auto 6px}
+.app{flex:1;padding:6px 14px 10px;display:flex;flex-direction:column;gap:10px}
+.apph{display:flex;justify-content:space-between;align-items:center}
+.apph b{font-family:'Space Grotesk',sans-serif;font-size:19px}
+.pill{font-size:13px;padding:2px 9px;border-radius:999px;background:#16301f;color:#8fd3a7}
+.card{background:var(--sink);border-radius:16px;padding:13px}
+.card.alert{background:#2a1a19;border:1px solid #5a2b27}
+.card.good{background:#14271c;border:1px solid #2c5a3c}
+.card.warn{background:#2c2413;border:1px solid #5c4a1f}
+.card .k{font-size:13px;color:var(--smut);margin-bottom:3px}
+.card .t{font-size:15.5px;font-weight:600;line-height:1.3}
+.ring{display:grid;place-items:center}
+.ring text{font:700 26px 'Space Grotesk',sans-serif;fill:var(--stxt)}
+.pbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+.pbtns button{font:600 15px Inter,sans-serif;min-height:48px;border-radius:14px;border:0;cursor:pointer}
+.take{background:#2f8a57;color:#fff}.no{background:#2b3140;color:var(--stxt)}
+.meter{height:8px;border-radius:4px;background:#2b3140;overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;background:#58b882}
+.empty{flex:1;display:grid;place-items:center;text-align:center;color:var(--smut);padding:20px}
+.empty b{display:block;color:var(--stxt);font-size:16px;margin-bottom:4px}
+.small{font-size:13px;color:var(--smut);margin:6px 0 0}
+.tally{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+.tally div{background:var(--sink);border-radius:10px;padding:8px 4px;font-size:13px;color:var(--smut)}
+.tally b{display:block;font:700 20px 'Space Grotesk',sans-serif;color:var(--stxt)}
+.tabbar{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:13px;color:var(--smut);border-top:1px solid #2b3140;padding:8px 0 14px}
+.tabbar span:first-child{color:var(--stxt)}
+.con{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.conh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line);font-size:14px}
+.conh b{font-family:'Space Grotesk',sans-serif;font-size:15px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:14.5px}
+.row .s{font-size:13.5px;color:var(--muted);grid-column:1/-1}
+.row .v{font-weight:600;white-space:nowrap;text-align:right}
+.flag{margin:12px 14px 0;padding:12px 14px;border-radius:8px;background:var(--guess-bg);border-left:4px solid var(--guess);font-size:14.5px}
+.flag .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.flag button{font:600 14px Inter,sans-serif;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.log{list-style:none;margin:0;padding:8px 14px 12px;font-size:13.5px;color:var(--muted);max-height:150px;overflow:auto}
+.log li{padding:3px 0;border-bottom:1px dashed var(--line)}
+.log li:first-child{color:var(--ink);font-weight:500}
+.rank{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg)}
+.rank .hd{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:6px}
+.rk{display:grid;grid-template-columns:1.6em minmax(0,8em) minmax(0,1fr) 3.4em;gap:8px;align-items:center;padding:6px 0;font-size:14px;border-top:1px solid var(--line)}
+.rk.first{border-top:0}
+.rk.me{font-weight:600}
+.rk .n{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px}
+.rk .nm small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.trk{height:14px;background:var(--panel);border-radius:3px;position:relative;overflow:hidden}
+.trk i{position:absolute;inset:0 auto 0 0;border-radius:3px;transition:width .3s}
+.trk i.p{background:color-mix(in srgb,var(--muted) 45%,transparent)}
+.trk i.a{background:var(--fact)}
+.rk.me .trk i.a{background:var(--v)}
+.rk .sc{text-align:right;font-variant-numeric:tabular-nums}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted);margin-top:6px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.why{border-radius:10px;padding:16px 18px;border-top:4px solid var(--v);background:var(--panel)}
+.why h3{margin:8px 0}
+.why ul{margin:6px 0 0;padding-left:18px}.why li{margin-bottom:6px;font-size:14.5px}
+.rules{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+.rules td{padding:6px 0;border-top:1px solid var(--line)}
+.rules td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+.new{display:inline-block;font:700 12px Inter,sans-serif;letter-spacing:.02em;padding:1px 7px;border-radius:999px;background:#58b882;color:#0d2416;margin-left:6px;vertical-align:1px}
+.isnew{outline:2px solid #58b882;outline-offset:2px}
+.news{display:none;border:2px solid var(--prop);border-radius:12px;padding:12px 16px;margin-bottom:20px;background:var(--prop-bg)}
+.news h3{color:var(--prop);margin-bottom:6px}
+.news ol{margin:0;padding-left:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;font-size:14.5px}
+@media(max-width:680px){.news ol{grid-template-columns:minmax(0,1fr)}}
+.who{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}
+.who button{flex:none;text-align:left;font:600 14px/1.25 Inter,sans-serif;min-height:52px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.who button small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.who button[aria-pressed=true]{border:2px solid var(--ink);background:var(--panel)}
+.who button .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.pcard{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:16px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:16px}
+.pcard h3{margin-bottom:4px}
+.pcard .kv{font-size:14px;margin:2px 0}
+.pcard .kv b{font-weight:600}
+.pcard .big{font:700 24px/1.1 'Space Grotesk',sans-serif}
+@media(max-width:820px){.pcard{grid-template-columns:minmax(0,1fr)}}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.c-fact{background:var(--fact-bg);color:var(--fact)}.c-guess{background:var(--guess-bg);color:var(--guess)}.c-t{background:var(--today-bg);color:var(--today)}.c-p{background:var(--prop-bg);color:var(--prop)}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sh{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.sh .who{font-size:13.5px;color:var(--muted);font-weight:600}
+.sh .big{font:700 28px/1.1 'Space Grotesk',sans-serif;margin:4px 0;color:var(--v)}
+.sh p{font-size:14px;margin:0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100% - 32px)}
+.toast.show{opacity:1}
+.foot{background:var(--panel);border-top:1px solid var(--line)}
+@media(max-width:1060px){.stage{grid-template-columns:300px minmax(0,1fr)}.why{grid-column:1/-1}}
+@media(max-width:680px){.stage{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:minmax(0,1fr)}.grp .gl{width:100%}}
+@media(prefers-reduced-motion:reduce){.toast,.trk i{transition:none}}
+</style>
+</head>
+<body>
+<main class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>A responder's phone: try it under today's rules and ours</h1>
+      <p class="note">Send callouts, choose what the responder does, and watch their phone, their handler's console and the area's order react. Pick any of 11 responder and handler personas. Switching rules replays the same events. Screens are sample designs. Rook is a fictional course scenario.</p>
+    </div>
+    <div class="seg" role="group" aria-label="Rules">
+      <button type="button" data-v="today" aria-pressed="true">Today (4.2)</button>
+      <button type="button" data-v="prop" aria-pressed="false">Proposed</button>
+    </div>
+  </div>
+
+  <p class="lbl">Who to simulate <span class="note" style="font-weight:400">(<span class="dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--today)"></span> lost most pings after 4.2 · <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--muted)"></span> roughly steady or gained)</span></p>
+  <div class="who" id="who" role="group" aria-label="Persona"></div>
+  <div class="pcard" id="pcard"></div>
+
+  <div class="ctl">
+    <div class="grp"><span class="gl">1. Start a callout</span><button type="button" class="main" id="call">New callout</button><span class="hint" id="hint"></span></div>
+    <div class="grp"><span class="gl" id="gl2">2. Responder…</span>
+      <button type="button" data-o="take">Takes it</button>
+      <button type="button" data-o="decline">Turns it down</button>
+      <button type="button" data-o="slow">Answers at 75s</button>
+      <button type="button" data-o="none">Never answers</button>
+      <button type="button" data-o="lost">Ping never arrives</button>
+    </div>
+    <div class="grp"><span class="gl">Shortcuts</span>
+      <button type="button" id="week">A quiet week passes</button>
+      <button type="button" id="replay">Play their real mix</button>
+      <button type="button" id="undo">Undo</button>
+      <button type="button" id="reset">Reset</button>
+    </div>
+  </div>
+
+  <div class="news" id="news"><h3>What's new in Proposed</h3><ol>
+    <li><b>90 seconds to answer</b>, up from 60. An answer at 75s now counts as a take.</li>
+    <li><b>A miss costs much less than a "no"</b> (−0.03 vs −0.12).</li>
+    <li><b>A ping that never arrives costs nothing</b>, and the responder is told.</li>
+    <li><b>Scores recover</b> after a quiet week (+0.06).</li>
+    <li><b>Responders see why</b>: the phone explains misses and their recent record.</li>
+    <li><b>The handler gets a flag</b> after 2 misses in the last 5 pings.</li>
+  </ol><p class="note" style="margin:8px 0 0">Look for the green <span class="new">NEW</span> markers below.</p></div>
+
+  <div class="stage">
+    <div><p class="lbl" id="lphone"></p><div class="phone"><div class="scr"><div class="sbar"><span>14:02</span><span>5G ▮▮▮</span></div><div class="island"></div><div class="app" id="phone"></div><div class="tabbar"><span>Callouts</span><span>History</span><span>Profile</span></div></div></div></div>
+    <div class="col">
+      <div><p class="lbl" id="lcon"></p><div class="con" id="con"></div></div>
+      <div class="rank" id="rank"></div>
+    </div>
+    <div class="why" id="why"></div>
+  </div>
+  <p class="lbl" style="margin-top:22px">What each stakeholder sees so far</p>
+  <div class="strip" id="strip"></div>
+</div></main>
+
+<section class="band foot"><div class="wrap">
+  <h2>How to read it</h2>
+  <ul class="note" style="margin:8px 0 0;padding-left:18px;max-width:none">
+    <li><span class="chip c-fact">Fact</span> Today's rules come from the routing code: 60s wait, +0.08 for a take, −0.12 for a turn-down or a miss, no recovery with time. Each starts with the record scores they had going into 4.2 (rebuilt from ping history).</li>
+    <li><span class="chip c-guess">Sample</span> Proposed values (90s wait, −0.03 for a delivered miss, nothing for an undelivered one, +0.06 recovery per quiet week, a flag after 2 misses in the last 5 pings) are for discussion, not decided.</li>
+    <li>Ranking score = 0.60 × nearness (1 − minutes ÷ 45) + 0.25 × record. Capability (0.15) is left out because it's treated as equal for everyone in the area here. The top responder who isn't already out on a job gets the first ping; if they don't take it, the next one does.</li>
+    <li><span class="chip c-fact">Fact</span> Personas: area, handler, nearest responders, starting record, pings a week before and after 12 Aug, and the after-4.2 split of taken, turned down and missed come from the pings data. Handler ticket habits come from the tickets table and interviews.</li>
+    <li><span class="chip c-guess">Assumption</span> "Play their real mix" plays each responder's real after-4.2 split as their answers, with half their misses played as answers at 75s and half as no answer. We don't know how late real misses were.</li>
+  </ul>
+</div></section>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const S0={'Vesper':.96,'Farlight':.84,'The Undertow':.88,'Meteor Mite':1,'Corporal Ashgrove':.88,'Halfmoon':.88,'The Drift':1,'The Longcast':1,'Sgt. Bulwark':.80,'Cindermark':.96,'Ironvale':1,'Captain Vantage':.96,'Stormwrack':.88,'Sgt. Falkirk':1,'The Gale':.96,'Nightwell':.96};
+// n responder, h handler, a area, near: [name,minutes], c tags, bo/ao [taken,turned down,missed] before/after 12 Aug, f handler filing habit, note
+const PS=[
+ {n:'Meteor Mite',h:'Kip',a:'Eastgate',near:[['The Gale',5],['Nightwell',14],['Sgt. Bulwark',14]],c:'crowd-management, de-escalation, hazmat-tolerant',bo:[48,20,2],ao:[3,3,8],f:'never',lost:1,note:'Lost about two thirds of their pings. Kip contrasted them with The Gale in the interview: same area, opposite outcomes.'},
+ {n:'The Gale',h:'Kip',a:'Eastgate',near:[['Meteor Mite',5],['Nightwell',14],['Sgt. Bulwark',14]],c:'flight, crowd-management, cold-weather',bo:[64,14,4],ao:[48,13,8],f:'never',note:'Gained the most pings of anyone. Same area and travel estimate as Meteor Mite. Missed 8 after 4.2, as many as Meteor Mite, but between steady takes.'},
+ {n:'Vesper',h:'Aunt Dot',a:'Old Town',near:[['Nightwell',14],['Captain Vantage',14],['The Longcast',14]],c:'flight, de-escalation, hazmat-tolerant',bo:[70,13,3],ao:[5,3,9],f:'never',lost:1,note:'Lost the most pings (86 before, 17 after). Dot described callouts "gone" by the time Vesper tapped. No ticket names Vesper.'},
+ {n:'Farlight',h:'Linda Pruitt',a:'Uptown',near:[['Sgt. Bulwark',14],['Cindermark',14],['Sgt. Falkirk',14]],c:'cold-weather, hazmat-tolerant, de-escalation',bo:[55,17,3],ao:[2,2,7],f:'often',lost:1,note:'Lost three quarters of their pings, despite the shortest travel estimate of all 16. Pruitt files quiet-phone tickets every day or two.'},
+ {n:'The Undertow',h:'Desmond Okafor',a:'Harborside',near:[['Stormwrack',14],['The Drift',14],['Ironvale',14]],c:'aquatic, hazmat-tolerant, structural-entry',bo:[58,16,1],ao:[3,2,9],f:'often',lost:1,note:'Lost about two thirds of their pings; 9 of their 14 pings after 4.2 were missed. Okafor and Pruitt filed 23 of the 33 quiet-phone tickets.'},
+ {n:'Halfmoon',h:'Simone Fischer',a:'Westbury',near:[['The Longcast',14],['Corporal Ashgrove',14]],c:'aquatic, hazmat-tolerant, crowd-management',bo:[50,19,0],ao:[21,7,5],f:'sometimes',note:'Lost about a fifth of their pings, without the collapse the four had. Nothing in the data explains why.'},
+ {n:'Corporal Ashgrove',h:'Yusuf Demir',a:'Northfield',near:[['Sgt. Falkirk',14],['Halfmoon',14]],c:'structural-entry, cold-weather, de-escalation, crowd-management',bo:[49,13,1],ao:[19,6,4],f:'sometimes',note:'Lost about a fifth of their pings. Named in quiet-phone tickets, but kept getting work.'},
+ {n:'Nightwell',h:'Marjorie Sung',a:'Midtown',near:[['Meteor Mite',14],['The Gale',14],['Vesper',14],['Captain Vantage',14]],c:'cold-weather, crowd-management, structural-entry',bo:[72,20,3],ao:[47,15,8],f:'sometimes',note:'The busiest responder; gained pings after 4.2. Sung filed a ticket about Nightwell losing a ping while answering it.'},
+ {n:'Stormwrack',h:'Renata Kovač',a:'Southport',near:[['The Drift',14],['The Undertow',14]],c:'aquatic, cold-weather, crowd-management',bo:[65,17,0],ao:[45,9,9],f:'unknown',note:'Gained pings after 4.2 even though 9 were missed, the same count as The Undertow.'},
+ {n:'Captain Vantage',h:'Mr. Ambrose',a:'Hillcrest',near:[['Vesper',14],['Nightwell',14]],c:'structural-entry, crowd-management, de-escalation',bo:[56,18,2],ao:[42,11,6],f:'rarely',note:'Gained pings after 4.2. Ambrose said a slower response "used to still win" and lately doesn\'t. Ambrose filed one ticket.'},
+ {n:'Sgt. Bulwark',h:'Halloran',a:'Foundry Row',near:[['Meteor Mite',14],['The Gale',14],['Farlight',14]],c:'structural-entry, crowd-management, hazmat-tolerant, cold-weather',bo:[43,14,0],ao:[26,6,7],f:'never',note:'Gained pings after 4.2. Halloran\'s interview was mostly about Supply (an 11-day wait for vest plates), not Dispatch.'}
+];
+const FILE={never:h=>`${h} has filed no tickets, so this stays invisible to Support.`,often:h=>`${h} files often, so this is likely to reach Support.`,sometimes:h=>`${h} has filed some tickets, so some of this may reach Support.`,rarely:h=>`${h} filed one ticket in ten weeks, so little of this will reach Support.`,unknown:h=>`Our sources don't say how often ${h} files.`};
+let P=PS[0],START=[],Q=[];
+function setPersona(i){
+  P=PS[i];START=[[P.n,5,S0[P.n]],...P.near.map(x=>[x[0],x[1],S0[x[0]]])];
+  const [t,d,m]=P.ao,items=[];
+  const add=(k,n)=>{for(let j=0;j<n;j++)items.push([k,(j+.5)/n])};
+  add('take',t);add('decline',d);add('slow',Math.ceil(m/2));add('none',Math.floor(m/2));
+  Q=items.sort((x,y)=>x[1]-y[1]).map(x=>x[0]);
+}
+setPersona(0);
+const R={today:{wait:60,take:.08,decline:.12,miss:.12,lost:.12,slowTakes:false,rec:0,flag:false},
+         prop:{wait:90,take:.08,decline:.12,miss:.03,lost:0,slowTakes:true,rec:.06,flag:true}};
+const N='<span class="new">NEW</span>';
+const F='<span class="chip c-fact">Fact</span>',SA='<span class="chip c-guess">Sample</span>';
+let v='today',ev=[],pending=false,timer=null,tt=null;
+const $=id=>document.getElementById(id);
+const clamp=x=>Math.max(0,Math.min(1,x));
+const comp=p=>.6*(1-p.m/45)+.25*p.a;
+const order=ps=>ps.map((p,i)=>({...p,i})).sort((x,y)=>comp(y)-comp(x)||x.i-y.i);
+
+function sim(rules,events){
+  const ps=START.map(s=>({n:s[0],m:s[1],a:s[2],pings:0,calls:0}));
+  const me=ps[0],st={pinged:0,taken:0,declined:0,missed:0,lost:0,skipped:0,recent:[],log:[],last:null,quietTix:0,goneTix:0,busy:-1,qi:0};
+  for(const e of events){
+    if(e.t==='week'){
+      if(rules.rec){me.a=clamp(me.a+rules.rec);st.recent=[];}
+      st.last={k:'week'};st.busy=-1;st.log.unshift(rules.rec?`A quiet week: ${P.n}'s score eases up to ${me.a.toFixed(2)}`:`A quiet week: nothing changes. Score stays ${me.a.toFixed(2)}`);continue;
+    }
+    const ord=order(ps).filter(p=>p.i!==st.busy),top=ps[ord[0].i];
+    if(top!==me){
+      top.a=clamp(top.a+rules.take);top.pings++;st.skipped++;st.busy=ord[0].i;
+      st.last={k:'skip',who:top.n};st.log.unshift(`Callout went to ${top.n} first and they took it. ${P.n}'s phone stayed quiet.`);continue;
+    }
+    me.pings++;st.pinged++;
+    let o=e.q?(Q[st.qi++]||'take'):e.o;const raw=o;
+    if(o==='slow') o=rules.slowTakes?'take':'none';
+    const before=me.a;
+    if(o==='take'){me.a=clamp(me.a+rules.take);st.taken++;st.recent.push(0)}
+    else if(o==='decline'){me.a=clamp(me.a-rules.decline);st.declined++;st.recent.push(0)}
+    else if(o==='none'){me.a=clamp(me.a-rules.miss);st.missed++;st.recent.push(1);if(raw==='slow')st.goneTix++}
+    else if(o==='lost'){me.a=clamp(me.a-rules.lost);st.lost++;st.recent.push(rules.flag?0:1);if(!rules.flag)st.missed++}
+    st.recent=st.recent.slice(-5);
+    if(o!=='take'){const nx=ord.find(p=>p.i!==0);ps[nx.i].a=clamp(ps[nx.i].a+rules.take);ps[nx.i].pings++;st.busy=nx.i}else st.busy=0;
+    const d=(me.a-before),ds=(d>=0?'+':'−')+Math.abs(d).toFixed(2);
+    const what={take:'took it',decline:'turned it down',none:raw==='slow'?`answered at 75s, after the ${rules.wait}s wait ran out: counted as a miss`:'never answered: counted as a miss',lost:rules.flag?'never got the ping (no delivery receipt): no cost':'never got the ping: counted as a miss'}[o];
+    st.last={k:o,raw,d:ds};
+    st.log.unshift(`${P.n} ${raw==='slow'&&o==='take'?'answered at 75s, inside the 90s wait, and took it':what}. Score ${ds} → ${me.a.toFixed(2)}`);
+  }
+  return {ps,me,st};
+}
+
+function phoneHtml(S,rules){
+  const st=S.st,me=S.me;
+  const head=`<div class="apph"><b>Callouts</b><span class="pill">Available</span></div>`;
+  if(pending){
+    return head+`<div class="card alert"><div class="k">New callout · ${P.a} · 5 min away</div><div class="t">Crowd control, ${P.a}</div></div>
+     <div class="ring"><svg width="140" height="140" viewBox="0 0 150 150" role="img" aria-label="Time left to answer"><circle cx="75" cy="75" r="62" fill="none" stroke="#2b3140" stroke-width="10"/><circle id="arc" cx="75" cy="75" r="62" fill="none" stroke="${v==='today'?'#ec7b71':'#58b882'}" stroke-width="10" stroke-linecap="round" stroke-dasharray="389.6" stroke-dashoffset="0" transform="rotate(-90 75 75)"/><text id="sec" x="75" y="84" text-anchor="middle">${rules.wait}s</text></svg></div>
+     <p class="small" style="text-align:center;margin:0">${rules.wait} seconds to answer. Pick an outcome above, or tap here.</p>
+     <div class="pbtns"><button class="take" type="button" data-o="take">Take</button><button class="no" type="button" data-o="decline">Turn down</button></div>`;
+  }
+  const L=st.last,tally=`<div class="tally"><div><b>${me.pings}</b>pings</div><div><b>${st.taken}</b>taken</div><div><b>${st.missed}</b>missed</div></div>`;
+  let body='';
+  if(!L) body=`<div class="empty"><div><b>Waiting for callouts</b>Press "New callout" above.</div></div>`;
+  else if(L.k==='take') body=`<div class="card good"><div class="k">Callout · ${P.a}</div><div class="t">You're on it. Head to ${P.a}.</div></div>`;
+  else if(L.k==='decline') body=`<div class="card"><div class="k">Callout · ${P.a}</div><div class="t">Turned down. Passed to the next responder.</div></div>`;
+  else if(L.k==='none'||L.k==='lost'){
+    body=v==='today'
+     ?`<div class="card"><div class="k">Callout · ${P.a}</div><div class="t">This callout is no longer available.</div></div><p class="small">No reason given. Nothing says it counts against them.</p>`
+     :(L.k==='lost'
+       ?`<div class="card warn isnew"><div class="k">Callout · ${P.a}${N}</div><div class="t">We couldn't reach your phone for a callout.</div><p class="small">It isn't counted against you. Check notifications are on.</p></div>`
+       :`<div class="card isnew"><div class="k">Callout · ${P.a} · missed${N}</div><div class="t">This one went to the next responder.</div><p class="small">A missed callout costs a little, much less than a "no".</p></div>`);
+  }
+  else if(L.k==='skip') body=v==='today'
+     ?`<div class="empty"><div><b>No new callouts</b>Nothing happened on this phone.<br>A callout went to ${L.who}.</div></div>`
+     :`<div class="empty"><div><b>No new callouts</b>${N}<br>One went to ${L.who}, who was ahead of you in line.</div></div>`;
+  else if(L.k==='week') body=v==='today'
+     ?`<div class="empty"><div><b>No new callouts</b>A week has passed. Nothing has changed.</div></div>`
+     :`<div class="card good isnew"><div class="k">Your week${N}</div><div class="t">A quiet week. Your place is recovering.</div><div class="meter"><i style="width:${Math.round(me.a*100)}%"></i></div></div>`;
+  let extra='';
+  if(v==='prop'&&st.recent.reduce((a,b)=>a+b,0)>=2) extra=`<div class="card warn isnew"><div class="k">Your recent callouts${N}</div><div class="t">You missed ${st.recent.reduce((a,b)=>a+b,0)} of your last ${st.recent.length}.</div><p class="small">Take the next one to move back up. A slow spell fades over a couple of quiet weeks.</p></div>`;
+  return head+body+extra+`<div style="margin-top:auto">${tally}</div>`;
+}
+
+function conHtml(S,rules){
+  const st=S.st,miss=st.recent.reduce((a,b)=>a+b,0);
+  const flag=rules.flag&&miss>=2?`<div class="flag isnew">${N.replace('class="new"','class="new" style="margin:0 0 6px"')}<br><b>${P.n} missed ${miss} of their last ${st.recent.length} pings.</b><br>Missed, not refused${st.lost?`; ${st.lost} never reached the phone`:''}.<div class="acts"><button type="button" data-toast="Opens a message to ${P.n}.">Message ${P.n}</button><button type="button" data-toast="Shows which pings reached the phone and when.">Check delivery</button></div></div>`:'';
+  const mm=S.me;
+  return `<div class="conh"><b>${P.h} · my responders</b><span>${P.a}</span></div>${flag}
+   <div class="row"><span>${P.n}</span><span class="v">${mm.pings} pings</span><span class="s">${st.taken} taken · ${st.declined} turned down · ${st.missed} ${v==='today'?'"no answer" (logged as turn-downs)':'missed'}${v==='prop'&&st.lost?` · ${st.lost} not delivered`:''}${!flag?' · no flag':''}</span></div>
+   ${S.ps.slice(1).filter(p=>p.pings).map(p=>`<div class="row"><span>${p.n}</span><span class="v">${p.pings} pings</span><span class="s">Neighbour · ${p.m} min</span></div>`).join('')}
+   <ul class="log">${st.log.length?st.log.slice(0,8).map(l=>`<li>${l}</li>`).join(''):'<li>No events yet.</li>'}</ul>`;
+}
+
+function rankHtml(S){
+  return `<div class="hd"><h3>${P.a} order</h3><span class="note">who gets the first ping</span></div>`+
+   order(S.ps).map((r,i)=>`<div class="rk${r.i===0?' me':''}${i?'':' first'}"><span class="n">${i+1}</span><span class="nm">${r.n}<small>${r.m} min · record ${r.a.toFixed(2)}</small></span><span class="trk" aria-hidden="true"><i class="a" style="width:${(comp(r)/.85*100).toFixed(0)}%"></i><i class="p" style="width:${(.6*(1-r.m/45)/.85*100).toFixed(0)}%"></i></span><span class="sc">${comp(r).toFixed(2)}</span></div>`).join('')+
+   `<div class="key"><span><i style="background:color-mix(in srgb,var(--muted) 45%,transparent)"></i>nearness part</span><span><i style="background:var(--fact)"></i>plus record part</span></div>`;
+}
+
+function whyHtml(S,rules){
+  const L=S.st.last,t=v==='today';
+  let h,pts;
+  if(!L){h=t?'Today\'s rules, as shipped in 4.2':'Proposed rules';pts=t?[`Start a callout. ${P.n} starts ${order(S.ps)[0].i===0?'first in line':'behind '+order(S.ps)[0].n}, with a record of ${S.me.a.toFixed(2)}.`]:['Same starting order. Try the same buttons and compare.'];}
+  else if(L.k==='take'&&L.raw==='slow'){h='Answered inside 90 seconds'}
+  else if(L.k==='take'){h='A take adds +0.08';pts=['The only way to raise the score, in both versions.'];}
+  else if(L.k==='decline'){h='A turn-down costs −0.12';pts=['Unchanged in both versions: someone who refuses work still slides.'];}
+  else if(L.k==='none'&&L.raw==='slow'){h=t?'Too slow by 15 seconds = a refusal':'—';pts=[`The ${rules.wait}s wait ran out before the answer at 75s. ${F}`,'The code scores that miss exactly like a "no": −0.12.','Handlers call this "gone before I could answer".'];}
+  else if(L.k==='none'){h=t?'A miss costs the same as a refusal':'A miss costs a little';pts=t?[`−0.12, same as a "no". ${F}`,'Nothing eases it back with time.']:[`−0.03, a quarter of a "no". ${SA}`];}
+  else if(L.k==='lost'){h=t?'A ping that never arrived still counts':'No receipt, no penalty';pts=t?['The code can\'t tell "never arrived" from "ignored". Both cost −0.12.','Handlers call this "phone never goes off".']:['Delivery receipts separate "never arrived" from a real miss. The responder and handler are told.'];}
+  else if(L.k==='skip'){h=t?'Lower score, fewer pings':'Someone else was ahead';pts=t?[`${P.n} has slipped down the order, so the callout went to someone else first. Fewer pings means fewer chances to take one and recover.`,'This is the "phone never goes off" complaint.']:['The order still matters, but scores recover, so it doesn\'t stick.'];}
+  else if(L.k==='week'){h=t?'Time doesn\'t help':'A quiet week eases the score back';pts=t?[`No recovery with time: a 2019 TODO in the code. ${F}`]:[`+0.06 per quiet week, up to 1.00. ${SA}`];}
+  if(L&&L.raw==='slow'&&L.k==='take'){pts=[`With a 90s wait, an answer at 75s is a take: +0.08. ${SA}`];}
+  return `<span class="chip ${t?'c-t':'c-p'}">${t?'Today':'Proposed'}</span><h3>${h}</h3><ul>${(pts||[]).map(x=>`<li>${x}</li>`).join('')}</ul>
+   <table class="rules"><tr><td>Time to answer${t?'':N}</td><td>${rules.wait}s</td></tr><tr><td>Take</td><td>+0.08</td></tr><tr><td>Turn down</td><td>−0.12</td></tr><tr><td>Miss${t?'':N}</td><td>−${rules.miss.toFixed(2)}</td></tr><tr><td>Ping never arrives${t?'':N}</td><td>${rules.lost?'−'+rules.lost.toFixed(2):'0'}</td></tr><tr><td>Quiet week${t?'':N}</td><td>${rules.rec?'+'+rules.rec.toFixed(2):'nothing'}</td></tr><tr><td>Handler flag${t?'':N}</td><td>${rules.flag?'2 of last 5 missed':'none'}</td></tr></table>`;
+}
+
+function stripHtml(S,rules){
+  const st=S.st,rate=st.pinged?Math.round(st.missed/st.pinged*100):0,miss=st.recent.reduce((a,b)=>a+b,0);
+  const tix=st.goneTix+(v==='today'?st.lost:0);
+  return [
+   ['Nadia · Support',v==='today'?String(tix):'0',v==='today'?`times ${P.n} answered too late or never got the ping. ${FILE[P.f](P.h)}`:'Missed pings explained on the phone, so fewer reasons to file.'],
+   ['Ravi · Data',rate+'%',`of ${P.n}'s pings missed (${st.missed} of ${st.pinged})${v==='prop'&&st.lost?`; ${st.lost} undelivered tracked apart`:''}. ${st.skipped} callouts skipped them.`],
+   [`${P.h} · Handler`,rules.flag&&miss>=2?'Flag '+N:'No flag',rules.flag&&miss>=2?`${P.h} is told the same week.`:(v==='today'?`${P.h} only notices if they spot it themselves.`:'Nothing to act on yet.')]
+  ].map(x=>`<div class="sh"><div class="who">${x[0]}</div><div class="big">${x[1]}</div><p>${x[2]}</p></div>`).join('');
+}
+
+function countdown(secs){
+  clearInterval(timer);
+  const arc=$('arc'),txt=$('sec'); if(!arc||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let left=secs; timer=setInterval(()=>{left=Math.max(0,left-1);txt.textContent=left+'s';arc.setAttribute('stroke-dashoffset',(389.6*(1-left/secs)).toFixed(1));if(!left)clearInterval(timer)},1000/Math.max(1,secs/12));
+}
+
+function personaHtml(){
+  const wk=(a,days)=>(a.reduce((x,y)=>x+y,0)/days*7).toFixed(1);
+  const [t,d,m]=P.ao,tot=t+d+m;
+  $('who').innerHTML=PS.map((x,i)=>`<button type="button" data-p="${i}" aria-pressed="${x===P}"><span class="dot" style="background:${x.lost?'var(--today)':'var(--muted)'}"></span>${x.n}<small>${x.h} · ${x.a}</small></button>`).join('');
+  $('pcard').innerHTML=`<div><h3>${P.n} <span class="note" style="font-weight:400">with ${P.h}</span></h3><p class="kv">${P.note} <span class="chip c-fact">Fact</span></p><p class="kv note">${P.c}</p></div>
+   <div><p class="kv note">Pings a week, before → after 12 Aug</p><p class="big">${wk(P.bo,44)} → ${wk(P.ao,26)}</p><p class="kv note">After 4.2: ${t} taken · ${d} turned down · ${m} missed (${Math.round(m/tot*100)}%)</p></div>
+   <div><p class="kv note">Handler</p><p class="kv"><b>${P.h}</b></p><p class="kv">${FILE[P.f](P.h)}</p><p class="kv note">Nearest others: ${P.near.map(x=>x[0]+' ('+x[1]+' min)').join(', ')}</p></div>`;
+  $('lphone').textContent=`${P.n}'s phone`;$('lcon').textContent=`${P.h}'s console (handler)`;$('gl2').textContent=`2. ${P.n}…`;
+}
+function render(){
+  const rules=R[v],S=sim(rules,ev);
+  personaHtml();
+  document.documentElement.style.setProperty('--v',v==='today'?'var(--today)':'var(--prop)');
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+  document.querySelectorAll('.ctl [data-o]').forEach(b=>b.disabled=!pending);
+  $('call').disabled=pending;$('week').disabled=pending;$('replay').disabled=pending;$('undo').disabled=pending||!ev.length;
+  $('hint').textContent=pending?`${P.n}'s phone is ringing. Choose what they do.`:'';
+  clearInterval(timer);
+  $('phone').innerHTML=phoneHtml(S,rules);
+  $('con').innerHTML=conHtml(S,rules);
+  $('rank').innerHTML=rankHtml(S);
+  $('why').innerHTML=whyHtml(S,rules);
+  $('strip').innerHTML=stripHtml(S,rules);
+  $('news').style.display=v==='prop'?'block':'none';
+  if(pending) countdown(rules.wait);
+}
+function newCall(){
+  const S=sim(R[v],ev);
+  if(order(S.ps).filter(p=>p.i!==S.st.busy)[0].i===0){pending=true}else{ev.push({t:'call',o:'take'})}
+  render();
+}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.p){setPersona(+b.dataset.p);ev=[];pending=false;render();return}
+  if(b.dataset.v){if(pending)pending=false;v=b.dataset.v;render();if(ev.length)toast('Same events replayed under '+(v==='today'?'today\'s':'the proposed')+' rules.');return}
+  if(b.dataset.o&&pending){pending=false;ev.push({t:'call',o:b.dataset.o});render();return}
+  if(b.id==='call'){newCall();return}
+  if(b.id==='week'){ev.push({t:'week'});render();return}
+  if(b.id==='undo'){ev.pop();render();return}
+  if(b.id==='reset'){ev=[];pending=false;render();return}
+  if(b.id==='replay'){ev=Array.from({length:30},()=>({t:'call',q:1}));pending=false;render();toast(`Played 30 ${P.a} callouts. Each time ${P.n} is pinged, they answer with their real after-4.2 mix.`);return}
+  if(b.dataset.toast) toast(b.dataset.toast);
+});
+render();
+}
+</script>
+</body>
+</html>
