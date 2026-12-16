@@ -68,4 +68,4 @@ Help me understand jurisdiction and respond time, group the data be in jurisdict
 
 **Lab B, the pings and the tickets:** The pings and the tickets point at the same four responders (Vesper, Farlight, The Undertow, Meteor Mite), but the tickets follow who files, not who is hit: Vesper and Meteor Mite lost the most pings and have no tickets, because their handlers filed none.
 
-**Lab C, one responder:** What happened to ___ was ___.
+**Lab C, one responder:** What happened to Meteor Mite was that its pings fell from about 11 a week to 1 within three weeks of 4.2, starting with 4 misses in the release week, while The Gale, in the same area (Eastgate), the same 5 minutes away and with the same handler (Kip), gained pings; its share of first pings in Eastgate fell from 36% to 11%. No ticket names it because Kip filed none, so only the pings and Kip's interview show it.
