@@ -42,6 +42,21 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:#fff}
 .step{display:flex;gap:26px;align-items:center;background:#161618;border:1px solid #2a2a2e;border-radius:20px;padding:28px 34px;font-size:40px;font-weight:700}
 .step .d{font-size:72px;color:#e11d2e;min-width:50px}
 .tag{display:inline-block;font:700 22px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#b26b00;background:#fff3dc;border-radius:999px;padding:6px 16px;vertical-align:middle;margin-left:14px}
+.frame{position:relative;width:1560px;height:780px;border-radius:18px;overflow:hidden;background:#0f1115;border:1px solid #2a2a2e;box-shadow:0 40px 90px -30px rgba(0,0,0,.8);margin-top:22px}
+.frame .shot{position:absolute;left:0;top:0;width:1600px;height:1800px;transform-origin:0 0}
+.frame .shot img{position:absolute;left:0;top:0;width:1600px;height:1800px}
+.cur{position:absolute;width:44px;height:44px;margin:-4px 0 0 -6px;z-index:5;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
+.ripple{position:absolute;border:4px solid #e11d2e;border-radius:50%;z-index:4}
+.hl{position:absolute;border:4px solid #e11d2e;border-radius:10px;z-index:3;box-shadow:0 0 30px rgba(225,29,46,.5)}
+.stepcap{display:flex;align-items:center;gap:22px;font-size:36px;font-weight:600;color:#fff;margin-top:20px;max-width:1560px;text-align:left}
+.stepcap .d{font-size:64px;color:#e11d2e}
+.tline{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:22px;width:1640px;margin-top:70px;text-align:left}
+.tline::before{content:"";position:absolute;left:0;right:0;top:19px;height:4px;background:#2a2a2e}
+.tl{position:relative}
+.tl .dot{width:42px;height:42px;border-radius:50%;background:#0b0b0c;border:4px solid #e11d2e;position:relative;z-index:1}
+.tl .when{font:800 46px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;margin-top:22px;color:#e11d2e}
+.tl .what{font-size:28px;font-weight:700;margin-top:10px;line-height:1.2}
+.tl .who{font-size:22px;color:#a6a6ab;margin-top:8px;line-height:1.3}
 #prog{position:absolute;left:0;bottom:0;height:8px;background:#e11d2e}
 #cap{position:absolute;left:0;right:0;bottom:36px;text-align:center;font-size:22px;color:#55555b;letter-spacing:.08em}
 #logo{position:absolute;top:56px;right:70px;width:40px;height:47px;color:#fff;opacity:.9}
@@ -83,9 +98,9 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:#fff}
   </symbol>
 </defs>
 </svg>
-<div id="stage"><div id="glow"></div><div id="scenes"></div><svg id="logo" viewBox="0 0 48 56" aria-hidden="true"><use href="#rook-mark"/></svg><div id="cap"></div><div id="prog"></div></div>
+<div style="position:absolute;width:1px;height:1px;overflow:hidden;opacity:0"><img src="proto/s0.png" alt=""><img src="proto/s1.png" alt=""><img src="proto/s2.png" alt=""><img src="proto/s3.png" alt=""><img src="proto/s4.png" alt=""><img src="proto/s5.png" alt=""></div><div id="stage"><div id="glow"></div><div id="scenes"></div><svg id="logo" viewBox="0 0 48 56" aria-hidden="true"><use href="#rook-mark"/></svg><div id="cap"></div><div id="prog"></div></div>
 <script>
-const D=60;
+const D=102.5;
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const ease=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
 const back=x=>{x=cl(x);const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
@@ -122,36 +137,46 @@ const S=[
    </div>`],
  // 4. The PM arrives
  [18,23,t=>`<div class="k" style="${pop(t)}">Enter the new PM</div>
-   <div class="d d2" style="margin-top:30px;${pop(t-.3)}">I joined after 4.2 shipped.</div>
+   <div class="d d2" style="margin-top:30px;${pop(t-.3)}">I joined after 4.2 shipped</div><div class="d d3 red" style="margin-top:10px;${pop(t-.8)}">12 August 2026</div>
    <div class="sub" style="font-size:46px;${pop(t-1.4)}">The handoff note said: <i>"probably seasonal."</i></div>
    <div class="d d2 red" style="margin-top:40px;${zoom(t-2.8)}">I wanted proof.</div>`],
- // 5. The investigation
- [23,29.5,t=>`<div class="k" style="${pop(t)}">So I followed the evidence</div>
-   <div class="cards">
-     <div class="card" style="${pop(t-.5)}"><div class="d">Listened</div><p>4 handlers, in their own words</p></div>
-     <div class="card" style="${pop(t-1.5)}"><div class="d">Counted</div><p>Every ticket. Every ping. 16 responders.</p></div>
-     <div class="card" style="${pop(t-2.5)}"><div class="d">Read the code</div><p>How Dispatch decides whose phone rings</p></div>
-   </div>`],
+ // 5. The investigation: six sources, what each showed
+ [23,35,t=>{const C=[
+   ['Wiki + handoff','Release notes, roadmap, Priya\'s note','4.2 changed three numbers. The handoff said: seasonal.'],
+   ['4 handler interviews','Sofia\'s sessions, 2 to 5 Sep','3 of 4 saw callouts move on before an answer.'],
+   ['155 support tickets','Every ticket, before and after 12 Aug','2 new complaints: 0 before 4.2, 45 after.'],
+   ['Every ping','Taken, turned down or missed, 16 responders','Misses jumped from about 4 a week to 30.'],
+   ['The routing code','How Dispatch ranks responders','A miss costs −0.12, like a refusal. Nothing eases it back.'],
+   ['A replay model','Real pings through the code\'s rules','Tests one change at a time. Matches about 2 in 3 first pings.']];
+   const on=Math.floor(cl((t-1.2)/1.55,0,5.99));
+   return `<div class="k" style="${pop(t)}">How I researched it</div>
+   <div class="d d3" style="margin-top:20px;${pop(t-.3)}">Six sources. <span class="red">Every line labelled.</span></div>
+   <div style="display:grid;grid-template-columns:repeat(3,500px);gap:26px;margin-top:44px;text-align:left">${C.map((c,i)=>{const t0=1.2+i*1.55;const lit=t>=t0&&i===on;const seen=t>=t0;
+     return `<div class="card" style="width:500px;padding:30px 32px;${pop(t-t0+.4,.45,30)};${lit?'border-color:#e11d2e;box-shadow:0 0 50px rgba(225,29,46,.35)':''}">
+       <div class="d" style="font-size:50px;${lit?'color:#e11d2e':''}">${c[0]}</div>
+       <p style="font-size:24px;color:#8a8a90;margin-top:6px">${c[1]}</p>
+       <p style="font-size:29px;color:#fff;font-weight:600;margin-top:14px;opacity:${cl((t-t0-.5)*3)}">${c[2]}</p></div>`}).join('')}</div>
+   <div class="sub" style="font-size:30px;margin-top:34px;${pop(t-10.6)}">Fact, someone's claim, or my guess: kept apart from start to finish.</div>`}],
  // 6. Reveal 1: the wait
- [29.5,36,t=>{const strike=ease((t-1.4)/.5);
-   return `<div class="k" style="${pop(t)}">What 4.2 changed</div>
+ [35,41.5,t=>{const strike=ease((t-1.4)/.5);
+   return `<div class="k" style="${pop(t)}">What Release 4.2 changed · 12 Aug 2026</div>
    <div class="d" style="font-size:220px;margin-top:20px;${pop(t-.3)}"><span style="position:relative;display:inline-block;color:${strike>0?'#55555b':'#fff'}">90 s<span style="position:absolute;left:-8px;top:46%;height:8px;background:#fff;width:${strike*106}%"></span></span> <span class="mute" style="font-size:140px;vertical-align:middle">→</span> <span class="red" style="display:inline-block;${zoom(t-1.9)}">60 s</span></div>
    <div class="sub" style="font-size:46px;${pop(t-2.6)}">Less time to answer. Slow answers became misses:</div>
    <div class="d d2" style="margin-top:18px;${pop(t-3.4)}">${count(t-3.6,2,18,1.2)}% <span class="mute" style="font-size:56px">of pings missed</span></div>`}],
  // 7. Reveal 2: the loop
- [36,43.5,t=>{const N=[['Miss','−0.12, same as a "no"'],['Score falls','ranked lower'],['Fewer pings','neighbours get them'],['No way back','nothing eases it back']];
+ [41.5,49,t=>{const N=[['Miss','−0.12, same as a "no"'],['Score falls','ranked lower'],['Fewer pings','neighbours get them'],['No way back','nothing eases it back']];
    const on=Math.floor(cl((t-1.6)/1.1,0,3.99));
    return `<div class="k" style="${pop(t)}">And an old rule made it stick</div>
    <div class="d d3" style="margin-top:26px;${pop(t-.3)}">A miss costs as much as a refusal.</div>
    <div class="loop">${N.map((n,i)=>`<div class="node ${t>1.6&&i<=on?'on':''}" style="${pop(t-.9-i*.25)}"><div class="d ${t>1.6&&i<=on?'red':''}">${n[0]}</div><p>${n[1]}</p></div>`).join('')}</div>
    <div style="margin-top:50px;${pop(t-1)}">${hero(170,'quiet',t,fadeTo(t-2,4,.15))}</div>`}],
  // 8. The crowd: four fade
- [43.5,48.5,t=>{const names=['Farlight','The Undertow','Vesper','Meteor Mite','The Gale','Stormwrack','Nightwell','Captain Vantage','Sgt. Falkirk','Cindermark','Ironvale','Sgt. Bulwark','The Longcast','The Drift','Halfmoon','Cpl. Ashgrove'];
+ [49,54,t=>{const names=['Farlight','The Undertow','Vesper','Meteor Mite','The Gale','Stormwrack','Nightwell','Captain Vantage','Sgt. Falkirk','Cindermark','Ironvale','Sgt. Bulwark','The Longcast','The Drift','Halfmoon','Cpl. Ashgrove'];
    const crowd=names.map((n,i)=>{const four=i<4;const op=four?fadeTo(t-1.4,1.4,.12):1;return `<div style="${pop(t-.3-i*.05,.4,20)}">${hero(120,four?'quiet':(i<8&&t>2.2?'ring':'none'),t+i,op)}<div style="opacity:${four?Math.max(op,.35):1}">${n}</div></div>`}).join('');
    return `<div class="crowd">${crowd}</div>
    <div class="d d3" style="margin-top:44px;${pop(t-2.6)}">Four faded out. <span class="red">Ten others took their work.</span></div>`}],
  // 9. The fix
- [48.5,55,t=>`<div class="k" style="${pop(t)}">The fix · one change at a time</div>
+ [54,60.5,t=>`<div class="k" style="${pop(t)}">The fix · one change at a time</div>
    <div class="steps">
      <div class="step" style="${pop(t-.4)}"><span class="d">1</span>Give back the 30 seconds</div>
      <div class="step" style="${pop(t-1)}"><span class="d">2</span>Score a miss apart from a "no"</div>
@@ -159,11 +184,49 @@ const S=[
      <div class="step" style="${pop(t-2.2)}"><span class="d">4</span>Flag it when someone slides</div>
    </div>
    <div class="sub" style="margin-top:46px;${pop(t-3.4)}">In the prototype, Meteor Mite takes <b class="red">9</b> callouts, not 3 <span class="tag">Model</span></div>`],
+ // 10. Click-through of the prototype (real screenshots, scripted clicks)
+ [60.5,90.5,t=>clickThrough(t)],
+ // 11. Next steps, dated
+ [90.5,97.5,t=>{const T=[['11 Sep','Check: does a deploy reset scores?','Wen Li, Marcus'],['16 Sep','Count answers at 61 to 90 s','Ravi'],['After 16 Sep','Ship 90 s, on its own','if both checks hold'],['23 Sep','Design review: handler flag','Sofia, Kip\'s console'],['4.3','Score a miss apart from a "no"','Helen moves a 4.3 item'],['4.4','Let scores recover','then measure again']];
+   return `<div class="k" style="${pop(t)}">Next steps · one change at a time</div>
+   <div class="d d3" style="margin-top:22px;${pop(t-.3)}">Checks first. <span class="red">Then 90 seconds.</span></div>
+   <div class="tline">${T.map((x,i)=>`<div class="tl" style="${pop(t-.8-i*.35,.45,30)}"><div class="dot" style="${t-.8-i*.35>.4?'background:#e11d2e':''}"></div><div class="when">${x[0]}</div><div class="what">${x[1]}</div><div class="who">${x[2]}</div></div>`).join('')}</div>
+   <div class="sub" style="margin-top:56px;font-size:32px;${pop(t-3.4)}">Ravi reports two weeks after each change. Keep, tune or stop is agreed before the first one ships. <span class="tag">Proposed dates</span></div>`}],
  // 10. Resolution
- [55,60,t=>`<div style="${zoom(t,.7)}">${hero(320,'ring',t)}</div>
+[97.5,102.5,t=>`<div style="${zoom(t,.7)}">${hero(320,'ring',t)}</div>
    <div class="d d1" style="margin-top:20px;${pop(t-.8)}">Back on <span class="red">the list.</span></div>
    <div style="display:flex;align-items:center;gap:20px;margin-top:40px;${pop(t-2)}"><svg viewBox="0 0 48 56" width="44" height="52" style="color:#fff"><use href="#rook-mark"/></svg><span class="d" style="font-size:52px;letter-spacing:.14em">Rook <span class="red">Dispatch</span></span></div>`]
 ];
+
+// ---------- prototype click-through ----------
+const IMG=['proto/s0.png','proto/s1.png','proto/s2.png','proto/s3.png','proto/s4.png','proto/s5.png'];
+const R={ctl:[170,440,1260],res:[170,815,1260],top:[170,40,1260],news:[170,700,1260],res4:[170,1050,1260],share:[170,690,1260],sup:[170,860,1260]};
+// sub-steps: [start,end,before,after,clickAt,clickXY,camera keys [[t,rect]],caption,tag]
+const CT=[
+ [0,6,0,1,2.6,[388,606],[[0,'ctl'],[3.2,'ctl'],[4.6,'res']],'A callout pings Meteor Mite. Today: 60 seconds to answer.'],
+ [6,12,1,2,2.4,[625,660],[[0,'res'],[1,'ctl'],[2.8,'ctl'],[4,'res']],'They answer at 75 s. Under 4.2 that\'s a miss, scored −0.12, the same as a refusal.'],
+ [12,18,2,3,2.3,[408,714],[[0,'res'],[1,'ctl'],[2.7,'ctl'],[3.9,'res']],'Play their real mix: 30 Eastgate callouts. Today Meteor Mite gets 12 pings and takes 3.'],
+ [18,25,3,4,2.4,[350,180],[[0,'res'],[1.2,'top'],[2.8,'top'],[3.8,'news'],[5,'news'],[6,'res4']],'Same events, proposed rules: 90 s, a miss costs −0.03, quiet weeks recover. 18 pings, 9 taken.'],
+ [25,30,4,5,0,null,[[0,'share'],[2.6,'share'],[3.8,'sup']],'Work moves back: Meteor Mite +6 pings, untaken callouts 1 → 0. Supply gets a warning.','Model · one run']
+];
+const lerp=(a,b,e)=>a+(b-a)*e;
+function camAt(keys,t){let r=R[keys[0][1]];for(let i=0;i<keys.length-1;i++){const [t0,a]=keys[i],[t1,b]=keys[i+1];if(t>=t0&&t<t1){const e=ease((t-t0)/(t1-t0));const A=R[a],B=R[b];return [lerp(A[0],B[0],e),lerp(A[1],B[1],e),lerp(A[2],B[2],e)]}if(t>=t1)r=R[b]}return r}
+let lastCur=[1350,260];
+function clickThrough(T){
+  const st=CT.find(c=>T>=c[0]&&T<c[1])||CT[CT.length-1];const t=T-st[0];const n=CT.indexOf(st)+1;
+  const [cx,cy,cw]=camAt(st[6],t);const sc=1560/cw;const tf=`transform:translate(${-cx*sc}px,${-cy*sc}px) scale(${sc})`;
+  const swap=st[4]===0?cl(t/.35):cl((t-st[4])/.15);
+  let cur='';
+  if(st[5]){const start=n===1?[1350,260]:[st[5][0]+380,st[5][1]-180];const e=ease((t-.5)/(st[4]-.7));
+    const x=lerp(start[0],st[5][0],e),y=lerp(start[1],st[5][1],e);const vis=cl((t-.2)*4)*cl((st[4]+1.2-t)*3);
+    const sx=(x-cx)*sc,sy=(y-cy)*sc;const press=t>st[4]-.08&&t<st[4]+.12?.85:1;
+    cur=`<svg class="cur" viewBox="0 0 24 24" style="left:${sx}px;top:${sy}px;opacity:${vis};transform:scale(${press})"><path d="M3 2l17 10-7.5 1.6L9.4 21z" fill="#fff" stroke="#0b0b0c" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+    const rp=(t-st[4])/.6;if(rp>0&&rp<1){const r=20+rp*70;cur+=`<div class="ripple" style="left:${sx-r}px;top:${sy-r}px;width:${2*r}px;height:${2*r}px;opacity:${1-rp}"></div>`}}
+  let hl='';if(n===5&&t>.6&&t<2.9){const b=[188,866,1224,34];hl=`<div class="hl" style="left:${(b[0]-cx)*sc}px;top:${(b[1]-cy)*sc}px;width:${b[2]*sc}px;height:${b[3]*sc}px;opacity:${cl((t-.6)*4)*cl((2.9-t)*4)}"></div>`}
+  return `<div style="width:1560px;text-align:left;${pop(T,.5,20)}"><div class="k">See it run · the prototype</div></div>
+   <div class="frame"><div class="shot" style="${tf}"><img src="${IMG[st[2]]}" alt=""><img src="${IMG[st[3]]}" alt="" style="opacity:${swap}"></div>${hl}${cur}</div>
+   <div class="stepcap" style="${pop(t,.4,16)}"><span class="d">${n}</span><span>${st[7]}${st[8]?` <span class="tag">${st[8]}</span>`:''}</span></div>`;
+}
 function render(t){
   let html='',idx=0;
   S.forEach(([a,b,f],i)=>{if(t>=a&&t<b){idx=i;const out=b>=D?1:cl((b-t)/.4);const inn=a===0?1:cl((t-a)/.3);html=`<div class="layer" style="opacity:${Math.min(out,inn)}">${f(t-a)}</div>`}});
@@ -171,8 +234,8 @@ function render(t){
   document.getElementById('prog').style.width=(t/D*100)+'%';
   const g=document.getElementById('glow');
   g.style.left=(700+Math.sin(t/4)*380)+'px';g.style.top=(-380+Math.cos(t/5)*200)+'px';
-  g.style.opacity=[.55,.4,.45,.5,.4,.65,.8,.5,.45,.9][idx];
-  document.getElementById('logo').style.opacity=idx===9?0:.9;
+  g.style.opacity=[.55,.4,.45,.5,.35,.65,.8,.5,.45,.25,.5,.9][idx];
+  document.getElementById('logo').style.opacity=idx===S.length-1?0:.9;
   document.getElementById('cap').textContent='Rook Industries is a fictional course scenario';
 }
 window.render=render;
