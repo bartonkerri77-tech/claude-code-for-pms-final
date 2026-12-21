@@ -79,6 +79,6 @@ Let's remove the "fact" tags. I would never put that in a presentation.
 
 ## What I found
 
-**Lab A, the skill:** My skill checks ___, and on my director brief it flagged ___.
+**Lab A, the skill:** My skill checks 14 things I've used all course (fact vs claim vs guess, numbers that hold up, symptom vs cause, a stopping rule, who wins and who pays, owners and dates, scope, plain language), and on my director brief it flagged that miss scoring needs a 4.3 slot already committed to Requisition Approval Chains, plus length and stale dates.
 
-**Lab B, the schedule:** I would send back ___ first, because ___.
+**Lab B, the schedule:** I would send back Requisition Approval Chains first, because it's the only brief committed to a release, it bundles five features with phasing TBD, and it competes for the 4.3 slot the miss fix needs.
