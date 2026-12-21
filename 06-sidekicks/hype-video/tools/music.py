@@ -1,6 +1,10 @@
 # Original, simple soundtrack synthesized from scratch (no samples). 96 bpm, A minor -> C major ending.
 import math,random,wave,struct,sys
-SR=22050; DUR=102.5; N=int(SR*DUR); out=[0.0]*N
+import json as _j
+# optional 2nd arg: section times as JSON; defaults fit the 102.5 s cut
+SEC={'dur':102.5,'bass':6,'research':23,'reveal':35,'proto':60.5,'end':97.5}
+if len(sys.argv)>2: SEC.update(_j.loads(sys.argv[2]))
+SR=22050; DUR=SEC['dur']; N=int(SR*DUR); out=[0.0]*N
 BEAT=60/96; BAR=4*BEAT
 def hz(m): return 440*2**((m-69)/12)
 TL=2048
@@ -38,16 +42,16 @@ def hat(t0,amp):
         out[j]+=amp*math.exp(-i/SR*70)*hp
 # progression: Am, F, C, G (2 bars each); roots in MIDI
 PROG=[(57,[57,60,64]),(53,[53,57,60]),(48,[52,55,60]),(55,[55,59,62])]
-END=97.5
+END=SEC['end']
 t=0.0;k=0
 while t<END:
     root,ch=PROG[k%4]; dur=min(2*BAR,END-t)
     # pad: two slightly detuned soft voices per chord tone
-    pa=.045 if t<6 else .06
+    pa=.045 if t<SEC['bass'] else .06
     for m in ch:
         note(t,dur,m+12,pa,SOFT,att=1.2,rel=1.0,det=.002); note(t,dur,m+12,pa*.7,SOFT,att=1.2,rel=1.0,det=-.003)
     # bass from 6 s
-    if t>=6:
+    if t>=SEC['bass']:
         for b in range(int(dur/BEAT)):
             if b%2==0: note(t+b*BEAT,BEAT*1.6,root-12,.16,SINE,att=.01,rel=.25)
     t+=2*BAR;k+=1
@@ -55,9 +59,9 @@ while t<END:
 b=0
 while b*BEAT<END:
     tb=b*BEAT
-    if tb>=23: kick(tb,.5 if tb<35 else .6)
-    if tb>=35: hat(tb+BEAT/2,.12)
-    if 60.5<=tb<97.5:
+    if tb>=SEC['research']: kick(tb,.5 if tb<SEC['reveal'] else .6)
+    if tb>=SEC['reveal']: hat(tb+BEAT/2,.12)
+    if SEC['proto']<=tb<END:
         k=int(tb/(2*BAR))%4; root,ch=PROG[k]
         seq=[ch[0]+24,ch[1]+24,ch[2]+24,ch[1]+24]
         pluck(tb,seq[b%4],.09); pluck(tb+BEAT/2,seq[(b+2)%4],.06)
